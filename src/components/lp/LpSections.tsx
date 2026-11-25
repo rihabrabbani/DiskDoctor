@@ -30,7 +30,7 @@ export function LpHeader({ area }: { area: Area }) {
   return (
     <header className="lp-header" data-track-position="header">
       <div className="lp-wrap">
-        <Link href="/" aria-label="Disk Doctors home" style={{ display: 'flex' }}>
+        <Link href="/" prefetch={false} aria-label="Disk Doctors home" style={{ display: 'flex' }}>
           <Image src={logo} alt="Disk Doctors" height={44} className="lp-logo" priority />
         </Link>
         <div className="lp-header-right">

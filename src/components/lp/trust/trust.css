@@ -8,6 +8,8 @@
 .lpt-header-actions { display: flex; align-items: center; gap: 10px; }
 .lpt-header .lp-btn { min-height: 44px; padding: 0 16px; font-size: 15px; white-space: nowrap; }
 .lpt .lp-form { scroll-margin-top: 84px; }
+/* Sitelink anchors (#pricing, #offers, #reviews) land below the sticky header. */
+.lpt section[id] { scroll-margin-top: 64px; }
 
 /* 2.2 Hero: copy left / form right on desktop; on phones copy, form, then the review card. */
 .lpt-hero { background: var(--lp-grey-bg); border-bottom: 1px solid var(--lp-line); }

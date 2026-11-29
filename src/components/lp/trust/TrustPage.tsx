@@ -129,9 +129,10 @@ function TrustBar({ region }: { region: Region }) {
   );
 }
 
+// #pricing and #offers: the ad sitelinks point at these anchors (Ads, task 356).
 function Pricing({ page }: { page: TrustPageData }) {
   return (
-    <section className="lp-grey" data-track-position="pricing" aria-labelledby="lpt-pricing-h">
+    <section id="pricing" className="lp-grey" data-track-position="pricing" aria-labelledby="lpt-pricing-h">
       <div className="lp-wrap lp-sec">
         <h2 id="lpt-pricing-h" className="lp-h2">
           How our pricing works
@@ -156,7 +157,7 @@ function Pricing({ page }: { page: TrustPageData }) {
 
 function Offers({ region }: { region: Region }) {
   return (
-    <section data-track-position="offers" aria-label="What you get">
+    <section id="offers" data-track-position="offers" aria-label="What you get">
       <div className="lp-wrap lp-sec lpt-offers">
         {OFFERS[region].map((o) => (
           <a key={o.title} href="#start" data-cta="card" className="lpt-offer">

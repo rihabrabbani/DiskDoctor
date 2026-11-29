@@ -21,6 +21,12 @@ export type TrustReview = {
   stars: number;
   text: string;
   profile_url: string;
+  /** Reviewer's Google profile photo, hotlinked (never copied to our server: audit fix C-08). */
+  photo_url: string;
+  /** Opens this exact review on Google Maps ("Verify on Google"). */
+  review_url: string;
+  /** Full name as shown on Google: alt text only; the card shows `name`. */
+  google_name: string;
 };
 
 export type TrustPageData = {

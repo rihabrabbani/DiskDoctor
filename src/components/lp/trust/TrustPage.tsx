@@ -1,0 +1,391 @@
+import Image from 'next/image';
+import Link from 'next/link';
+import logo from '@/../public/images/light_mode.png';
+import LabFigure from '@/components/lab/LabFigure';
+import { lpTeam } from '@/lp/config/team';
+import {
+  CHIPS,
+  OFFERS,
+  PICKUP_NOTE,
+  PRICING_STEPS,
+  PROFILES,
+  REGION,
+  labPhotos,
+  presetDevice,
+  trustReview,
+  trustVariant,
+  type Region,
+  type TrustPageData,
+  type TrustReview,
+} from '@/lp/trust';
+import LpForm from '../LpForm';
+import LpIcon, { type IconName } from '../LpIcon';
+import { Initials, ReviewStars } from '../ReviewBits';
+import './trust.css';
+
+// Ads brief 29 Nov 2026, section 2: the "trust" template, top to bottom. Server-rendered; the only
+// client code is the existing 2-step form (LpForm: events, hidden fields, dd_lead handoff unchanged).
+// Links that open the form reuse the old data-cta values (hero, card, sticky, footer), since dd_cta
+// goes to HubSpot. Virginia pages never say where the recovery is done: no "lab", Columbia or Maryland.
+
+function Header({ region }: { region: Region }) {
+  const r = REGION[region];
+  return (
+    <header className="lpt-header" data-track-position="header">
+      <div className="lp-wrap">
+        {/* No link here: the only homepage link is the small one in the footer (brief 2.1). */}
+        <Image src={logo} alt="Disk Doctors" height={40} className="lpt-logo" priority />
+        <div className="lpt-header-actions">
+          <a href={r.tel} className="lp-btn lp-btn-ink lpt-header-call">
+            <LpIcon name="phone" size={17} />
+            {r.phone}
+          </a>
+          <a href="#start" data-cta="sticky" className="lp-btn lp-btn-red lpt-header-start">
+            Free evaluation
+          </a>
+        </div>
+      </div>
+    </header>
+  );
+}
+
+function ReviewCard({ review, hero = false }: { review: TrustReview; hero?: boolean }) {
+  return (
+    <figure className={hero ? 'lpt-review is-hero' : 'lpt-review'}>
+      <ReviewStars stars={review.stars} />
+      <blockquote>{review.text}</blockquote>
+      <figcaption>
+        <Initials name={review.name} size={hero ? 40 : 34} />
+        <span>
+          <strong>{review.name}</strong>
+          <span>Google review · {review.year}</span>
+        </span>
+      </figcaption>
+    </figure>
+  );
+}
+
+function Hero({ page, form }: { page: TrustPageData; form: React.ReactNode }) {
+  const r = REGION[page.region];
+  return (
+    <section className="lpt-hero">
+      <div className="lp-wrap lpt-hero-grid">
+        <div className="lpt-hero-copy" data-track-position="hero">
+          <h1 className="lpt-h1">{page.h1}</h1>
+          <p className="lpt-sub">{page.subline}</p>
+          <ul className="lpt-chips">
+            {CHIPS[page.region].map((c) => (
+              <li key={c}>
+                <a href="#start" data-cta="hero">
+                  <LpIcon name="check" size={14} strokeWidth={3} />
+                  {c}
+                </a>
+              </li>
+            ))}
+          </ul>
+          {page.region === 'md' && <p className="lpt-chips-note">*{PICKUP_NOTE}</p>}
+        </div>
+        <div className="lpt-hero-form">
+          {form}
+          <a href={r.tel} className="lpt-hero-call" data-track-position="hero_call">
+            <LpIcon name="phone" size={20} />
+            <span>
+              Or call <strong>{r.phone}</strong>
+            </span>
+          </a>
+        </div>
+        <div className="lpt-hero-review" data-track-position="hero_review">
+          <ReviewCard review={trustReview(page.hero_review, page.region)} hero />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function TrustBar({ region }: { region: Region }) {
+  const p = PROFILES[REGION[region].profile];
+  const items: { icon?: IconName; star?: true; title: string; sub?: string }[] = [
+    { star: true, title: `${p.rating} ★ on Google`, sub: `(${p.count} reviews)` },
+    { icon: 'done', title: '95% recovery rate' },
+    { icon: 'lock', title: 'Fixed quote, no hidden fees' },
+    { icon: 'pin', title: REGION[region].walkIn },
+  ];
+  return (
+    <section className="lpt-trustbar" aria-label="Why customers trust us" data-track-position="trust_bar">
+      <ul className="lp-wrap">
+        {items.map((it) => (
+          <li key={it.title}>
+            <span className="lpt-trust-icon" aria-hidden="true">
+              {it.star ? '★' : <LpIcon name={it.icon!} size={22} />}
+            </span>
+            <span>
+              <strong>{it.title}</strong>
+              {it.sub && <span> {it.sub}</span>}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+function Pricing({ page }: { page: TrustPageData }) {
+  return (
+    <section className="lp-grey" data-track-position="pricing" aria-labelledby="lpt-pricing-h">
+      <div className="lp-wrap lp-sec">
+        <h2 id="lpt-pricing-h" className="lp-h2">
+          How our pricing works
+        </h2>
+        <ol className="lpt-steps">
+          {PRICING_STEPS.map((s, i) => (
+            <li key={s.title}>
+              <span className="lp-step-num">{i + 1}</span>
+              <h3>{s.title}</h3>
+              <p>{s.text}</p>
+            </li>
+          ))}
+        </ol>
+        <p className="lpt-pricing-line">No hidden fees, no surprises. Read what our customers say below.</p>
+        <div className="lpt-pricing-review">
+          <ReviewCard review={trustReview(page.pricing_review, page.region)} />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Offers({ region }: { region: Region }) {
+  return (
+    <section data-track-position="offers" aria-label="What you get">
+      <div className="lp-wrap lp-sec lpt-offers">
+        {OFFERS[region].map((o) => (
+          <a key={o.title} href="#start" data-cta="card" className="lpt-offer">
+            <span className="lp-card-icon">
+              <LpIcon name="check" size={20} strokeWidth={2.6} />
+            </span>
+            <h3>{o.title}</h3>
+            <p>{o.text}</p>
+          </a>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function Intro({ page }: { page: TrustPageData }) {
+  return (
+    <section className="lp-grey" data-track-position="intro" aria-labelledby="lpt-intro-h">
+      <div className="lp-wrap lp-sec lpt-intro">
+        <div>
+          <h2 id="lpt-intro-h" className="lp-h2">
+            {page.intro_heading}
+          </h2>
+          <p>{page.intro_body}</p>
+        </div>
+        <ul className="lpt-bullets">
+          {page.bullets.map((b) => (
+            <li key={b}>
+              <span className="lp-tick">
+                <LpIcon name="check" size={15} strokeWidth={3} />
+              </span>
+              {b}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+function ReviewWall({ page }: { page: TrustPageData }) {
+  const profile = PROFILES[REGION[page.region].profile];
+  return (
+    <section id="reviews" data-track-position="reviews" aria-labelledby="lpt-reviews-h">
+      <div className="lp-wrap lp-sec">
+        <h2 id="lpt-reviews-h" className="lp-h2">
+          What our customers say
+        </h2>
+        <div className="lpt-wall">
+          {page.reviews.map((id) => (
+            <ReviewCard key={id} review={trustReview(id, page.region)} />
+          ))}
+        </div>
+        <a
+          href={profile.mapsUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-map-link="reviews"
+          className="lp-btn lp-btn-ghost lpt-all-reviews"
+        >
+          Read all reviews on Google
+        </a>
+      </div>
+    </section>
+  );
+}
+
+function Team({ region }: { region: Region }) {
+  return (
+    <section data-track-position="team" aria-labelledby="lp-team-h">
+      <div className="lp-wrap lp-team">
+        <h2 id="lp-team-h" className="lp-h2">
+          Who handles your drive
+        </h2>
+        <p className="lpt-team-sub">{REGION[region].teamSub}</p>
+        <ul className="lp-team-list">
+          {lpTeam(region === 'va').map((m) => (
+            <li key={m.id}>
+              <Image src={m.photo} alt={m.alt} width={96} height={96} loading="lazy" className="lp-team-photo" />
+              <div>
+                <strong>{m.name}</strong>
+                <span className="lp-team-title">{m.title}</span>
+                <p>{m.line}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+// A drawn map card linking to the Google Maps listing: no map tiles or third-party script (brief 2.9).
+function MapCard({ href, label }: { href: string; label: string }) {
+  return (
+    <a href={href} target="_blank" rel="noopener noreferrer" className="lpt-map" data-map-link="place" aria-label={`${label} on Google Maps`}>
+      <svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <rect width="400" height="240" fill="#eef0f3" />
+        <path d="M0 70 H400 M0 170 H400 M90 0 V240 M260 0 V240" stroke="#fff" strokeWidth="14" />
+        <path d="M0 230 L400 20" stroke="#fff" strokeWidth="22" />
+        <path d="M0 120 C120 100 220 150 400 110" stroke="#d9dde3" strokeWidth="6" fill="none" />
+        <circle cx="200" cy="118" r="34" fill="#b92d1a" opacity=".12" />
+        <path d="M200 84c-14 0-25 11-25 25 0 19 25 43 25 43s25-24 25-43c0-14-11-25-25-25zm0 34a9 9 0 110-18 9 9 0 010 18z" fill="#b92d1a" />
+      </svg>
+      <span>Open in Google Maps</span>
+    </a>
+  );
+}
+
+function Place({ page }: { page: TrustPageData }) {
+  const r = REGION[page.region];
+  const photos = labPhotos(page);
+  const mapsUrl = PROFILES[r.profile].mapsUrl;
+  return (
+    <section className="lp-grey" data-track-position="place" aria-labelledby="lpt-place-h">
+      <div className="lp-wrap lp-sec">
+        <h2 id="lpt-place-h" className="lp-h2">
+          {r.placeH}
+        </h2>
+        {photos.length > 0 && (
+          <div className="lpt-photos">
+            {photos.map((code) => (
+              <LabFigure key={code} code={code} sizes="(min-width: 1024px) 25vw, 50vw" aspect="4 / 3" />
+            ))}
+          </div>
+        )}
+        <div className="lpt-place">
+          <div className="lp-addr">
+            <strong>{r.placeLine}</strong>
+            <span>{r.hours}</span>
+            <a href={r.tel}>Call {r.phone}</a>
+            <a href={mapsUrl} target="_blank" rel="noopener noreferrer" data-office={r.profile}>
+              Get directions
+            </a>
+          </div>
+          <MapCard href={mapsUrl} label={r.placeH} />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Faq({ items }: { items: TrustPageData['faq'] }) {
+  return (
+    <section data-track-position="faq" aria-labelledby="lpt-faq-h">
+      <div className="lp-wrap lp-sec lp-faq-wrap">
+        <h2 id="lpt-faq-h" className="lp-h2">
+          Questions people ask first
+        </h2>
+        <div className="lp-faq">
+          {items.map((item, i) => (
+            <details key={item.q} open={i === 0}>
+              <summary>{item.q}</summary>
+              <p>{item.a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function FinalCta({ region }: { region: Region }) {
+  const r = REGION[region];
+  return (
+    <section className="lp-dark" data-track-position="final_cta">
+      <div className="lp-wrap lpt-final">
+        <h2>Get your free evaluation</h2>
+        <div className="lp-final-actions">
+          <a href="#start" data-cta="footer" className="lp-btn lp-btn-red">
+            Start free evaluation
+          </a>
+          <a href={r.tel} className="lp-btn lp-btn-ghost-dark">
+            Call {r.phone}
+          </a>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Footer({ region }: { region: Region }) {
+  return (
+    <footer className="lpt-footer" data-track-position="footer">
+      <div className="lp-wrap">
+        {/* prefetch off: ad visitors rarely leave, so don't load these pages in the background. */}
+        <Link href="/" prefetch={false}>
+          Disk Doctors America
+        </Link>
+        {region === 'md' && <span>Lab: 10015 Old Columbia Rd, Suite B-215, Columbia, MD 21046</span>}
+        <span>Tysons office: 8300 Boone Blvd, Suite 513, Tysons, VA 22182</span>
+        <Link href="/privacy" prefetch={false}>
+          Privacy policy
+        </Link>
+      </div>
+    </footer>
+  );
+}
+
+export default function TrustPage({ page }: { page: TrustPageData }) {
+  const r = REGION[page.region];
+  return (
+    <div className="lpt">
+      <Header region={page.region} />
+      <main>
+        <Hero
+          page={page}
+          form={
+            <LpForm
+              variant={trustVariant(page)}
+              phone={r.phone}
+              tel={r.tel}
+              mainLine={false}
+              serviceState={r.serviceState}
+              presetDevice={presetDevice(page)}
+            />
+          }
+        />
+        <TrustBar region={page.region} />
+        <Pricing page={page} />
+        <Offers region={page.region} />
+        <Intro page={page} />
+        <ReviewWall page={page} />
+        <Team region={page.region} />
+        <Place page={page} />
+        <Faq items={page.faq} />
+        <FinalCta region={page.region} />
+      </main>
+      <Footer region={page.region} />
+    </div>
+  );
+}

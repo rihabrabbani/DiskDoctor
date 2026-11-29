@@ -1,0 +1,119 @@
+/* "Trust" template (ads brief 29 Nov 2026). Builds on lp.css (same palette, buttons, cards, FAQ, team).
+   No shadows or gradients; images have fixed boxes so nothing shifts while they load. */
+
+/* 2.1 Header: sticky, logo + call + free evaluation, no menu. */
+.lpt-header { position: sticky; top: 0; z-index: 50; background: #fff; border-bottom: 1px solid var(--lp-line); }
+.lpt-header .lp-wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 10px; padding-bottom: 10px; }
+.lpt-logo { display: block; width: auto; height: 40px; }
+.lpt-header-actions { display: flex; align-items: center; gap: 10px; }
+.lpt-header .lp-btn { min-height: 44px; padding: 0 16px; font-size: 15px; white-space: nowrap; }
+.lpt .lp-form { scroll-margin-top: 84px; }
+
+/* 2.2 Hero: copy left / form right on desktop; on phones copy, form, then the review card. */
+.lpt-hero { background: var(--lp-grey-bg); border-bottom: 1px solid var(--lp-line); }
+.lpt-hero-grid {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); column-gap: 48px; row-gap: 28px;
+  grid-template-areas: "copy form" "review form"; align-items: start; padding-top: 48px; padding-bottom: 56px;
+}
+.lpt-hero-copy { grid-area: copy; }
+.lpt-hero-form { grid-area: form; display: flex; flex-direction: column; gap: 12px; }
+.lpt-hero-form .lp-form { max-width: none; }
+.lpt-hero-review { grid-area: review; max-width: 620px; }
+.lpt-h1 { margin: 0 0 16px; font-size: clamp(34px, 4.6vw, 56px); line-height: 1.06; font-weight: 800; letter-spacing: -0.025em; }
+.lpt-sub { margin: 0 0 22px; max-width: 600px; font-size: 19px; color: var(--lp-text-2); }
+.lpt-chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.lp .lpt-chips a { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; border: 1px solid var(--lp-line-strong); border-radius: 999px; background: #fff; color: var(--lp-ink); font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.lp .lpt-chips a:hover { border-color: var(--lp-red); color: var(--lp-ink); }
+.lpt-chips svg { color: var(--lp-red); flex: none; }
+.lpt-chips-note { margin: 10px 0 0; font-size: 13px; color: var(--lp-muted); }
+.lp .lpt-hero-call { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; border-radius: 12px; background: var(--lp-ink); color: #fff; font-size: 17px; text-decoration: none; }
+.lp .lpt-hero-call:hover { background: #000; color: #fff; }
+
+/* Review cards (hero, pricing, wall): 5 stars, text, initials, name, "Google review · year". */
+.lpt-review { margin: 0; height: 100%; display: flex; flex-direction: column; gap: 12px; padding: 22px; border: 1px solid var(--lp-line); border-radius: 16px; background: #fff; }
+.lpt-review .lp-stars { font-size: 17px; }
+.lpt-review blockquote { margin: 0; font-size: 15px; line-height: 1.6; color: #1f2937; }
+.lpt-review.is-hero blockquote { font-size: 17px; }
+.lpt-review figcaption { margin-top: auto; display: flex; align-items: center; gap: 10px; line-height: 1.3; }
+.lpt-review figcaption strong { display: block; font-size: 15px; }
+.lpt-review figcaption > span > span { display: block; font-size: 13px; color: var(--lp-muted); }
+
+/* 2.3 Trust bar */
+.lpt-trustbar { border-bottom: 1px solid var(--lp-line); background: #fff; }
+.lpt-trustbar ul { list-style: none; margin: 0 auto; padding-top: 22px; padding-bottom: 22px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+.lpt-trustbar li { display: flex; align-items: center; gap: 12px; font-size: 15px; line-height: 1.3; }
+.lpt-trustbar li span span { color: var(--lp-muted); }
+.lpt-trust-icon { flex: none; display: inline-flex; width: 42px; height: 42px; align-items: center; justify-content: center; border-radius: 12px; background: var(--lp-red-tint); color: var(--lp-red); font-size: 22px; line-height: 1; }
+
+/* 2.4 Pricing steps */
+.lpt-steps { list-style: none; margin: 24px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.lpt-steps li { border: 1px solid var(--lp-line); border-radius: 16px; padding: 22px; background: #fff; }
+.lpt-steps h3 { margin: 14px 0 6px; font-size: 18px; }
+.lpt-steps p { margin: 0; font-size: 15px; color: var(--lp-muted); }
+.lpt-pricing-line { margin: 26px 0 16px; font-size: 17px; font-weight: 600; }
+.lpt-pricing-review { max-width: 620px; }
+
+/* 2.5 Offer cards, 2 × 3 */
+.lpt-offers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.lp .lpt-offer { display: block; border: 1px solid var(--lp-line); border-radius: 16px; padding: 22px; color: var(--lp-ink); text-decoration: none; background: #fff; }
+.lp .lpt-offer:hover { border-color: var(--lp-red); background: var(--lp-red-tint); color: var(--lp-ink); }
+.lpt-offer h3 { margin: 14px 0 6px; font-size: 18px; }
+.lpt-offer p { margin: 0; font-size: 15px; color: var(--lp-muted); }
+
+/* 2.6 Page-specific intro + bullets */
+.lpt-intro { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 40px; align-items: start; }
+.lpt-intro p { margin: 0; font-size: 17px; color: var(--lp-text-2); }
+.lpt-bullets { list-style: none; margin: 0; padding: 22px; display: flex; flex-direction: column; gap: 14px; border: 1px solid var(--lp-line); border-radius: 16px; background: #fff; }
+.lpt-bullets li { display: flex; gap: 12px; align-items: flex-start; font-size: 16px; font-weight: 500; }
+
+/* 2.7 Review wall */
+.lpt-wall { margin-top: 24px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.lpt-all-reviews { margin-top: 24px; }
+
+/* 2.8 Team */
+.lpt-team-sub { margin: 0; font-size: 17px; color: var(--lp-muted); }
+.lpt .lp-team { border-top: 0; }
+
+/* 2.9 Place */
+.lpt-photos { margin-top: 22px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; color: var(--lp-text-2); }
+.lpt-place { margin-top: 22px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: stretch; }
+.lpt-place .lp-addr { background: #fff; justify-content: center; }
+.lp .lpt-map { position: relative; display: block; min-height: 200px; border: 1px solid var(--lp-line); border-radius: 16px; overflow: hidden; background: #eef0f3; }
+.lpt-map svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.lpt-map span { position: absolute; left: 14px; bottom: 14px; padding: 8px 12px; border-radius: 10px; background: #fff; border: 1px solid var(--lp-line-strong); font-size: 14px; font-weight: 600; }
+
+/* 2.11 Final CTA + footer */
+.lpt-final { padding-top: 56px; padding-bottom: 56px; display: flex; flex-wrap: wrap; gap: 20px; align-items: center; justify-content: space-between; }
+.lpt-final h2 { margin: 0; font-size: clamp(28px, 3.2vw, 40px); line-height: 1.1; letter-spacing: -0.02em; }
+.lpt-footer { border-top: 1px solid var(--lp-line); }
+.lpt-footer .lp-wrap { padding-top: 26px; padding-bottom: 32px; display: flex; flex-wrap: wrap; gap: 10px 28px; font-size: 14px; color: var(--lp-muted); }
+.lp .lpt-footer a { color: var(--lp-text-2); font-weight: 600; }
+
+@media (max-width: 1023px) {
+  .lpt-trustbar ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lpt-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lpt-offers, .lpt-wall { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lpt-photos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 859px) {
+  .lpt-hero-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "copy" "form" "review"; padding-top: 28px; padding-bottom: 36px; }
+  .lpt-intro, .lpt-place { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 767px) {
+  .lpt .lp-wrap { padding-left: 16px; padding-right: 16px; }
+  .lpt .lp-sec { padding-top: 48px; padding-bottom: 48px; }
+  .lpt-sub { font-size: 17px; }
+  .lpt-steps, .lpt-offers, .lpt-wall { grid-template-columns: minmax(0, 1fr); }
+  .lpt-trustbar ul { gap: 14px; }
+  .lpt-trustbar li { font-size: 14px; }
+  .lpt .lp-form { padding: 20px; }
+}
+/* Phones: logo, number and free evaluation on one row. */
+@media (max-width: 479px) {
+  .lpt-header .lp-wrap { gap: 8px; padding-left: 12px; padding-right: 12px; }
+  .lpt-logo { height: 30px; }
+  .lpt-header-actions { gap: 6px; }
+  .lpt-header .lp-btn { min-height: 42px; padding: 0 10px; font-size: 13.5px; gap: 5px; }
+  .lpt-header-call svg { display: none; }
+  .lpt-trustbar ul { grid-template-columns: minmax(0, 1fr); }
+}

@@ -14,6 +14,7 @@ import {
 import { LP_FORM_GUID_IS_PLACEHOLDER, LP_SUBMIT_URL } from '@/lp/config/hubspot';
 import { isValidEmail, isValidPhone, toE164 } from '@/lp/phone';
 import { prepareToken } from '@/lp/prepareToken';
+import { TRUST_PAGES, trustVariant } from '@/lp/trust';
 
 // Landing-page form → HubSpot Forms API (unauthenticated submit endpoint, form "LP – free evaluation").
 // The visitor only ever sees {ok}; HubSpot errors are logged here.
@@ -21,7 +22,8 @@ import { prepareToken } from '@/lp/prepareToken';
 const MIN_FILL_MS = 3000;
 const RATE_LIMIT = 5;
 const RATE_WINDOW_MS = 10 * 60 * 1000;
-const VARIANT = /^(md|va)\/(hard-drive|data-recovery|ssd)$|^all\/raid$/;
+// The 59 trust-template pages (ads brief 29 Nov) plus the RAID page.
+const VARIANTS = new Set([...TRUST_PAGES.map(trustVariant), 'all/raid']);
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 // Best effort: per server instance, no shared store. HubSpot's own spam filtering stays on.
@@ -79,7 +81,7 @@ export async function POST(req: NextRequest) {
   const isRaid = device === DEVICE_VALUES.raid;
 
   if (!UUID.test(submissionId)) return reject('submission id');
-  if (!VARIANT.test(variant)) return reject('variant');
+  if (!VARIANTS.has(variant)) return reject('variant');
   if (!oneOf(device, Object.values(DEVICE_VALUES)) || device === STEER_DEVICE) return reject('device');
   // Ads brief 16 Nov: the form no longer asks for the state; the page sets it (blank on the RAID page).
   if (state && !oneOf(state, STATES)) return reject('state');

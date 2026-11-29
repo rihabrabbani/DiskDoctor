@@ -14,6 +14,8 @@
 .lpt-hero-grid {
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); column-gap: 48px; row-gap: 28px;
   grid-template-areas: "copy form" "review form"; align-items: start; padding-top: 48px; padding-bottom: 56px;
+  /* The copy row stays its own height when the form grows at step 2, so the review card stays under it. */
+  grid-template-rows: auto 1fr;
 }
 .lpt-hero-copy { grid-area: copy; }
 .lpt-hero-form { grid-area: form; display: flex; flex-direction: column; gap: 12px; }
@@ -96,7 +98,7 @@
   .lpt-photos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 859px) {
-  .lpt-hero-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "copy" "form" "review"; padding-top: 28px; padding-bottom: 36px; }
+  .lpt-hero-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "copy" "form" "review"; grid-template-rows: none; padding-top: 28px; padding-bottom: 36px; }
   .lpt-intro, .lpt-place { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 767px) {

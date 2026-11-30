@@ -12,6 +12,7 @@ import {
   REGION,
   labPhotos,
   presetDevice,
+  trustFaq,
   trustReview,
   trustVariant,
   type Region,
@@ -49,10 +50,18 @@ function Header({ region }: { region: Region }) {
   );
 }
 
-// Reviewer photos are hotlinked from Google (dev note 29 Nov). The initials circle sits underneath, and this
-// script (first thing in the page, so it is listening before any photo loads) hides a photo that fails, so a
-// dead Google URL shows the initials, never a broken image. Same 40px box either way: nothing shifts.
-const AVATAR_FALLBACK = `document.addEventListener('error',function(e){var t=e.target;if(t&&t.classList&&t.classList.contains('lpt-avatar-img'))t.style.display='none'},true)`;
+// One inline script, first thing in the page:
+// 1. Reviewer photos are hotlinked from Google (dev note 29 Nov). The initials circle sits underneath, and this
+//    listens (before any photo loads) for a photo that fails and hides it, so a dead Google URL shows the
+//    initials, never a broken image. Same 40px box either way: nothing shifts.
+// 2. Clarity tags (Ads v6, 30 Nov): lp_template and lp_campaign. Clarity itself loads later through GTM, so the
+//    calls go into Clarity's standard queue (window.clarity.q), which clarity.js reads when it starts.
+const PAGE_SCRIPT = [
+  `document.addEventListener('error',function(e){var t=e.target;if(t&&t.classList&&t.classList.contains('lpt-avatar-img'))t.style.display='none'},true);`,
+  `try{var w=window;w.clarity=w.clarity||function(){(w.clarity.q=w.clarity.q||[]).push(arguments)};`,
+  `var c=new URLSearchParams(location.search).get('utm_campaign');`,
+  `w.clarity('set','lp_template','v2');w.clarity('set','lp_campaign',c?c.slice(0,100):'none')}catch(e){}`,
+].join('');
 
 function GoogleG() {
   return (
@@ -100,6 +109,7 @@ function ReviewCard({ review, hero = false }: { review: TrustReview; hero?: bool
 
 function Hero({ page, form }: { page: TrustPageData; form: React.ReactNode }) {
   const r = REGION[page.region];
+  const profile = PROFILES[r.profile];
   return (
     <section className="lpt-hero">
       <div className="lp-wrap lpt-hero-grid">
@@ -117,6 +127,16 @@ function Hero({ page, form }: { page: TrustPageData; form: React.ReactNode }) {
             ))}
           </ul>
           {page.region === 'md' && <p className="lpt-chips-note">*{PICKUP_NOTE}</p>}
+          {/* Phones only (Ads v6): the trust bar's rating is below the first screen there. */}
+          <p className="lpt-hero-rating">
+            <span className="lpt-hero-rating-star" aria-hidden="true">
+              ★
+            </span>
+            {profile.rating} on Google · {profile.count} reviews ·{' '}
+            <a href={profile.mapsUrl} target="_blank" rel="noopener noreferrer" data-map-link="reviews">
+              Verify <span aria-hidden="true">↗</span>
+            </a>
+          </p>
         </div>
         <div className="lpt-hero-form">
           {form}
@@ -397,7 +417,7 @@ export default function TrustPage({ page }: { page: TrustPageData }) {
   const r = REGION[page.region];
   return (
     <div className="lpt">
-      <script dangerouslySetInnerHTML={{ __html: AVATAR_FALLBACK }} />
+      <script dangerouslySetInnerHTML={{ __html: PAGE_SCRIPT }} />
       <Header region={page.region} />
       <main>
         <Hero
@@ -420,7 +440,7 @@ export default function TrustPage({ page }: { page: TrustPageData }) {
         <ReviewWall page={page} />
         <Team region={page.region} />
         <Place page={page} />
-        <Faq items={page.faq} />
+        <Faq items={trustFaq(page)} />
         <FinalCta region={page.region} />
       </main>
       <Footer region={page.region} />

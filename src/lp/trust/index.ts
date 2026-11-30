@@ -59,6 +59,28 @@ export function trustPage(region: string, slug: string): TrustPageData | undefin
 
 export const trustPath = (p: Pick<TrustPageData, 'region' | 'slug'>) => `/lp/${p.region}/${p.slug}`;
 
+// Ads v6 (30 Nov, from Clarity): the two questions old-template visitors tapped most go first on every page.
+// Virginia pages drop "Can I bring my drive to your Tysons office?", which the new walk-in answer replaces.
+const TURNAROUND_FAQ = {
+  q: 'How long does it take?',
+  a: "It depends on the drive and the damage. After the free evaluation you get the expected time together with your fixed quote, before any work starts. If it's urgent, tell us when you call.",
+};
+const BRING_IN_FAQ: Record<Region, { q: string; a: string }> = {
+  md: {
+    q: 'Do I have to bring the drive in?',
+    a: 'No. We offer free pickup across central Maryland (we confirm the details on your call), or you can drop it off at our Columbia lab.',
+  },
+  va: {
+    q: 'Do I have to bring the drive in?',
+    a: "You can walk in to our Tysons office Monday to Friday, 9 to 5, with no appointment needed. If you can't come in, call us and we'll work out the easiest way to get the drive to us.",
+  },
+};
+const MERGED_FAQ = 'Can I bring my drive to your Tysons office?';
+
+export function trustFaq(p: TrustPageData): TrustPageData['faq'] {
+  return [TURNAROUND_FAQ, BRING_IN_FAQ[p.region], ...p.faq.filter((f) => f.q !== MERGED_FAQ)];
+}
+
 /** A review by id. Maryland pages may only use Columbia reviews, Virginia pages only Tysons ones. */
 export function trustReview(id: string, region: Region): TrustReview {
   const r = REVIEWS.get(id);

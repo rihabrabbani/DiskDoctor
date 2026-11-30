@@ -30,6 +30,10 @@
 .lp .lpt-chips a:hover { border-color: var(--lp-red); color: var(--lp-ink); }
 .lpt-chips svg { color: var(--lp-red); flex: none; }
 .lpt-chips-note { margin: 10px 0 0; font-size: 13px; color: var(--lp-muted); }
+/* Rating line under the chips: phones only (≤767px, below). */
+.lpt-hero-rating { display: none; margin: 12px 0 0; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; color: var(--lp-text-2); }
+.lpt-hero-rating-star { color: var(--lp-star); font-size: 16px; line-height: 1; }
+.lp .lpt-hero-rating a { color: var(--lp-text-2); text-decoration: underline; text-underline-offset: 2px; }
 .lp .lpt-hero-call { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; border-radius: 12px; background: var(--lp-ink); color: #fff; font-size: 17px; text-decoration: none; }
 .lp .lpt-hero-call:hover { background: #000; color: #fff; }
 
@@ -117,6 +121,7 @@
   .lpt-trustbar ul { gap: 14px; }
   .lpt-trustbar li { font-size: 14px; }
   .lpt .lp-form { padding: 20px; }
+  .lpt-hero-rating { display: flex; flex-wrap: wrap; }
 }
 /* Phones: logo, number and free evaluation on one row. */
 @media (max-width: 479px) {

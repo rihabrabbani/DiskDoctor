@@ -1,13 +1,10 @@
 import { MetadataRoute } from 'next'
 import { allServices } from '@/data/allServices'
 import { coreServicePages, dataRecoveryCost, mailInDataRecovery } from '@/data/corePages'
-import { liveStaticBlogPosts, staticBlogPosts } from '@/data/staticBlogPosts'
-import { currentBlogSlug } from '@/data/blogSlugs'
-import { GONE_BLOG_SLUGS, GONE_SERVICE_IDS } from '@/lib/gone'
+import { livePosts } from '@/lib/blog'
+import { GONE_SERVICE_IDS } from '@/lib/gone'
 import { NOINDEX_SERVICE_IDS } from '@/lib/noindex'
 import { locations } from '@/data/locations'
-import clientPromise, { DB_NAME, COLLECTION_NAME } from '@/lib/mongodb'
-import { blogModifiedAt } from '@/data/blogEdits'
 import pageDates from '@/data/pageDates.json'
 
 // SEO v7, V3: a post that goes live on its scheduledAt date shows here within ~20 minutes, without a
@@ -16,7 +13,7 @@ export const revalidate = 600
 
 // <lastmod> is the date the page's own content last changed: src/data/pageDates.json (from git history:
 // run `node scripts/page-dates.mjs` before committing a content change), and each blog post's own
-// dateModified. A page with no known date gets no <lastmod> rather than the build time.
+// `updated` date. A page with no known date gets no <lastmod> rather than the build time.
 const PAGE_DATES: Record<string, string> = pageDates
 const pageDate = (path: string): string | undefined => PAGE_DATES[path]
 
@@ -113,53 +110,21 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: location.isHeadOffice ? 0.9 : 0.8,
   }))
 
-  // Blog pages (only published, using slugs)
-  let blogPages: MetadataRoute.Sitemap = []
-  try {
-    const client = await clientPromise
-    const db = client.db(DB_NAME)
-    const blogsCollection = db.collection(COLLECTION_NAME)
-
-    const blogs = await blogsCollection
-      .find({ status: 'published' })
-      .sort({ createdAt: -1 })
-      .toArray()
-
-    const staticSlugs = new Set(staticBlogPosts.map((b) => b.slug))
-    blogPages = blogs
-      .filter((blog: any) => Boolean(blog?.slug || blog?.id))
-      .filter((blog: any) => !staticSlugs.has(blog.slug || blog.id))
-      .filter((blog: any) => !GONE_BLOG_SLUGS.includes(currentBlogSlug(blog.slug || blog.id)))
-      .map((blog: any) => {
-        const slug = currentBlogSlug(blog.slug || blog.id)
-        // Same date as the post's dateModified (blog post schema), including code-side edits.
-        const parsedDate = new Date(blogModifiedAt(slug, blog.updatedAt || blog.createdAt) || NaN)
-
-        return {
-          url: `${baseUrl}/blog/${slug}`,
-          lastModified: Number.isNaN(parsedDate.getTime()) ? undefined : parsedDate,
-          changeFrequency: 'monthly' as const,
-          priority: 0.7,
-        }
-      })
-  } catch (error) {
-    console.error('Error fetching blogs for sitemap:', error)
-  }
-
-  const staticBlogPages = liveStaticBlogPosts().map((blog) => ({
-    url: `${baseUrl}/blog/${blog.slug}`,
-    lastModified: new Date(blog.updatedAt),
+  // Blog posts: content/blog files whose publishDate has passed. <lastmod> is the post's own `updated`.
+  const blogPages = livePosts().map((post) => ({
+    url: `${baseUrl}/blog/${post.slug}`,
+    lastModified: new Date(post.updated),
     changeFrequency: 'monthly' as const,
     priority: 0.7,
   }))
 
   // /blog changes when a post goes live or is edited: its date is the newest post date.
-  const postTimes = [...staticBlogPages, ...blogPages].map((entry) => new Date(entry.lastModified || NaN).getTime())
+  const postTimes = blogPages.map((entry) => new Date(entry.lastModified || NaN).getTime())
   const newestPost = Math.max(...postTimes.filter((t) => !Number.isNaN(t)))
   const blogIndex = staticPages.find((entry) => entry.url === `${baseUrl}/blog`)
   if (blogIndex && Number.isFinite(newestPost)) blogIndex.lastModified = new Date(newestPost).toISOString()
 
-  const merged = [...staticPages, ...servicePages, ...locationPages, ...staticBlogPages, ...blogPages]
+  const merged = [...staticPages, ...servicePages, ...locationPages, ...blogPages]
   const deduped = new Map<string, MetadataRoute.Sitemap[number]>()
 
   for (const entry of merged) {

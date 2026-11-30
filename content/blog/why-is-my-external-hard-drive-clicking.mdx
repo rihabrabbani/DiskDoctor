@@ -1,0 +1,74 @@
+---
+title: Why is my external hard drive clicking?
+description: 'Clicking external hard drive? Stop using it. The click is often a failed read/write head. Free evaluation at DiskDoctor Columbia MD. No data, no charge.'
+excerpt: A clicking external drive is usually a failing head stack. Power it down. Do not run repair software. Here is what the sound means and how Columbia lab recovery works.
+publishDate: '2026-08-13T00:00:00.000Z'
+updated: '2026-08-13T00:00:00.000Z'
+author: DiskDoctor Team
+focusKeyword: external hard drive clicking
+category: Data Recovery
+tags:
+  - hard drive clicking
+  - external drive
+  - data recovery
+relatedService: /services/hard-drive-recovery
+readingTime: 7
+image: /lab/p8-hdd-head-swap-tools.webp
+imageAlt: Open hard drive in a fixture beside head-swap combs at the clean hood
+keyTakeaways:
+  - 'Clicking is a mechanical warning, not a software bug.'
+  - Power down. Do not run CHKDSK or “repair” apps.
+  - USB enclosures fail too — the disk inside may still be cloneable.
+  - Columbia lab images platters in a cleanroom. Free evaluation.
+faq:
+  - q: Can I freeze a clicking hard drive?
+    a: No. Condensation and thermal shock make head and platter damage worse. Power it down and bring it in.
+  - q: Is a clicking drive recoverable?
+    a: 'Often, if you stop using it. We clone remaining readable surfaces. Every extra spin reduces the odds.'
+  - q: The enclosure is clicking but the computer still sees the disk sometimes.
+    a: Unplug it. Intermittent detection is how remaining sectors get damaged. Remove the disk from a cheap USB bridge only if you know the connector; otherwise bring the whole enclosure.
+---
+
+## What the click actually is
+
+On a spinning hard drive, a repeating click is usually the actuator trying to find servo data and failing. The heads park, retry, and park again. That is a mechanical problem. It is not a corrupted USB driver and it is not “the disk needs to be formatted.” Formatting a clicking disk is how you add writes on top of a dying head stack.
+
+External drives click for the same reason internal ones do: shock, age, stiction, or a weak preamp. The plastic box does not change the physics. Sometimes the click is the USB-SATA bridge dying while the disk is fine — we see that on cheap enclosures. The first rule is still the same: stop powering it.
+
+## What to do in the next five minutes
+
+Unplug the drive. Do not reopen Disk Utility, Windows Repair, or a “data recovery” app that wants to scan for hours. Those tools read the disk hard. A lab clones it with hardware that can retry gently and then stop.
+
+If the files matter, bring the enclosure to the [Columbia, MD lab](/columbia-md) or ship it padded in a box, not a bubble mailer. Call [(410) 937-7332](tel:+14109377332). Evaluation is free. You get a quote before paid work. No data, no charge on the recovery fee if we cannot get the files you need.
+
+## Why DIY scans fail on clickers
+
+Desktop undelete software assumes the drive still seeks. A clicking head does not. The software keeps issuing reads; the drive keeps slamming. People then say “recovery software made it worse,” which is accurate. The correct first copy is a sector image, often after a head swap in a cleanroom if the original heads cannot read.
+
+Related: [file recovery](/services/file-recovery) for logical damage on healthy disks, and [Windows recovery](/services/windows-recovery) when the volume is corrupt but the mechanics are quiet.
+
+## External drive vs the disk inside
+
+Many “dead” USB drives are a failed board on the enclosure. The 2.5" or 3.5" disk inside still IDs on a native SATA port. Do not pry it out if you are unsure of the adapter — some proprietary bridges will not speak SATA after removal. Bring the whole unit. We will decide whether to clone in-place or pull the disk.
+
+## Click of death vs a dying USB bridge
+
+A mechanical click repeats at a fairly steady interval while the drive tries to calibrate. A dying USB-SATA bridge often sounds like a single tick when you plug it in, then silence, then the computer shows “USB device not recognized.” Those are different jobs. The first needs a clone, sometimes after a head swap. The second may be a $20 board and a healthy disk. You cannot tell from the plastic box. Unplug either way.
+
+Western Digital, Seagate, Toshiba, and “store brand” enclosures all use the same physics. A 2.5" laptop disk in a USB sleeve clicks for the same reason a 3.5" desktop disk clicks. Age, drop, and heat are the usual causes. Running the disk on a pillow or in a hot closet does not help.
+
+## What Columbia actually does with a clicker
+
+We attempt a clone with hardware that can limit retries. If the heads cannot read, open-drive work in the lab is the next step — not a Windows format. You get a list of what came back and a quote before paid reconstruction. Evaluation is free. No data, no charge on the recovery fee if we cannot get the files you named.
+
+Related reading: [RAID recovery](/services/raid-recovery) if the clicking disk is a NAS member, and [the Columbia lab page](/columbia-md) for drop-off hours. Call [(410) 937-7332](tel:+14109377332).
+
+## When the files are probably gone
+
+If you already formatted the clicking disk, ran a three-hour “repair” app, and then copied new video onto it, the original files are often overwritten. We still image what is left. Be honest about those steps so the quote matches reality. A lab cannot un-write new data.
+
+## A short checklist before you leave the house
+
+Unplug the enclosure. Do not pack it next to a speaker magnet on purpose, but also do not wrap it in foil. A rigid box with crumpled paper on all sides is enough. Write the symptoms on a note: click, not detected, dropped, ran CHKDSK, yes or no. Drop at [Columbia](/columbia-md) or ship. Call [(410) 937-7332](tel:+14109377332) if the files are time-critical.
+
+If the clicking disk is one member of a NAS, stop and read [RAID 5 with two drives down](/blog/raid-5-failed-two-drives) before you let the NAS repair itself. A click plus a rebuild is how the second disk dies.

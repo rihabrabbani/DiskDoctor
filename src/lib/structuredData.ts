@@ -227,11 +227,10 @@ export const coreServiceSchema = (page: { h1: string; seoDescription: string; pa
 
 export const blogPostSchema = (blog: any) => {
   const canonicalPath = blog.slug || blog.id;
-  const featuredImage =
-    blog.featuredImage ||
-    blog.images?.[0] ||
-    blog.sections?.find((section: any) => section?.image)?.image ||
-    "https://www.diskdoctorsamerica.com/images/og-blog.jpg";
+  const image = blog.featuredImage || blog.images?.[0] || blog.sections?.find((section: any) => section?.image)?.image;
+  const featuredImage = image
+    ? (image.startsWith('/') ? `https://www.diskdoctorsamerica.com${image}` : image)
+    : "https://www.diskdoctorsamerica.com/images/og-blog.jpg";
 
   const sectionText = Array.isArray(blog.sections)
     ? blog.sections

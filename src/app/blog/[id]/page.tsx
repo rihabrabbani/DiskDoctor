@@ -1,89 +1,79 @@
 import { Metadata } from 'next';
-import { notFound, redirect } from 'next/navigation';
-import { getStaticBlog } from '@/data/staticBlogPosts';
-import clientPromise, { DB_NAME, COLLECTION_NAME } from '@/lib/mongodb';
+import { notFound, permanentRedirect } from 'next/navigation';
 import { blogPostSchema, breadcrumbSchema, faqSchema } from '@/lib/structuredData';
 import BlogPostContent from './BlogPostContent';
-import { currentBlogSlug, legacyBlogSlug, relatedServiceForPost } from '@/data/blogSlugs';
-import { applyBlogEdits, blogMetaTitle } from '@/data/blogEdits';
-import { isGoneTag } from '@/lib/gone';
+import { bodyText, getLivePost, livePosts, relatedServiceBox, type BlogPost as Post } from '@/lib/blog';
+import { renderMdx } from '@/lib/mdx';
+import { SITE_URL } from '@/lib/site';
 
 interface BlogPostProps {
   params: Promise<{ id: string }>;
 }
 
-// Helper to fetch blog from MongoDB directly (server-side)
-// Looks up by slug first, then falls back to UUID id
+// Posts are files (content/blog). A scheduled post is a 404 until its publishDate, then appears within
+// 10 minutes without a deploy.
+export const revalidate = 600;
+export const dynamicParams = true;
+
+export function generateStaticParams() {
+  return livePosts().map((post) => ({ id: post.slug }));
+}
+
+/** The post in the shape the page template reads. */
+function toBlog(post: Post) {
+  return {
+    id: post.legacyId || post.slug,
+    slug: post.slug,
+    title: post.title,
+    faqs: post.faq.map((f) => ({ question: f.q, answer: f.a })),
+    keyTakeaways: post.keyTakeaways,
+    excerpt: post.excerpt || post.description,
+    metaDescription: post.description,
+    focusKeyword: post.focusKeyword || '',
+    author: post.author,
+    category: post.category || '',
+    tags: post.tags,
+    featuredImage: post.image || null,
+    images: [] as string[],
+    readingTime: post.readingTime || 0,
+    wordCount: bodyText(post.body).split(' ').length,
+    createdAt: post.publishDate,
+    updatedAt: post.updated,
+  };
+}
+
 async function getBlog(identifier: string) {
-  const staticPost = getStaticBlog(identifier);
-  if (staticPost) return staticPost;
+  const post = getLivePost(identifier);
+  return post ? { post, blog: toBlog(post) } : null;
+}
 
-  try {
-    const client = await clientPromise;
-    const db = client.db(DB_NAME);
-    const blogsCollection = db.collection(COLLECTION_NAME);
-
-    // Try slug first
-    let blog = await blogsCollection.findOne({ slug: identifier });
-
-    // Renamed slug whose MongoDB record still uses the old one
-    const legacySlug = legacyBlogSlug(identifier);
-    if (!blog && legacySlug) {
-      blog = await blogsCollection.findOne({ slug: legacySlug });
-    }
-
-    // Fall back to UUID id
-    if (!blog) {
-      blog = await blogsCollection.findOne({ id: identifier });
-    }
-
-    if (!blog) return null;
-
-    // Convert MongoDB document to plain object, with the code-side text edits (src/data/blogEdits.ts)
-    return applyBlogEdits({
-      id: blog.id,
-      slug: currentBlogSlug(blog.slug || blog.id),
-      title: blog.title,
-      content: blog.content,
-      sections: blog.sections || [],
-      faqs: blog.faqs || [],
-      keyTakeaways: blog.keyTakeaways || [],
-      excerpt: blog.excerpt,
-      metaDescription: blog.metaDescription || blog.excerpt,
-      focusKeyword: blog.focusKeyword || '',
-      author: blog.author || 'DiskDoctor Team',
-      category: blog.category || '',
-      tags: (blog.tags || []).filter((tag: string) => !isGoneTag(tag)),
-      featuredImage: blog.featuredImage || null,
-      images: blog.images || [],
-      status: blog.status || 'published',
-      readingTime: blog.readingTime || 0,
-      wordCount: blog.wordCount || 0,
-      createdAt: blog.createdAt,
-      updatedAt: blog.updatedAt || blog.createdAt,
-    });
-  } catch (error) {
-    console.error('Error fetching blog:', error);
-    return null;
-  }
+/** The body split at its H2s, each rendered from MDX on the server. */
+async function renderSections(body: string) {
+  const chunks = body.split(/\n(?=## )/);
+  return Promise.all(
+    chunks.map(async (chunk) => {
+      const m = chunk.match(/^## (.*)\n/);
+      const heading = m ? m[1].replace(/\\(.)/g, '$1').trim() : '';
+      return { heading, node: await renderMdx(m ? chunk.slice(m[0].length) : chunk) };
+    }),
+  );
 }
 
 // Generate metadata server-side
 export async function generateMetadata({ params }: BlogPostProps): Promise<Metadata> {
   const { id } = await params;
-  const blog = await getBlog(id);
+  const found = await getBlog(id);
 
-  if (!blog) {
+  if (!found) {
     return {
       title: 'Blog Post Not Found',
       description: 'The requested blog post was not found. Browse our data recovery blog for expert tips and insights.',
     };
   }
 
-  const seoTitle = blogMetaTitle(blog.slug, blog.title);
-  const seoDescription = (blog.metaDescription || blog.excerpt).length > 155
-    ? (blog.metaDescription || blog.excerpt).substring(0, 152) + '...'
-    : (blog.metaDescription || blog.excerpt);
+  const { post, blog } = found;
+  const seoTitle = post.metaTitle || post.title;
+  const seoDescription = post.description;
 
   const keywords = [
     ...(blog.focusKeyword ? [blog.focusKeyword] : []),
@@ -94,7 +84,7 @@ export async function generateMetadata({ params }: BlogPostProps): Promise<Metad
     'disk doctor',
   ].join(', ');
 
-  const featuredImage = blog.featuredImage || blog.images?.[0] || 'https://www.diskdoctorsamerica.com/images/og-blog.jpg';
+  const featuredImage = blog.featuredImage ? `${SITE_URL}${blog.featuredImage}` : 'https://www.diskdoctorsamerica.com/images/og-blog.jpg';
   const canonicalUrl = `https://www.diskdoctorsamerica.com/blog/${blog.slug}`;
 
   return {
@@ -147,21 +137,19 @@ export async function generateMetadata({ params }: BlogPostProps): Promise<Metad
 // Server Component — blog content is in the initial HTML for crawlers
 export default async function BlogPost({ params }: BlogPostProps) {
   const { id } = await params;
-  const blog = await getBlog(id);
+  const found = await getBlog(id);
 
-  if (!blog) {
+  if (!found) {
     notFound();
   }
+  const { post, blog } = found;
 
-  // Only show published posts publicly
-  if (blog.status !== 'published') {
-    notFound();
+  // Old MongoDB UUID URL: send it to the slug URL.
+  if (id !== post.slug) {
+    permanentRedirect(`/blog/${post.slug}`);
   }
 
-  // If accessed via old UUID and slug exists, redirect to slug URL
-  if (blog.slug && id !== blog.slug && id === blog.id) {
-    redirect(`/blog/${blog.slug}`);
-  }
+  const sections = await renderSections(post.body);
 
   // Breadcrumb data
   const breadcrumbData = [
@@ -194,14 +182,14 @@ export default async function BlogPost({ params }: BlogPostProps) {
             __html: JSON.stringify(
               faqSchema(
                 blog.faqs
-                  .filter((faq: any) => faq?.question?.trim() && faq?.answer?.trim())
-                  .map((faq: any) => ({ question: faq.question.trim(), answer: faq.answer.trim() }))
+                  .filter((faq) => faq.question.trim() && faq.answer.trim())
+                  .map((faq) => ({ question: faq.question.trim(), answer: faq.answer.trim() }))
               )
             )
           }}
         />
       )}
-      <BlogPostContent blog={blog} relatedService={relatedServiceForPost(blog)} />
+      <BlogPostContent blog={blog} sections={sections} relatedService={relatedServiceBox(post)} />
     </>
   );
 }

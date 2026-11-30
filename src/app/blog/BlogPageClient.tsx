@@ -1,10 +1,9 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { motion, Variants } from 'framer-motion';
 import Link from 'next/link';
 import Image from 'next/image';
-import { currentBlogSlug } from '@/data/blogSlugs';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 
@@ -12,9 +11,9 @@ interface Blog {
   id: string;
   slug?: string;
   title: string;
-  content?: string;
-  sections?: { heading: string; content: string }[];
   excerpt: string;
+  /** Lower-case title + body text, for the search box. */
+  searchText: string;
   tags: string[];
   category?: string;
   readingTime?: number;
@@ -50,20 +49,23 @@ const cardVariants: Variants = {
 
 export default function BlogPageClient({
   initialBlogs,
-  initialSearch = '',
 }: {
   initialBlogs: Blog[];
-  initialSearch?: string;
 }) {
   const [blogs] = useState<Blog[]>(initialBlogs);
-  const [searchTerm, setSearchTerm] = useState(initialSearch);
+  const [searchTerm, setSearchTerm] = useState('');
+
+  // /blog?search=… (the WebSite SearchAction): read on the client so /blog itself stays static.
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search).get('search');
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    if (q) setSearchTerm(q);
+  }, []);
   const [selectedTag, setSelectedTag] = useState('');
 
   const filteredBlogs = blogs.filter(blog => {
     const searchLower = searchTerm.toLowerCase();
-    const contentMatch = blog.content ? blog.content.toLowerCase().includes(searchLower) : false;
-    const sectionsMatch = blog.sections ? blog.sections.some(s => s.heading.toLowerCase().includes(searchLower) || s.content.toLowerCase().includes(searchLower)) : false;
-    const matchesSearch = blog.title.toLowerCase().includes(searchLower) || contentMatch || sectionsMatch;
+    const matchesSearch = blog.searchText.includes(searchLower);
     const matchesTag = !selectedTag || blog.tags.includes(selectedTag);
     return matchesSearch && matchesTag;
   });
@@ -199,7 +201,7 @@ export default function BlogPageClient({
                       </span>
 
                       <Link
-                        href={`/blog/${currentBlogSlug(blog.slug || blog.id)}`}
+                        href={`/blog/${blog.slug || blog.id}`}
                         className="inline-flex items-center text-[var(--color-primary)] font-medium hover:underline"
                       >
                         Read More

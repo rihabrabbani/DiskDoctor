@@ -1,0 +1,62 @@
+---
+title: SSD not detected or showing 0 MB? What it means and what to do
+metaTitle: SSD Not Detected or Showing 0 MB?
+description: 'Your SSD vanished, shows 0 MB or a strange name like SATAFIRM S11? Here’s what failed, what not to try, and how the data can still be recovered.'
+publishDate: '2026-11-15T19:00:00.000Z'
+updated: '2026-11-15T19:00:00.000Z'
+author: DiskDoctor Team
+focusKeyword: ssd not detected
+category: Data Recovery
+tags:
+  - SSD recovery
+  - data recovery tips
+relatedService: /services/ssd-recovery
+readingTime: 5
+image: /lab/p10-ssd-nvme-board.webp
+imageAlt: Engineer testing an M.2 NVMe SSD on the bench
+faq:
+  - q: Can recovery software fix an SSD that shows 0 MB?
+    a: 'No. Software only sees what the controller reports, and a controller in safe mode reports almost nothing. The fix happens at the controller level.'
+  - q: Is my data gone if the SSD isn’t detected?
+    a: 'Usually not. In most cases the controller has failed, not the memory chips. The data stays recoverable as long as nobody formats or reflashes the drive.'
+  - q: Should I update the firmware?
+    a: Not on a drive that holds data you need. A firmware update can erase the drive’s map.
+  - q: How long does SSD recovery take?
+    a: Logical recoveries usually take 24–48 hours. Controller and firmware repairs are physical jobs and usually take 3–7 days.
+---
+
+An SSD rarely dies with a noise. One day it simply isn’t there. The laptop says “no bootable device”, Disk Utility or Disk Management doesn’t list it, or it shows up with the wrong size: 0 MB, 1 GB, or a strange model name instead of the brand. Portable SSDs do the same thing in their own way: the light blinks for a second and nothing mounts.
+
+That usually means the drive’s controller has stopped working properly, not that the data is gone.
+
+## What’s actually going on
+
+An SSD is flash memory chips run by a small computer, the controller. The controller keeps a map of where every piece of every file sits in the flash. That map changes all the time, because the controller spreads writes evenly and cleans up deleted blocks in the background.
+
+When the controller’s firmware hits an error it can’t handle, it often drops into a safe mode. In that mode it reports a placeholder: a tiny capacity, a firmware name such as “SATAFIRM S11”, or nothing at all. The files are still on the chips. What’s missing is the controller’s ability to find them.
+
+## What not to do
+
+-   **Don’t install a firmware update to “fix” it.** Firmware tools can reset the drive’s map, and with it any chance of reading your files.
+-   **Don’t initialise, format or “repair” it** when Windows or macOS asks. That writes new structures over the old ones.
+-   **Don’t keep plugging it in.** Each power-up gives a struggling controller another chance to make things worse.
+-   **Don’t run recovery software.** Software can only read what the controller shows it, and right now that’s nothing.
+-   **Don’t take a portable SSD apart.** On most portable SSDs the USB connection and the storage share one board, so there’s no “drive inside” to move to another enclosure.
+
+## What you can safely check
+
+1.  Try a different cable and port once, and a different computer once.
+2.  On a desktop, check whether the drive appears in the BIOS or UEFI setup.
+3.  Write down the exact model and capacity from the label.
+
+If it still doesn’t show up correctly, stop there and keep the drive unplugged.
+
+## Why deleted files on an SSD are different
+
+If your SSD works but you deleted something by mistake, act fast for a different reason. Most SSDs use [TRIM](https://en.wikipedia.org/wiki/Trim_\(computing\)), which tells the drive which blocks are free so it can erase them in the background. The longer the drive stays on, the less chance of getting deleted files back. Shut it down and contact us.
+
+## How SSD recovery works in a lab
+
+We identify the controller and its failure mode, then use specialised tools to talk to the controller below the operating system. The goal is to get the drive’s map working again long enough to make a full copy. Many modern SSDs encrypt everything with a key held inside the controller, so swapping the memory chips into another device usually doesn’t work. Repairing the controller’s access is the way in. Once we have a copy, we check the files you named and return them on new media.
+
+Read more about [SSD and NVMe recovery](/services/ssd-recovery), or [ship your drive to us free both ways](/mail-in-data-recovery).

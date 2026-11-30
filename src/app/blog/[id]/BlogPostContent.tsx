@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { motion } from 'framer-motion';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -11,8 +11,6 @@ interface Blog {
     id: string;
     slug?: string;
     title: string;
-    content?: string;
-    sections?: { heading: string; content: string; image?: string | null; insertCtaAfter?: boolean }[];
     faqs?: { question: string; answer: string }[];
     keyTakeaways?: string[];
     excerpt: string;
@@ -28,10 +26,14 @@ interface Blog {
 
 interface BlogPostContentProps {
     blog: Blog;
+    /** The post body split at its H2s, rendered from MDX on the server. */
+    sections: { heading: string; node: ReactNode }[];
     relatedService?: { href: string; label: string; description: string } | null;
 }
 
-const CTA_CONTENT = [
+type CtaCopy = { title: string; description: string; buttonText: string };
+
+const CTA_CONTENT: CtaCopy[] = [
     {
         title: "Need Professional Data Recovery?",
         description: "Don't risk permanent data loss. Our ISO 9001 certified lab has a 95% success rate recovering critical data from failed hard drives, SSDs and RAID arrays.",
@@ -46,7 +48,7 @@ const CTA_CONTENT = [
 
 const CTA_DESIGNS = [
     // Design 1: Professional Clean Tech (Brand consistent: Dark background with green primary)
-    (cta: any, key: number) => (
+    (cta: CtaCopy, key: number) => (
         <div key={`cta-${key}`} className="my-10 clear-both relative bg-[#0f172a] rounded-2xl border border-slate-800 shadow-xl overflow-hidden">
             <div className="absolute top-0 right-0 w-32 h-32 bg-[var(--color-primary)] rounded-full filter blur-[60px] opacity-10 transform translate-x-1/2 -translate-y-1/2"></div>
 
@@ -79,7 +81,7 @@ const CTA_DESIGNS = [
         </div>
     ),
     // Design 2: Compact Critical Alert Card
-    (cta: any, key: number) => (
+    (cta: CtaCopy, key: number) => (
         <div key={`cta-${key}`} className="my-10 clear-both relative bg-[#171717] rounded-2xl border-l-4 border-l-red-500 border-y border-r border-[#262626] shadow-md overflow-hidden">
             <div className="flex flex-col sm:flex-row items-center sm:items-start md:items-center p-6 sm:p-8 gap-6">
                 <div className="hidden sm:flex flex-shrink-0 w-12 h-12 bg-red-500/10 rounded-full items-center justify-center border border-red-500/20">
@@ -106,7 +108,7 @@ const CTA_DESIGNS = [
     )
 ];
 
-export default function BlogPostContent({ blog, relatedService }: BlogPostContentProps) {
+export default function BlogPostContent({ blog, sections, relatedService }: BlogPostContentProps) {
     const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(null);
 
     const formatDate = (dateString: string) => {
@@ -117,7 +119,7 @@ export default function BlogPostContent({ blog, relatedService }: BlogPostConten
         });
     };
 
-    const featuredImage = blog.featuredImage || blog.images?.[0] || null;
+    const featuredImage = blog.featuredImage || null;
 
     return (
         <div className="min-h-screen bg-[var(--color-background)] text-[var(--color-foreground)]">
@@ -230,23 +232,8 @@ export default function BlogPostContent({ blog, relatedService }: BlogPostConten
                             )}
                         </motion.header>
 
-                        {/* Fallback for legacy monolithic blogs */}
-                        {blog.content && (!blog.sections || blog.sections.length === 0) && (
-                            <motion.article
-                                className="prose prose-lg max-w-none"
-                                initial={{ opacity: 0, y: 20 }}
-                                animate={{ opacity: 1, y: 0 }}
-                                transition={{ duration: 0.8, delay: 0.3 }}
-                            >
-                                <div
-                                    className="leading-relaxed blog-content"
-                                    dangerouslySetInnerHTML={{ __html: blog.content.replace(/<p>\s*<\/p>/g, '') }}
-                                />
-                            </motion.article>
-                        )}
-
                         {/* Modern Block-based Rendering */}
-                        {blog.sections && blog.sections.length > 0 && (
+                        {sections.length > 0 && (
                             <motion.article
                                 className="prose prose-lg max-w-none"
                                 initial={{ opacity: 0, y: 20 }}
@@ -270,13 +257,11 @@ export default function BlogPostContent({ blog, relatedService }: BlogPostConten
                                 {(() => {
                                     let ctaRenderCount = 0;
 
-                                    return blog.sections.map((section, index) => {
-                                        const isRight = index % 2 === 0;
-                                        const floatClass = isRight ? 'sm:float-right sm:ml-8' : 'sm:float-left sm:mr-8';
+                                    return sections.map((section, index) => {
 
                                         let ctaComponent = null;
-                                        const midPoint = Math.floor((blog.sections?.length || 0) / 2);
-                                        const shouldShowCta = ctaRenderCount < 2 && (section.insertCtaAfter || index === midPoint || (index === 0 && blog.sections!.length < 3));
+                                        const midPoint = Math.floor(sections.length / 2);
+                                        const shouldShowCta = ctaRenderCount < 2 && (index === midPoint || (index === 0 && sections.length < 3));
 
                                         if (shouldShowCta) {
                                             const designIndex = ctaRenderCount;
@@ -288,23 +273,12 @@ export default function BlogPostContent({ blog, relatedService }: BlogPostConten
                                             <div key={index} className="mb-10">
                                                 {section.heading && <h2 className="text-3xl font-bold mb-6 text-[var(--color-text-primary)] mt-12 clear-both">{section.heading}</h2>}
 
-                                                {section.image && (
-                                                    <figure className={`mb-6 mt-2 ${floatClass} w-full sm:w-[45%] lg:w-[40%] clear-none rounded-xl overflow-hidden shadow-[var(--shadow-lg)] border border-[var(--color-border)]`} style={{ display: 'block' }}>
-                                                        <Image
-                                                            src={section.image}
-                                                            alt={section.heading || 'Blog image'}
-                                                            width={600}
-                                                            height={600}
-                                                            className="w-full h-auto !m-0 aspect-square object-cover"
-                                                        />
-                                                    </figure>
-                                                )}
-
                                                 <div
                                                     className="leading-relaxed blog-content"
                                                     style={{ fontSize: '1.125rem', lineHeight: '1.75' }}
-                                                    dangerouslySetInnerHTML={{ __html: section.content }}
-                                                />
+                                                >
+                                                    {section.node}
+                                                </div>
 
                                                 {/* Injected Unique CTA Banner */}
                                                 {ctaComponent}

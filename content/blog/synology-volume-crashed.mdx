@@ -1,0 +1,63 @@
+---
+title: 'Synology says "volume crashed": what to do and what not to click'
+metaTitle: Synology Volume Crashed? What to Do First
+description: 'Synology DSM says your volume or storage pool crashed? Here’s what it means, what not to click, and how to keep your data recoverable.'
+publishDate: '2026-11-29T19:00:00.000Z'
+updated: '2026-11-29T19:00:00.000Z'
+author: DiskDoctor Team
+focusKeyword: synology volume crashed
+category: Data Recovery
+tags:
+  - NAS recovery
+  - RAID technology
+relatedService: /services/raid-recovery
+readingTime: 5
+image: /lab/p9-nas-units-bench.webp
+imageAlt: 'Synology, QNAP and Buffalo NAS units on the bench with their drives labelled by slot'
+faq:
+  - q: Can I fix a crashed Synology volume myself?
+    a: 'Sometimes DSM’s own repair works when only one disk failed and the others are healthy. If you can’t confirm that, or the data has no other copy, image the disks first.'
+  - q: Should I replace the failed disk and let it rebuild?
+    a: 'Only if you’re sure the remaining disks are healthy and you have a backup. A rebuild reads every sector of every disk, which is when a second weak disk tends to fail.'
+  - q: Do I need to send the whole NAS?
+    a: 'Usually just the disks, labelled with their bay numbers. Send the unit too if it uses an SSD cache or hardware encryption.'
+  - q: How long does NAS recovery take?
+    a: 'RAID and NAS recoveries usually take 3–7 days, depending on the number and condition of the disks.'
+---
+
+DSM’s Storage Manager shows a red status: “Crashed”. Your shared folders are gone or read-only, and the NAS may be beeping. It’s one of the most stressful screens an office or home user can see, because the NAS was supposed to be the backup.
+
+A crashed volume is often recoverable. What you do in the next hour decides how much.
+
+## What “crashed” means
+
+A Synology volume sits on a storage pool, usually SHR or RAID 5/6, built from several disks. DSM marks the pool or volume as crashed when it can no longer keep it consistent. The usual causes:
+
+-   more disks failed than the RAID level can survive (two in SHR-1 or RAID 5);
+-   a disk dropped out and a second failed during the rebuild;
+-   the file system (Btrfs or ext4) was damaged, often after a power cut;
+-   an SSD cache failed, especially a read-write cache.
+
+Synology’s own [knowledge base article on crashed volumes](https://kb.synology.com/en-af/DSM/tutorial/What_do_I_do_when_a_volume_crashes) covers the official steps. The advice below is about protecting the data while you decide.
+
+## What not to click
+
+-   **Repair.** A repair is a rebuild. If another disk is weak, the rebuild is the most likely moment for it to fail, and a failed rebuild can scramble the data.
+-   **Remove or create a pool, or reinstall DSM.** These write new structures over the old ones.
+-   **Swap disks around or pull and re-seat them while the NAS is on.** Disk order matters for reconstruction.
+-   **File system repair commands** from the command line, unless you have a full copy of every disk first.
+
+## What to do instead
+
+1.  **If shares are still readable,** copy off the most important folders first, once. Don’t try to copy everything.
+2.  **If not, shut the NAS down from DSM** (or hold the power button) rather than leaving it to retry.
+3.  **Label each disk with its bay number** before removing anything, and take a photo of Storage Manager.
+4.  **Write down** the model, the DSM version, the pool type (SHR, RAID 5, RAID 6), and what happened just before the crash: power cut, new disk, update.
+
+## How we recover a crashed Synology
+
+We never work on the original disks. Each disk is cloned in our lab, including the ones DSM marked as failed, which are often still readable. Synology’s SHR is built on standard Linux RAID and volume tools, so we can rebuild the pool from the clones in software, in the right order, and then rebuild the Btrfs or ext4 file system. We confirm the folders you named before we copy anything back.
+
+For businesses we log intake and serial numbers, restrict access, and provide a written chain of custody on request.
+
+Read more about [NAS recovery](/services/nas-recovery) and [RAID recovery](/services/raid-recovery), or [contact us](/contact) before you click anything.

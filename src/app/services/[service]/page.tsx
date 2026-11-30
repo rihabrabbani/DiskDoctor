@@ -15,6 +15,7 @@ import { coreServicePages, getCoreServicePage } from '@/data/corePages';
 import CorePageLayout from '@/components/corePage/CorePageLayout';
 import { SITE_URL } from '@/lib/site';
 import { GONE_SERVICE_IDS } from '@/lib/gone';
+import { NOINDEX_SERVICE_IDS } from '@/lib/noindex';
 
 export const dynamicParams = false;
 
@@ -82,7 +83,7 @@ export async function generateMetadata({ params }: ServicePageProps) {
     alternates: {
       canonical: `${SITE_URL}/services/${service}`,
     },
-    robots: { index: true, follow: true },
+    robots: { index: !NOINDEX_SERVICE_IDS.includes(service), follow: true },
   };
 }
 

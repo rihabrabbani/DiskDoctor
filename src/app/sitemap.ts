@@ -4,6 +4,7 @@ import { coreServicePages, dataRecoveryCost, mailInDataRecovery } from '@/data/c
 import { liveStaticBlogPosts, staticBlogPosts } from '@/data/staticBlogPosts'
 import { currentBlogSlug } from '@/data/blogSlugs'
 import { GONE_BLOG_SLUGS, GONE_SERVICE_IDS } from '@/lib/gone'
+import { NOINDEX_SERVICE_IDS } from '@/lib/noindex'
 import { locations } from '@/data/locations'
 import clientPromise, { DB_NAME, COLLECTION_NAME } from '@/lib/mongodb'
 import { blogModifiedAt } from '@/data/blogEdits'
@@ -94,7 +95,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Service pages
   const serviceIds = new Set(
     [...coreServicePages.map((page) => page.id), ...allServices.map((service) => service.id)].filter(
-      (id) => !GONE_SERVICE_IDS.includes(id),
+      (id) => !GONE_SERVICE_IDS.includes(id) && !NOINDEX_SERVICE_IDS.includes(id),
     ),
   )
   const servicePages = Array.from(serviceIds, (id) => ({

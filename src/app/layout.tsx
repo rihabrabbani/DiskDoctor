@@ -1,13 +1,11 @@
 import type { Metadata } from "next";
 import Script from "next/script";
 import "./globals.css";
-import { ThemeProvider } from "@/contexts/ThemeContext";
 import GlobalSchema from "@/components/seo/GlobalSchema";
 import AnalyticsClicks from "@/components/analytics/AnalyticsClicks";
 import HubspotPageViews from "@/components/analytics/HubspotPageViews";
 import FirstTouch from "@/components/analytics/FirstTouch";
 import StickyMobileBar from "@/components/layout/StickyMobileBar";
-import { LIGHT_ONLY_PATH } from '@/lib/lightOnly';
 import { SITE_URL, SITE_URL_SLASH } from "@/lib/site";
 
 // GTM is the only Google tag on the site: GA4, Google Ads conversions and remarketing all live in the container.
@@ -82,18 +80,9 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
+  // One light theme everywhere: nothing on the site changes with the visitor's OS theme (R1.3).
   return (
-    <html lang="en" suppressHydrationWarning>
-      <head>
-        {/* Set the theme before first paint, so dark-mode visitors don't see the light theme flash first.
-            ThemeContext applies the same rule after hydration. Light-only pages (/thank-you) skip dark mode. */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html:
-              `try{var l=${LIGHT_ONLY_PATH}.test(location.pathname),d=document.documentElement,t=l?'light':localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');d.className=t;if(l)d.style.colorScheme='light'}catch(e){}`,
-          }}
-        />
-      </head>
+    <html lang="en" style={{ colorScheme: 'light' }}>
       <body className="pb-16 lg:pb-0">
         {gtmId ? (
           <>
@@ -119,13 +108,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           </>
         ) : null}
         <GlobalSchema />
-        <ThemeProvider>
-          <AnalyticsClicks />
-          <HubspotPageViews />
-          <FirstTouch />
-          {children}
-          <StickyMobileBar />
-        </ThemeProvider>
+        <AnalyticsClicks />
+        <HubspotPageViews />
+        <FirstTouch />
+        {children}
+        <StickyMobileBar />
       </body>
     </html>
   );

@@ -3,6 +3,9 @@
 
 
 :root {
+  /* One light theme; the site never follows the OS dark-mode setting (R1.3). */
+  color-scheme: light;
+
   /* Primary palette */
   --color-primary-50: #e6f7ee;
   --color-primary-100: #c2ebd6;
@@ -39,7 +42,6 @@
   --color-neutral-800: #343a40;
   --color-neutral-900: #212529;
 
-  /* Light mode defaults */
   --color-background: var(--color-neutral-50);
   --color-foreground: var(--color-neutral-900);
   
@@ -77,53 +79,10 @@
   --font-mono: var(--font-geist-mono);
 }
 
-/* Dark mode styles */
-html.dark {
-  /* Dark mode background & foreground */
-  --color-background: #121212;
-  --color-foreground: #f5f5f5;
-  
-  /* Dark mode surface colors */
-  --color-surface-100: #1e1e1e;
-  --color-surface-200: #252525;
-  --color-surface-300: #2e2e2e;
-  
-  /* The light green tints (hero gradients, tags, tinted cards) become dark green tints,
-     so text set in --color-text-* stays readable on them. */
-  --color-primary-50: #0f2a1e;
-  --color-primary-100: #133626;
-  --color-primary-200: #1d5039;
-
-  /* Dark mode primary palette adjustments */
-  --color-primary: var(--color-primary-500);
-  --color-primary-hover: var(--color-primary-400);
-  --color-primary-focus: var(--color-primary-600);
-
-  /* Dark mode accent palette adjustments */
-  --color-accent: var(--color-accent-500);
-  --color-accent-hover: var(--color-accent-400);
-  --color-accent-focus: var(--color-accent-600);
-  
-  /* Dark mode typography */
-  --color-text-primary: #f5f5f5;
-  --color-text-secondary: #d1d1d1;
-  --color-text-tertiary: #a0a0a0;
-  
-  /* Dark mode border */
-  --color-border: #333333;
-  --color-border-hover: #444444;
-  
-  /* Dark mode shadows */
-  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.3);
-  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -1px rgba(0, 0, 0, 0.2);
-  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.3), 0 4px 6px -2px rgba(0, 0, 0, 0.2);
-}
-
 body {
   background: var(--color-background);
   color: var(--color-foreground);
   font-family: var(--font-sans), system-ui, sans-serif;
-  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 /* Typography styles */
@@ -220,60 +179,7 @@ body {
   font-weight: 700;
 }
 
-/* HubSpot form dark-mode overrides */
-html.dark .hs-form,
-html.dark .hs-form label,
-html.dark .hs-form legend,
-html.dark .hs-form .hs-richtext,
-html.dark .hs-form .hs-error-msg,
-html.dark .hs-form .hs-main-font-element {
-  color: var(--color-text-primary) !important;
-}
-
-html.dark .hs-form input,
-html.dark .hs-form textarea,
-html.dark .hs-form select {
-  color: var(--color-text-primary) !important;
-  background-color: var(--color-surface-200) !important;
-  border-color: var(--color-border) !important;
-}
-
-html.dark .hs-form input::placeholder,
-html.dark .hs-form textarea::placeholder {
-  color: var(--color-text-tertiary) !important;
-  opacity: 1;
-}
-
-/* HubSpot Forms v3 (hsfc-*) dark-mode token overrides */
-html.dark #hubspot-contact-form {
-  --hsf-global__color: var(--color-text-primary);
-  --hsf-field-label__color: var(--color-text-primary);
-  --hsf-field-input__color: var(--color-text-primary);
-  --hsf-field-input__background-color: var(--color-surface-200);
-  --hsf-field-input__border-color: var(--color-border);
-  --hsf-field-input__placeholder-color: var(--color-text-tertiary);
-  --hsf-field-input__border-radius: 8px;
-}
-
-html.dark #hubspot-contact-form .hsfc-FieldLabel,
-html.dark #hubspot-contact-form .hsfc-RichText,
-html.dark #hubspot-contact-form .hsfc-RichText p,
-html.dark #hubspot-contact-form .hsfc-RichText span,
-html.dark #hubspot-contact-form .hsfc-Form__Disclaimer,
-html.dark #hubspot-contact-form .hsfc-Text,
-html.dark #hubspot-contact-form .hsfc-Heading {
-  color: var(--color-text-primary) !important;
-}
-
-html.dark #hubspot-contact-form .hsfc-TextInput,
-html.dark #hubspot-contact-form .hsfc-Select__Input,
-html.dark #hubspot-contact-form .hsfc-Textarea {
-  color: var(--color-text-primary) !important;
-  background-color: var(--color-surface-200) !important;
-  border-color: var(--color-border) !important;
-}
-
-/* Force HubSpot form to stay light in both themes */
+/* HubSpot form: light, matching the site */
 #hubspot-contact-form,
 #hubspot-contact-form .hsfc-Form,
 #hubspot-contact-form .hs-form {

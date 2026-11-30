@@ -77,8 +77,14 @@ const BRING_IN_FAQ: Record<Region, { q: string; a: string }> = {
 };
 const MERGED_FAQ = 'Can I bring my drive to your Tysons office?';
 
+// Ads v6 follow-up (30 Nov): two pages already ask about turnaround. There the page's own question (answer
+// unchanged) takes first place instead of the generic one, so turnaround is asked only once.
+const OWN_TURNAROUND_FAQ = new Set(['How fast can you recover my data?', 'How long does hard disk recovery take?']);
+
 export function trustFaq(p: TrustPageData): TrustPageData['faq'] {
-  return [TURNAROUND_FAQ, BRING_IN_FAQ[p.region], ...p.faq.filter((f) => f.q !== MERGED_FAQ)];
+  const own = p.faq.find((f) => OWN_TURNAROUND_FAQ.has(f.q));
+  const rest = p.faq.filter((f) => f !== own && f.q !== MERGED_FAQ);
+  return [own ?? TURNAROUND_FAQ, BRING_IN_FAQ[p.region], ...rest];
 }
 
 /** A review by id. Maryland pages may only use Columbia reviews, Virginia pages only Tysons ones. */

@@ -130,13 +130,13 @@ export const columbiaLocalBusinessSchema = {
   }
 }
 
-// Tysons, VA: office by appointment. No opening hours, because there are no walk-in hours.
+// Tysons, VA: walk-in office, Monday to Friday 9–5 (client, 28 Nov 2026; SEO v7).
 export const tysonsLocalBusinessSchema = {
   "@context": "https://schema.org",
   "@type": "LocalBusiness",
   "@id": TYSONS_ID,
   "name": "DiskDoctor Data Recovery — Tysons, VA Office",
-  "description": "Northern Virginia office, by appointment, for hard drive, SSD, RAID and server data recovery. Free evaluation.",
+  "description": "Northern Virginia office for hard drive, SSD, RAID and server data recovery. Walk-ins Monday to Friday, 9 to 5. Free evaluation.",
   "url": `${SITE}/tysons-va`,
   "hasMap": TYSONS_MAPS_URL,
   "image": `${SITE}/images/logo.png`,
@@ -154,7 +154,15 @@ export const tysonsLocalBusinessSchema = {
     "@type": "GeoCoordinates",
     "latitude": 38.9182,
     "longitude": -77.2228
-  }
+  },
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      "opens": "09:00",
+      "closes": "17:00"
+    }
+  ]
 }
 
 const serviceAreaServed = [

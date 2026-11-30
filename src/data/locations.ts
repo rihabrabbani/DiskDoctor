@@ -13,7 +13,7 @@ export interface LocationData {
     lng: number;
   };
   isHeadOffice?: boolean;
-  isAppointmentOnly?: boolean;
+  isTysonsOffice?: boolean;
   metaDescription: string;
   heroDescription: string;
   localKeywords: string[];
@@ -119,7 +119,7 @@ export const locations: LocationData[] = [
     address: 'Serving Alexandria Metro Area',
     zipCode: '22301',
     coordinates: { lat: 38.8048, lng: -77.0469 },
-    metaDescription: "Alexandria VA data recovery for hard drives, SSDs and RAID. Our Tysons office by appointment, or ship it to us free both ways. Free evaluation. Call (410) 937-7332.",
+    metaDescription: "Alexandria VA data recovery for hard drives, SSDs and RAID. Walk in to our Tysons office Mon–Fri 9–5, or ship it to us free both ways. Free evaluation. Call (410) 937-7332.",
     heroDescription: "Hard drive, SSD and RAID recovery for Alexandria. Stop using a clicking drive. Do not rebuild a NAS.",
     localKeywords: [
       'data recovery Alexandria VA',
@@ -148,7 +148,7 @@ export const locations: LocationData[] = [
     address: 'Serving Arlington Metro Area',
     zipCode: '22201',
     coordinates: { lat: 38.8816, lng: -77.0910 },
-    metaDescription: "Arlington VA data recovery for RAID, SSDs and hard drives. Our Tysons office by appointment, or ship it to us free both ways. Free evaluation. Call (410) 937-7332.",
+    metaDescription: "Arlington VA data recovery for RAID, SSDs and hard drives. Walk in to our Tysons office Mon–Fri 9–5, or ship it to us free both ways. Free evaluation. Call (410) 937-7332.",
     heroDescription: "Arlington-area hard drive, SSD and RAID recovery. Contractor and office media welcome, with chain-of-custody on request.",
     localKeywords: [
       'data recovery Arlington VA',
@@ -289,8 +289,8 @@ export const locations: LocationData[] = [
     address: 'Serving McLean Metro Area',
     zipCode: '22101',
     coordinates: { lat: 38.9343, lng: -77.1775 },
-    metaDescription: "McLean VA data recovery via our Tysons office, by appointment, or ship it to us free both ways. Free evaluation. Call (410) 937-7332.",
-    heroDescription: "McLean and Langley clients can meet us at our Tysons office by appointment, or ship the drive to us free both ways.",
+    metaDescription: "McLean VA data recovery via our Tysons office, walk-ins Mon–Fri 9–5, or ship it to us free both ways. Free evaluation. Call (410) 937-7332.",
+    heroDescription: "McLean and Langley clients can walk in to our Tysons office, Monday to Friday, 9 to 5, or ship the drive to us free both ways.",
     localKeywords: [
       'data recovery McLean VA',
       'McLean Virginia data recovery',
@@ -320,9 +320,9 @@ export const locations: LocationData[] = [
     address: '8300 Boone Blvd Suite 513, Tysons, VA 22182',
     zipCode: '22182',
     coordinates: { lat: 38.9182, lng: -77.2228 },
-    isAppointmentOnly: true,
-    metaDescription: "Tysons VA data recovery office at 8300 Boone Blvd Suite 513, by appointment. Hard drive, SSD, RAID and server recovery. Free evaluation. Call (571) 202-8529.",
-    heroDescription: "Our Northern Virginia office in Tysons, by appointment. Call ahead so someone is here to meet you.",
+    isTysonsOffice: true,
+    metaDescription: "Tysons VA data recovery office, 8300 Boone Blvd Suite 513. Walk in Mon–Fri 9–5 with a failed hard drive, SSD or RAID. Free evaluation. (571) 202-8529",
+    heroDescription: "Our Northern Virginia office in Tysons. Walk in Monday to Friday, 9 to 5.",
     localKeywords: [
       'data recovery Tysons VA',
       'Tysons Corner data recovery',
@@ -351,8 +351,8 @@ export const locations: LocationData[] = [
     address: 'Serving Great Falls Metro Area',
     zipCode: '22066',
     coordinates: { lat: 39.0012, lng: -77.2883 },
-    metaDescription: "Great Falls VA data recovery with our Tysons office by appointment, or ship it to us free both ways. Free evaluation. Call (410) 937-7332.",
-    heroDescription: "Great Falls and Reston-area recovery, with our Tysons office by appointment.",
+    metaDescription: "Great Falls VA data recovery with our walk-in Tysons office (Mon–Fri 9–5), or ship it to us free both ways. Free evaluation. Call (410) 937-7332.",
+    heroDescription: "Great Falls and Reston-area recovery, with walk-ins at our Tysons office Monday to Friday, 9 to 5.",
     localKeywords: [
       'data recovery Great Falls VA',
       'Great Falls Virginia data recovery',

@@ -4,6 +4,8 @@ import clientPromise, { DB_NAME, COLLECTION_NAME } from '@/lib/mongodb';
 import { liveStaticBlogPosts } from '@/data/staticBlogPosts';
 import { SITE_URL } from '@/lib/site';
 import { GONE_BLOG_SLUGS, isGoneTag } from '@/lib/gone';
+import { applyBlogEdits } from '@/data/blogEdits';
+import { currentBlogSlug } from '@/data/blogSlugs';
 
 export const metadata: Metadata = {
   title: 'Data Recovery Blog',
@@ -38,9 +40,9 @@ async function getPublishedBlogs() {
       .sort({ createdAt: -1 })
       .toArray();
 
-    const mongoItems = blogs.map((blog: any) => ({
+    const mongoItems = blogs.map((blog: any) => applyBlogEdits({
       id: blog.id,
-      slug: blog.slug || blog.id,
+      slug: currentBlogSlug(blog.slug || blog.id),
       title: blog.title,
       excerpt: blog.excerpt,
       tags: blog.tags || [],

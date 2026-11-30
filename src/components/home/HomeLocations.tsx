@@ -3,7 +3,7 @@ import { locations } from '@/data/locations';
 import { COLUMBIA_MAPS_URL, PHONE_TEL, TYSONS_MAPS_URL } from '@/lib/site';
 import LabFigure from '@/components/lab/LabFigure';
 
-const serviceAreas = locations.filter((location) => !location.isHeadOffice && !location.isAppointmentOnly);
+const serviceAreas = locations.filter((location) => !location.isHeadOffice && !location.isTysonsOffice);
 
 export default function HomeLocations() {
   return (
@@ -54,7 +54,7 @@ export default function HomeLocations() {
 
           <div className="flex flex-col bg-[var(--color-surface-100)] border border-[var(--color-border)] rounded-2xl p-6 lg:p-8">
             <h3 className="text-xl font-semibold text-[var(--color-text-primary)] mb-1">Tysons, VA</h3>
-            <p className="text-[var(--color-primary)] font-medium mb-4">Office, by appointment</p>
+            <p className="text-[var(--color-primary)] font-medium mb-4">Office · walk-ins Mon–Fri 9–5</p>
             <address className="not-italic text-[var(--color-text-secondary)] leading-relaxed mb-6">
               8300 Boone Blvd, Suite 513
               <br />
@@ -80,7 +80,7 @@ export default function HomeLocations() {
                 href="/contact"
                 className="inline-block mt-3 px-6 py-3 bg-[var(--color-primary)] hover:bg-[var(--color-primary-hover)] text-[var(--color-text-inverse)] rounded-lg font-semibold transition-all"
               >
-                Book an appointment
+                Get a free evaluation
               </Link>
             </div>
           </div>

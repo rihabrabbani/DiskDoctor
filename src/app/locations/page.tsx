@@ -11,7 +11,7 @@ import { OFFICE_MAPS, PHONE_DISPLAY, PHONE_TEL, SITE_URL } from '@/lib/site';
 export const metadata: Metadata = {
   title: 'Data Recovery Locations | MD VA DC',
   description:
-    'Columbia MD lab and Tysons VA appointment office, plus service areas across Maryland, Virginia, and Washington DC. Free evaluation. Call (410) 937-7332.',
+    'Our Columbia, MD lab and Tysons, VA office, plus service areas across Maryland, Virginia and Washington DC. Free evaluation. Call (410) 937-7332.',
   alternates: { canonical: `${SITE_URL}/locations` },
 };
 
@@ -29,7 +29,7 @@ export default function LocationsPage() {
               Locations and service areas
             </h1>
             <p className="text-xl text-[var(--color-text-secondary)] leading-relaxed">
-              Our lab is in Columbia, Maryland, and our Tysons, Virginia office sees clients by appointment.
+              Our lab is in Columbia, Maryland, and our Tysons, Virginia office takes walk-ins Monday to Friday, 9 to 5.
               Other cities on this site are service areas — not extra storefronts.
             </p>
           </div>
@@ -47,7 +47,7 @@ export default function LocationsPage() {
                         <Link href={`/${location.slug}`} className="hover:text-[var(--color-primary)]">
                           {location.fullName}
                           {location.isHeadOffice ? ' — Head office' : ''}
-                          {location.isAppointmentOnly ? ' — Appointment only' : ''}
+                          {location.isTysonsOffice ? ' — Office' : ''}
                         </Link>
                       </h3>
                       <p className="text-[var(--color-text-secondary)] mt-2">{location.address}</p>

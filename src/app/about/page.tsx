@@ -11,7 +11,7 @@ export const metadata: Metadata = {
     absolute: 'About the Columbia MD Lab | Disk Doctors',
   },
   description:
-    'DiskDoctor runs an ISO 9001 certified lab at 10015 Old Columbia Rd, Columbia, MD, and a Tysons, VA office by appointment. Recovering data since 1991.',
+    'DiskDoctor runs an ISO 9001 certified lab at 10015 Old Columbia Rd, Columbia, MD, and an office in Tysons, VA. Recovering data since 1991.',
   alternates: { canonical: `${SITE_URL}/about` },
 };
 
@@ -37,7 +37,7 @@ export default function AboutPage() {
             Head office and recovery lab: {COLUMBIA_ADDRESS}. Walk-in weekdays 8:30 a.m.–5:00 p.m.
             24/7 emergency line:{' '}
             <a className="text-[var(--color-primary)] font-semibold" href={PHONE_TEL}>{PHONE_DISPLAY}</a>.
-            Tysons: {TYSONS_ADDRESS}, an office by appointment. Call ahead so someone is here to meet you.
+            Tysons: {TYSONS_ADDRESS}, an office open for walk-ins Monday to Friday, 9 a.m.–5 p.m.
             Recovery work is performed in the Columbia lab.
           </p>
           <p>

@@ -60,7 +60,7 @@ export const nasRecovery: CorePage = {
         'The folders that matter most, so we check those first',
       ],
       closing: [
-        'All recovery work happens at our head office and lab, 10015 Old Columbia Rd, Suite B 215, Columbia, MD 21046. Walk in Monday to Friday, 8:30 a.m. to 5:00 p.m. Our Tysons, VA office at 8300 Boone Blvd, Suite 513 is by appointment. You can also ship the disks to us free both ways. Pickup is available too; call or use the form for details. On-site diagnostics are also available, call for details.',
+        'All recovery work happens at our head office and lab, 10015 Old Columbia Rd, Suite B 215, Columbia, MD 21046. Walk in Monday to Friday, 8:30 a.m. to 5:00 p.m. Our Tysons, VA office at 8300 Boone Blvd, Suite 513 takes walk-ins Monday to Friday, 9 a.m. to 5 p.m. You can also ship the disks to us free both ways. Pickup is available too; call or use the form for details. On-site diagnostics are also available, call for details.',
       ],
     },
     {

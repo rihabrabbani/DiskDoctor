@@ -42,7 +42,7 @@ export function absoluteUrl(path = '/'): string {
 
 // Used by Header, Footer and GlobalSchema (server-rendered with the right path, so pages stay static).
 // Brief 9 Nov, section 6: Virginia pages never mention the Columbia lab or where recovery is done, and
-// never imply a lab in Virginia. Tysons is only ever "our Tysons office, by appointment".
+// never imply a lab in Virginia. Tysons is only ever "our Tysons office" (walk-ins Mon–Fri 9–5, client 28 Nov).
 export const VIRGINIA_CITY_SLUGS = ['tysons-va', 'mclean-va', 'arlington-va', 'alexandria-va', 'great-falls-va'];
 
 export function isVirginiaPath(pathname: string | null | undefined): boolean {

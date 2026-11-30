@@ -8,9 +8,11 @@ import { telHref } from '@/lib/site';
 
 interface LocationContactProps {
   location: LocationData;
+  /** Set on pages with the inline form (SEO v7): this card links to it instead of a second form. */
+  formHref?: string;
 }
 
-export default function LocationContact({ location }: LocationContactProps) {
+export default function LocationContact({ location, formHref }: LocationContactProps) {
   return (
     <section id="contact" data-track-position="form_intro" className="py-20 bg-[var(--color-background)]">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
@@ -126,9 +128,9 @@ export default function LocationContact({ location }: LocationContactProps) {
                         </a>
                       </p>
                     )}
-                    {location.isAppointmentOnly && (
+                    {location.isTysonsOffice && (
                       <p className="text-sm text-[var(--color-text-secondary)] font-semibold mt-2">
-                        By appointment. Call ahead so someone is here to meet you.
+                        Walk-ins welcome
                       </p>
                     )}
                     {location.isHeadOffice && (
@@ -158,7 +160,7 @@ export default function LocationContact({ location }: LocationContactProps) {
                       <div className="flex justify-between">
                         <span>Monday - Friday:</span>
                         <span className="font-medium">
-                          {location.isAppointmentOnly ? 'By appointment' : '8:30 AM - 5:00 PM'}
+                          {location.isTysonsOffice ? '9:00 AM - 5:00 PM' : '8:30 AM - 5:00 PM'}
                         </span>
                       </div>
                       <div className="flex justify-between">
@@ -183,11 +185,28 @@ export default function LocationContact({ location }: LocationContactProps) {
                   Get Your Free Evaluation
                 </h3>
 
-                <HubspotContactForm />
+                {formHref ? (
+                  <>
+                    <p className="text-[var(--color-text-secondary)] leading-relaxed mb-6">
+                      Tell us what failed in two quick steps. We reply within one business day.
+                    </p>
+                    <a
+                      href={formHref}
+                      className="inline-flex items-center px-8 py-4 bg-[var(--color-accent)] text-[var(--color-text-inverse)] font-semibold rounded-lg hover:bg-[var(--color-accent-hover)] transition-colors"
+                    >
+                      Start your free evaluation
+                    </a>
+                    <p className="text-sm text-[var(--color-text-secondary)] mt-4">Emergencies: call our 24/7 line.</p>
+                  </>
+                ) : (
+                  <>
+                    <HubspotContactForm />
 
-                <p className="text-sm text-[var(--color-text-secondary)] mt-4 text-center">
-                  We reply within one business day. Emergencies: call our 24/7 line.
-                </p>
+                    <p className="text-sm text-[var(--color-text-secondary)] mt-4 text-center">
+                      We reply within one business day. Emergencies: call our 24/7 line.
+                    </p>
+                  </>
+                )}
               </div>
             </motion.div>
           </div>

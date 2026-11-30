@@ -78,8 +78,9 @@ const nextConfig: NextConfig = {
         source: '/sitemap.xml',
         headers: [
           {
+            // SEO v7, V3: was a 1-day cache, which kept newly live posts out of the sitemap for up to a day.
             key: 'Cache-Control',
-            value: 'public, max-age=86400, s-maxage=86400',
+            value: 'public, max-age=0, s-maxage=600, stale-while-revalidate=600',
           },
         ],
       },

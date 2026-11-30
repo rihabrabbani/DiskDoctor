@@ -30,7 +30,7 @@ const officeCards = [
     office: OFFICE_MAPS['tysons-va'].office,
     title: 'Tysons, VA office',
     address: TYSONS_ADDRESS,
-    hours: 'By appointment. Call ahead so someone is here to meet you.',
+    hours: 'Walk-in Mon–Fri, 9 a.m.–5 p.m.',
     phone: tysons?.officePhone ?? '(410) 937-7332',
     mapsUrl: OFFICE_MAPS['tysons-va'].url,
   },
@@ -126,7 +126,7 @@ export default function ContactPage() {
                 Typical logical recoveries finish in 24–48 hours. Physical jobs (clicking drives, RAID
                 with multiple dead members, water-damaged drives) usually take 3–7 days, with emergency
                 options when the files are time-critical. Drop off at 10015 Old Columbia Rd Suite B 215
-                or ship in. The Tysons office at 8300 Boone Blvd Suite 513 is by appointment.
+                or ship in. The Tysons office at 8300 Boone Blvd Suite 513 takes walk-ins Monday to Friday, 9 to 5.
               </p>
               <p className="text-lg text-[var(--color-text-secondary)] max-w-3xl leading-relaxed mb-4">
                 After you submit this form we confirm receipt, ask for device type and symptoms, and

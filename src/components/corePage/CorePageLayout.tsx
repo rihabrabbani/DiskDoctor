@@ -184,7 +184,7 @@ export default function CorePageLayout({ page }: { page: CorePage }) {
               <Link href="/tysons-va" className="text-[var(--color-primary)] font-semibold hover:underline">
                 Tysons, VA office
               </Link>{' '}
-              sees clients by appointment.{' '}
+              takes walk-ins Mon–Fri, 9 a.m.–5 p.m.{' '}
               {page.path === '/mail-in-data-recovery' ? (
                 'Ship your drive to us free both ways'
               ) : (

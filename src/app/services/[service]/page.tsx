@@ -104,7 +104,7 @@ export default async function ServicePage({ params }: ServicePageProps) {
   const faqs = longform?.faqs || serviceData.faq || [];
   const relatedLocations = [
     { slug: 'columbia-md', name: 'Columbia, MD lab' },
-    { slug: 'tysons-va', name: 'Tysons, VA (appointment)' },
+    { slug: 'tysons-va', name: 'Tysons, VA office' },
     { slug: 'baltimore-md', name: 'Baltimore service area' },
     { slug: 'washington-dc', name: 'Washington DC service area' },
   ];

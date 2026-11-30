@@ -104,7 +104,7 @@ const writtenPosts: BlogPost[] = [
     readingTime: 8,
     wordCount: 1250,
     createdAt: '2026-08-13T00:00:00.000Z',
-    updatedAt: '2026-08-13T00:00:00.000Z',
+    updatedAt: '2026-11-30T00:00:00.000Z',
     keyTakeaways: [
       'RAID 5 survives one missing disk, not two — unless both failed members can still be imaged.',
       'A rebuild is a write. Recovery is a read of clones.',
@@ -164,7 +164,7 @@ const writtenPosts: BlogPost[] = [
       {
         heading: 'A 20-minute intake that does not make it worse',
         content:
-          '<p>Power down. Photograph the bays. Pull the members only if you can do it without forcing trays. Pad each disk. Write the RAID level if you know it, and whether a rebuild already started. Drop off at the Columbia lab or book a Tysons appointment. Do not buy a replacement NAS and initialize the old disks in it while you wait.</p><p>If the array held VMs, say so on the <a href="/contact">evaluation form</a>. We check VMDK and VHDX after the RAID is assembled, not by installing a hypervisor on the broken members.</p>',
+          '<p>Power down. Photograph the bays. Pull the members only if you can do it without forcing trays. Pad each disk. Write the RAID level if you know it, and whether a rebuild already started. Drop off at the Columbia lab or walk in to our Tysons office. Do not buy a replacement NAS and initialize the old disks in it while you wait.</p><p>If the array held VMs, say so on the <a href="/contact">evaluation form</a>. We check VMDK and VHDX after the RAID is assembled, not by installing a hypervisor on the broken members.</p>',
       },
     ],
   },

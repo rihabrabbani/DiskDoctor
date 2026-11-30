@@ -24,7 +24,7 @@ export default function Footer() {
             </span>
           </Link>
           <p className="mt-4 max-w-xl text-[var(--color-text-secondary)]">
-            {`${virginia ? 'Tysons, VA (by appointment)' : 'Columbia, MD · Tysons, VA (by appointment)'}. Hard drive, SSD, RAID and server recovery since 1991.`}
+            {`${virginia ? 'Tysons, VA office' : 'Columbia, MD · Tysons, VA office'}. Hard drive, SSD, RAID and server recovery since 1991.`}
           </p>
         </div>
 
@@ -42,7 +42,7 @@ export default function Footer() {
                 Free evaluation form
               </Link>
               {virginia ? (
-                <p className="text-sm text-[var(--color-text-secondary)]">Tysons office (by appointment): {TYSONS_ADDRESS_LINE}</p>
+                <p className="text-sm text-[var(--color-text-secondary)]">Tysons office (walk-ins Mon–Fri 9–5): {TYSONS_ADDRESS_LINE}</p>
               ) : (
                 labs.map((lab) => (
                   <p key={lab.slug} className="text-sm text-[var(--color-text-secondary)]">
@@ -73,7 +73,7 @@ export default function Footer() {
                 <li key={lab.slug}>
                   <Link href={`/${lab.slug}`} className="text-sm text-[var(--color-text-secondary)] hover:text-[var(--color-primary)] hover:underline">
                     {lab.fullName}
-                    {lab.isHeadOffice ? ' (Head office)' : virginia ? ' (by appointment)' : ''}
+                    {lab.isHeadOffice ? ' (Head office)' : virginia ? ' (office)' : ''}
                   </Link>
                 </li>
               ))}

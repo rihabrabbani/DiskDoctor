@@ -8,7 +8,7 @@ export const serviceLongform: Record<
       'Water damage: power it off, do not charge it, do not put it in rice or a freeze cycle. Corrosion continues when you apply power. Bring it as-is. We clean and read the memory when the board will not start.',
       'Broken screens and boot loops still often allow a dump if the NAND and controller are intact. Factory-reset and “find my” situations are different: we do not bypass Apple or Google account locks as a theft service. If you own the device and the storage can be read, we recover what the hardware will give us.',
       'What we typically return: photos, messages, call logs, and app documents that still exist on the chip. Cloud-only data that was never stored locally is not on the phone. Tell us which folders matter.',
-      'Turnaround is often a few days once the device is in Columbia. Emergency jobs are scheduled by phone at (410) 937-7332. Evaluation is free. No data, no charge on the recovery fee. Drop off in Columbia, book a Tysons appointment, or ship the phone powered off in a padded box.',
+      'Turnaround is often a few days once the device is in Columbia. Emergency jobs are scheduled by phone at (410) 937-7332. Evaluation is free. No data, no charge on the recovery fee. Drop off in Columbia, walk in to our Tysons office, or ship the phone powered off in a padded box.',
       'Do not run more charging cycles, DFU loops, or third-party “unlock” tools on a board that already failed. Those tools write. Imaging is a read.',
       'iPhone logic-board failures after a drop often look like a black screen with a brief vibrate. The NAND may still be intact. We do not need a working display to read storage when the board can be powered in a fixture. If the NAND itself is cracked, odds drop. Do not keep plugging the phone into a laptop “to see if iTunes sees it.”',
       'Android phones vary by chipset. Some allow a supported physical dump; others need board-level work. A boot loop after an update is not the same job as a phone that spent a night in a toilet. Tell us the model, what happened, and whether you already ran a factory reset. A reset that securely wiped the user data is not undoable by a lab slogan.',
@@ -19,7 +19,7 @@ export const serviceLongform: Record<
       'What “phone data recovery services” means here: not a mall kiosk that swaps a screen and hopes iCloud has the camera roll. If the photos were only in iCloud or Google Photos, get them from the cloud. If they were on the device and the board died, that is a lab job in Columbia.',
       'SIM and SD cards: a removable SD card is a separate recovery. Remove it if you can without forcing the tray. We can image the card and the phone NAND as two jobs. Do not format the card in another phone “to see if it works.”',
       'Passcode and encryption: a phone that still boots can often do a logical extraction if you know the passcode. A phone that does not boot is a physical or chip-off path. We will not advertise bypasses for stolen devices. Own the phone, or have a legal right to the data.',
-      'Turnaround details: a dry, intact board that still enumerates can be a same-week logical job. A washed iPhone that will not power is a longer board-level job. Emergency intake is by phone at (410) 937-7332, not by walking into Tysons without an appointment.',
+      'Turnaround details: a dry, intact board that still enumerates can be a same-week logical job. A washed iPhone that will not power is a longer board-level job. Emergency intake is by phone at (410) 937-7332.',
       'Start with the form on this page. Name the model, what happened (water, drop, boot loop, reset), and whether photos, messages, or both matter. Power the phone off. Evaluation is free. No data, no charge on the recovery fee if we cannot retrieve what you named.',
     ],
     faqs: [
@@ -30,7 +30,7 @@ export const serviceLongform: Record<
       { question: 'How long does phone recovery take?', answer: 'Often a few days after arrival. Emergency intake is by phone.' },
       { question: 'Is evaluation free?', answer: 'Yes. Fixed quote before work. No data, no charge on the recovery fee.' },
       { question: 'Can you recover a factory-reset phone?', answer: 'Only if the NAND still holds remnants and the reset did not securely wipe. Odds drop after a reset. Stop using the phone.' },
-      { question: 'Where do I bring a phone in MD or VA?', answer: 'Drop it off at the Columbia lab, or book an appointment at our Tysons office. Ship powered off if you cannot drive.' },
+      { question: 'Where do I bring a phone in MD or VA?', answer: 'Drop it off at the Columbia lab, or walk in to our Tysons office. Ship powered off if you cannot drive.' },
     ],
   },
 };

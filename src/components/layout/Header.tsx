@@ -101,7 +101,7 @@ export default function Header() {
             <div className="flex items-center space-x-4 text-[var(--color-text-secondary)]">
               <span className="flex items-center space-x-1">
                 <span className="text-[var(--color-primary)]">📍</span>
-                <span>{virginia ? 'Tysons, VA (by appointment)' : 'Columbia, MD | Tysons, VA'}</span>
+                <span>{virginia ? 'Tysons, VA office' : 'Columbia, MD | Tysons, VA'}</span>
               </span>
             </div>
           </div>

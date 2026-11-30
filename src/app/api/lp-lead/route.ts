@@ -15,6 +15,7 @@ import { LP_FORM_GUID_IS_PLACEHOLDER, LP_SUBMIT_URL } from '@/lp/config/hubspot'
 import { isValidEmail, isValidPhone, toE164 } from '@/lp/phone';
 import { prepareToken } from '@/lp/prepareToken';
 import { TRUST_PAGES, trustVariant } from '@/lp/trust';
+import { INLINE_FORM_PAGES } from '@/data/inlineFormPages';
 
 // Landing-page form → HubSpot Forms API (unauthenticated submit endpoint, form "LP – free evaluation").
 // The visitor only ever sees {ok}; HubSpot errors are logged here.
@@ -22,8 +23,13 @@ import { TRUST_PAGES, trustVariant } from '@/lp/trust';
 const MIN_FILL_MS = 3000;
 const RATE_LIMIT = 5;
 const RATE_WINDOW_MS = 10 * 60 * 1000;
-// The 59 trust-template pages (ads brief 29 Nov) plus the RAID page.
-const VARIANTS = new Set([...TRUST_PAGES.map(trustVariant), 'all/raid']);
+// The 59 trust-template pages (ads brief 29 Nov), the RAID page, and the inline form on /columbia-md and
+// /tysons-va (SEO v7).
+const VARIANTS = new Set([
+  ...TRUST_PAGES.map(trustVariant),
+  'all/raid',
+  ...Object.values(INLINE_FORM_PAGES).map((p) => p.variant),
+]);
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 // Best effort: per server instance, no shared store. HubSpot's own spam filtering stays on.

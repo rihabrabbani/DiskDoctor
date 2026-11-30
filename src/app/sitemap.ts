@@ -6,12 +6,21 @@ import { currentBlogSlug } from '@/data/blogSlugs'
 import { GONE_BLOG_SLUGS, GONE_SERVICE_IDS } from '@/lib/gone'
 import { locations } from '@/data/locations'
 import clientPromise, { DB_NAME, COLLECTION_NAME } from '@/lib/mongodb'
+import { blogModifiedAt } from '@/data/blogEdits'
+import pageDates from '@/data/pageDates.json'
 
-export const revalidate = 3600 // Revalidate sitemap every hour
+// SEO v7, V3: a post that goes live on its scheduledAt date shows here within ~20 minutes, without a
+// deploy (10-minute regeneration, and next.config.ts caches /sitemap.xml at the CDN for 10 minutes).
+export const revalidate = 600
+
+// <lastmod> is the date the page's own content last changed: src/data/pageDates.json (from git history:
+// run `node scripts/page-dates.mjs` before committing a content change), and each blog post's own
+// dateModified. A page with no known date gets no <lastmod> rather than the build time.
+const PAGE_DATES: Record<string, string> = pageDates
+const pageDate = (path: string): string | undefined => PAGE_DATES[path]
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = 'https://www.diskdoctorsamerica.com'
-  const generatedAt = new Date()
 
   const normalizeUrl = (url: string) => {
     if (url === baseUrl || url === `${baseUrl}/`) return `${baseUrl}/`
@@ -22,61 +31,61 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticPages = [
     {
       url: `${baseUrl}/`,
-      lastModified: generatedAt,
+      lastModified: pageDate('/'),
       changeFrequency: 'weekly' as const,
       priority: 1,
     },
     {
       url: `${baseUrl}/about`,
-      lastModified: generatedAt,
+      lastModified: pageDate('/about'),
       changeFrequency: 'monthly' as const,
       priority: 0.7,
     },
     {
       url: `${baseUrl}/privacy`,
-      lastModified: generatedAt,
+      lastModified: pageDate('/privacy'),
       changeFrequency: 'yearly' as const,
       priority: 0.3,
     },
     {
       url: `${baseUrl}/terms`,
-      lastModified: generatedAt,
+      lastModified: pageDate('/terms'),
       changeFrequency: 'yearly' as const,
       priority: 0.3,
     },
     {
       url: `${baseUrl}/blog`,
-      lastModified: generatedAt,
+      lastModified: pageDate('/blog'),
       changeFrequency: 'daily' as const,
       priority: 0.9,
     },
     {
       url: `${baseUrl}/locations`,
-      lastModified: generatedAt,
+      lastModified: pageDate('/locations'),
       changeFrequency: 'monthly' as const,
       priority: 0.8,
     },
     {
       url: `${baseUrl}${dataRecoveryCost.path}`,
-      lastModified: generatedAt,
+      lastModified: pageDate(dataRecoveryCost.path),
       changeFrequency: 'monthly' as const,
       priority: 0.8,
     },
     {
       url: `${baseUrl}${mailInDataRecovery.path}`,
-      lastModified: generatedAt,
+      lastModified: pageDate(mailInDataRecovery.path),
       changeFrequency: 'monthly' as const,
       priority: 0.8,
     },
     {
       url: `${baseUrl}/services`,
-      lastModified: generatedAt,
+      lastModified: pageDate('/services'),
       changeFrequency: 'monthly' as const,
       priority: 0.8,
     },
     {
       url: `${baseUrl}/contact`,
-      lastModified: generatedAt,
+      lastModified: pageDate('/contact'),
       changeFrequency: 'weekly' as const,
       priority: 0.9,
     },
@@ -90,7 +99,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   )
   const servicePages = Array.from(serviceIds, (id) => ({
     url: `${baseUrl}/services/${id}`,
-    lastModified: generatedAt,
+    lastModified: pageDate(`/services/${id}`),
     changeFrequency: 'weekly' as const,
     priority: 0.9,
   }))
@@ -98,7 +107,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Location pages
   const locationPages = locations.map((location) => ({
     url: `${baseUrl}/${location.slug}`,
-    lastModified: generatedAt,
+    lastModified: pageDate(`/${location.slug}`),
     changeFrequency: 'monthly' as const,
     priority: location.isHeadOffice ? 0.9 : 0.8,
   }))
@@ -121,12 +130,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       .filter((blog: any) => !staticSlugs.has(blog.slug || blog.id))
       .filter((blog: any) => !GONE_BLOG_SLUGS.includes(currentBlogSlug(blog.slug || blog.id)))
       .map((blog: any) => {
-        const parsedDate = new Date(blog.updatedAt || blog.createdAt || generatedAt)
-        const safeDate = Number.isNaN(parsedDate.getTime()) ? generatedAt : parsedDate
+        const slug = currentBlogSlug(blog.slug || blog.id)
+        // Same date as the post's dateModified (blog post schema), including code-side edits.
+        const parsedDate = new Date(blogModifiedAt(slug, blog.updatedAt || blog.createdAt) || NaN)
 
         return {
-          url: `${baseUrl}/blog/${currentBlogSlug(blog.slug || blog.id)}`,
-          lastModified: safeDate,
+          url: `${baseUrl}/blog/${slug}`,
+          lastModified: Number.isNaN(parsedDate.getTime()) ? undefined : parsedDate,
           changeFrequency: 'monthly' as const,
           priority: 0.7,
         }
@@ -142,6 +152,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.7,
   }))
 
+  // /blog changes when a post goes live or is edited: its date is the newest post date.
+  const postTimes = [...staticBlogPages, ...blogPages].map((entry) => new Date(entry.lastModified || NaN).getTime())
+  const newestPost = Math.max(...postTimes.filter((t) => !Number.isNaN(t)))
+  const blogIndex = staticPages.find((entry) => entry.url === `${baseUrl}/blog`)
+  if (blogIndex && Number.isFinite(newestPost)) blogIndex.lastModified = new Date(newestPost).toISOString()
+
   const merged = [...staticPages, ...servicePages, ...locationPages, ...staticBlogPages, ...blogPages]
   const deduped = new Map<string, MetadataRoute.Sitemap[number]>()
 
@@ -155,8 +171,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }
 
     // Keep the latest lastModified if duplicates occur
-    const existingTime = new Date(existing.lastModified || generatedAt).getTime()
-    const currentTime = new Date(entry.lastModified || generatedAt).getTime()
+    const existingTime = new Date(existing.lastModified || 0).getTime()
+    const currentTime = new Date(entry.lastModified || 0).getTime()
     if (currentTime >= existingTime) {
       deduped.set(normalized, { ...entry, url: normalized })
     }

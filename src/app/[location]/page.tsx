@@ -12,6 +12,8 @@ import LocationTrustSignals from '@/components/locations/LocationTrustSignals';
 import LocationContact from '@/components/locations/LocationContact';
 import LocationTestimonials from '@/components/locations/LocationTestimonials';
 import LocationFAQ from '@/components/locations/LocationFAQ';
+import LocationLeadForm from '@/components/locations/LocationLeadForm';
+import { INLINE_FORM_PAGES, LEAD_FORM_ID } from '@/data/inlineFormPages';
 import JsonLd from '@/components/seo/JsonLd';
 import { COLUMBIA_ID, TYSONS_ID, faqSchema } from '@/lib/structuredData';
 import { SITE_URL, telHref } from '@/lib/site';
@@ -64,6 +66,8 @@ export default async function LocationPage({ params }: LocationPageProps) {
   }
 
   const pageUrl = `${SITE_URL}/${location.slug}`;
+  // SEO v7, V2: inline 2-step form on /columbia-md and /tysons-va; their free-evaluation buttons scroll to it.
+  const formHref = INLINE_FORM_PAGES[location.slug] ? `#${LEAD_FORM_ID}` : undefined;
   // The Columbia and Tysons LocalBusiness entities are defined once in the root layout;
   // location pages reference them by @id instead of redefining them. Virginia pages only ever
   // reference the Tysons office (brief 9 Nov, section 6).
@@ -75,7 +79,8 @@ export default async function LocationPage({ params }: LocationPageProps) {
           '@type': 'WebPage',
           '@id': `${pageUrl}#webpage`,
           url: pageUrl,
-          name: copy.seoTitle,
+          // The rendered <title> (root layout template adds the brand).
+          name: `${copy.seoTitle} | Disk Doctors`,
           description: copy.seoDescription,
           about: { '@id': officeId },
         }
@@ -98,7 +103,8 @@ export default async function LocationPage({ params }: LocationPageProps) {
       <JsonLd data={faqSchema(copy.faqs)} />
       <Header />
       <main>
-        <LocationHero location={location} copy={copy} />
+        <LocationHero location={location} copy={copy} formHref={formHref} />
+        {formHref && <LocationLeadForm slug={location.slug} />}
         <LocationUniqueContent location={location} copy={copy} />
         <LocationPickup phone={location.officePhone ?? location.phone} />
         <LocationServices location={location} serviceIds={copy.relatedServiceIds} />
@@ -122,7 +128,7 @@ export default async function LocationPage({ params }: LocationPageProps) {
             </a>
           </div>
         </section>
-        <LocationContact location={location} />
+        <LocationContact location={location} formHref={formHref} />
       </main>
       <Footer />
     </div>

@@ -26,7 +26,7 @@ export const homeFaqs: { question: string; answer: string; link?: { href: string
   {
     question: 'Where are you located?',
     answer:
-      'Our ISO 9001 certified recovery lab is in Columbia, MD. Our Tysons, VA office sees clients by appointment.',
+      'Our ISO 9001 certified recovery lab is in Columbia, MD. Our Tysons, VA office takes walk-ins Monday to Friday, 9 to 5.',
   },
   {
     question: 'Is my data kept confidential?',

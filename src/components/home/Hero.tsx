@@ -104,7 +104,7 @@ export default function Hero() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.5 }}
             >
-              Recovering data since 1991 at our ISO 9001 certified lab in Columbia, Maryland, which has a certified clean room. Our Virginia office in Tysons is by appointment. Free evaluation. No data, no charge.
+              Recovering data since 1991 at our ISO 9001 certified lab in Columbia, Maryland, which has a certified clean room. Our Virginia office is in Tysons. Free evaluation. No data, no charge.
             </motion.p>
             
             <motion.div 

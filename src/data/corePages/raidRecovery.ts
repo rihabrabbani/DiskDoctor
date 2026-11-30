@@ -69,7 +69,7 @@ export const raidRecovery: CorePage = {
     {
       heading: 'Getting your array to us',
       paragraphs: [
-        'Drop the disks at our Columbia, MD lab (walk-in Mon–Fri, 8:30 a.m.–5:00 p.m.), book an appointment at our Tysons, VA office, or ship the disks to us free both ways. Pickup is also available, call for details. If you ship, pad each disk separately, keep them in slot order in the box, and include the NAS or card only if the layout is proprietary.',
+        'Drop the disks at our Columbia, MD lab (walk-in Mon–Fri, 8:30 a.m.–5:00 p.m.), walk in to our Tysons, VA office (Mon–Fri, 9 a.m.–5 p.m.), or ship the disks to us free both ways. Pickup is also available, call for details. If you ship, pad each disk separately, keep them in slot order in the box, and include the NAS or card only if the layout is proprietary.',
         'Tell us the RAID level if you know it, how many disks, which bays failed and whether a rebuild already started.',
       ],
     },
@@ -102,7 +102,7 @@ export const raidRecovery: CorePage = {
     { question: 'What RAID levels do you recover?', answer: 'RAID 0, 1, 5, 6, 10, and common NAS variants (Synology SHR, QNAP, hardware cards).' },
     { question: 'Can you recover after a failed rebuild?', answer: 'Often. Stop the rebuild and send the members. We clone whatever is left, including the disk that was being written.' },
     { question: 'Is evaluation free?', answer: 'Yes. Fixed quote before work. No data, no charge on the recovery fee if we cannot get the files you need.' },
-    { question: 'Where do I bring a RAID in Maryland or Virginia?', answer: 'Drop it off at the Columbia lab, 10015 Old Columbia Rd Suite B 215, or book an appointment at our Tysons office, 8300 Boone Blvd Suite 513.' },
+    { question: 'Where do I bring a RAID in Maryland or Virginia?', answer: 'Drop it off at the Columbia lab, 10015 Old Columbia Rd Suite B 215, or walk in to our Tysons office, 8300 Boone Blvd Suite 513, Monday to Friday, 9 to 5.' },
   ],
   relatedLinks: [
     { href: '/services/nas-recovery', label: 'NAS recovery' },

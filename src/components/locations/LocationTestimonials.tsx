@@ -64,7 +64,7 @@ export default function LocationTestimonials({ location, reviews }: { location: 
   return (
     <section className="py-16 bg-[var(--color-surface-100)]">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl">
-        {location.isAppointmentOnly ? (
+        {location.isTysonsOffice ? (
           <h2 className="text-3xl font-bold text-[var(--color-text-primary)] mb-10 text-center">
             Reviews from our clients
           </h2>

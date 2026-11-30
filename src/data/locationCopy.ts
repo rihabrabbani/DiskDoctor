@@ -49,7 +49,7 @@ export const locationCopy: Record<string, LocationCopy> = {
       'The lab sits at 10015 Old Columbia Rd Suite B 215, Columbia, MD 21046, in the Oakland Ridge industrial area off Route 175. Howard County businesses, law offices, medical practices, and home users drop devices here during weekday hours (8:30 a.m.–5:00 p.m.). After hours, leave a message or use the form; emergency intake is arranged by phone at (410) 937-7332.',
       'Walk-in: power the device down, do not run CHKDSK, Disk Utility, or RAID rebuilds, and bring any passwords you have. Mail-in: pad the drive, do not send it in a bubble envelope without a box, and include a note with the OS, what failed, and the files that matter. We confirm receipt, diagnose at no charge, and send a fixed quote.',
       'Logical jobs (deleted files, formatted volumes, failed Windows boot with a still-healthy head stack) often finish in 24–48 hours. Physical jobs — clicking ST/WD desktop drives, NVMe controller failure, multi-disk RAID — typically take 3–7 days because every platter or NAND chip is imaged before reconstruction.',
-      'Columbia is the head office for the Tysons appointment location and for service-area pages covering Baltimore, DC, Rockville, and the rest of the corridor. Media from those cities is processed here.',
+      'Columbia is the head office for the Tysons office and for service-area pages covering Baltimore, DC, Rockville, and the rest of the corridor. Media from those cities is processed here.',
       'If another shop already started a rebuild or ran recovery software, say so. We can often still image remaining sectors, but every prior write reduces the odds. The “no data, no charge” policy applies to the recovery fee after a successful evaluation, not to cases where the customer insists on destructive attempts we advise against.',
       'The kinds of jobs that come in from around Howard County: QuickBooks on a NAS with a dying disk, imaging studies on a RAID 5, home-office photo libraries, and source code whose only copy lived on a laptop disk. Most Howard County customers simply drive over.',
       'What evaluation means here: we identify the device, photograph serials, attempt a safe clone, and tell you whether the files you named are present on that clone. You are not buying a “repair.” A repaired original disk is a bonus when the mechanics allow it; the deliverable is your files on new media. If the clone is empty of what you asked for, you do not pay a recovery fee.',
@@ -100,28 +100,28 @@ export const locationCopy: Record<string, LocationCopy> = {
   },
   'tysons-va': {
     kind: 'lab',
-    seoTitle: 'Data Recovery Tysons VA | By Appointment',
+    seoTitle: 'Data Recovery Tysons VA | Walk-In Office',
     seoDescription:
-      'Tysons VA data recovery office at 8300 Boone Blvd Suite 513, by appointment. Hard drive, SSD, RAID and server recovery. Free evaluation. Call (571) 202-8529.',
+      'Tysons VA data recovery office, 8300 Boone Blvd Suite 513. Walk in Mon–Fri 9–5 with a failed hard drive, SSD or RAID. Free evaluation. (571) 202-8529',
     directAnswer:
-      'DiskDoctor’s Tysons office is at 8300 Boone Blvd Suite 513, Tysons, VA 22182, by appointment. Bring a failed hard drive, SSD or RAID powered down. Evaluation is free, and there is no recovery fee if we can’t retrieve the files you need. Call (571) 202-8529 to schedule.',
+      'DiskDoctor’s Tysons office is at 8300 Boone Blvd Suite 513, Tysons, VA 22182. Walk in Monday to Friday, 9 am to 5 pm, with the failed hard drive, SSD or RAID powered down. Evaluation is free, and there is no recovery fee if we can’t retrieve the files you need. Questions first? Call (571) 202-8529.',
     heroDescription:
-      'Our Northern Virginia office in Tysons, by appointment. Call ahead so someone is here to meet you.',
+      'Our Northern Virginia office in Tysons. Walk in Monday to Friday, 9 to 5.',
     paragraphs: [
-      'Tysons is DiskDoctor’s Virginia office, by appointment. Call (571) 202-8529 ahead so someone is here to meet you, and bring the failed media powered down.',
-      'Address: 8300 Boone Blvd Suite 513, Tysons, VA 22182. Parking is in the Boone Boulevard garage. McLean, Vienna, Falls Church, Dunn Loring, and Merrifield clients book an appointment here to save a trip.',
-      'What happens after your appointment: the device is logged, evaluated at no charge, and quoted before any paid work. You can collect recovered files in Tysons on a scheduled return or receive a shipped encrypted drive. Chain of custody is kept for business and legal jobs.',
-      'Do not start a RAID rebuild on a Tysons-area NAS while you wait for an appointment. Power the array down. The second disk in a degraded RAID 5 often dies during the rebuild, which is the expensive case.',
-      'Urgent jobs do not have to wait for a Tysons slot. Call our 24/7 emergency line at (410) 937-7332 and we will work out the fastest way to start. The appointment is about someone being at Boone Blvd, not about whether we will take the job.',
+      'Tysons is DiskDoctor’s Virginia office. Walk in during office hours with the failed media powered down, or call (571) 202-8529 first if you have questions.',
+      'Address: 8300 Boone Blvd Suite 513, Tysons, VA 22182. Parking is in the Boone Boulevard garage. McLean, Vienna, Falls Church, Dunn Loring, and Merrifield clients drop off here to save a trip.',
+      'What happens after you drop off your drive: the device is logged, evaluated at no charge, and quoted before any paid work. You can collect recovered files in Tysons on a scheduled return or receive a shipped encrypted drive. Chain of custody is kept for business and legal jobs.',
+      'Do not start a RAID rebuild on a Tysons-area NAS while you wait to drop it off. Power the array down. The second disk in a degraded RAID 5 often dies during the rebuild, which is the expensive case.',
+      'Urgent jobs do not have to wait for office hours. Call our 24/7 emergency line at (410) 937-7332 and we will work out the fastest way to start.',
       'How to reach the suite: 8300 Boone Blvd is the office tower next to the Tysons Corner corridor, not a mall inside Tysons I or II. Suite 513 is upstairs. Bring a photo ID if the building desk asks. Do not leave a drive with a receptionist who is not DiskDoctor staff. If you cannot get in, call (571) 202-8529 from the lobby.',
-      'If you need to watch chain-of-custody paperwork signed, say so when you book; we can do that at your appointment and again at return.',
+      'If you need to watch chain-of-custody paperwork signed, say so when you drop off; we can do that at drop-off and again at return.',
       'What to bring: the failed disk powered off, every RAID member, any passwords you will share, and a note with the OS and the folders that matter. Do not bring a running NAS that is still rebuilding. Power it down at the office before you drive.',
-      'Return of files: encrypted USB or a new SATA/NVMe you approve, pickup in Tysons on a second appointment, or tracked shipping to your office. We do not email archives of recovered patient or legal files. If you want the original media back, say so; some physical jobs cannot reseal a drive that was opened for heads work.',
+      'Return of files: encrypted USB or a new SATA/NVMe you approve, pickup at the Tysons office during office hours, or tracked shipping to your office. We do not email archives of recovered patient or legal files. If you want the original media back, say so; some physical jobs cannot reseal a drive that was opened for heads work.',
     ],
     scenarios: [
       {
         title: 'Laptop NVMe SSD missing from the BIOS',
-        body: 'A laptop NVMe vanishes from the BIOS. Power the laptop down and book an appointment. We work from an image of the drive, never the original. Don’t run Windows “repair” on it.',
+        body: 'A laptop NVMe vanishes from the BIOS. Power the laptop down and bring it in. We work from an image of the drive, never the original. Don’t run Windows “repair” on it.',
       },
       {
         title: 'Synology RAID 1 with one clicking disk',
@@ -131,19 +131,19 @@ export const locationCopy: Record<string, LocationCopy> = {
     faqs: [
       {
         question: 'Is the Tysons office open for walk-ins?',
-        answer: 'No. It is our Virginia office, by appointment, at 8300 Boone Blvd Suite 513. Call (571) 202-8529 to book a time.',
+        answer: 'Yes. Walk in Monday to Friday, 9 am to 5 pm, at 8300 Boone Blvd Suite 513, Tysons, VA 22182. Call (571) 202-8529 if you have questions first.',
       },
       {
         question: 'Do I need an appointment in Tysons?',
-        answer: 'Yes. Call (571) 202-8529 ahead so someone is here to meet you.',
+        answer: 'No. Walk in during office hours. If you need to come outside 9 to 5, call (571) 202-8529 first.',
       },
       {
         question: 'Can I bring a Northern Virginia RAID job to Tysons?',
-        answer: 'Yes, by appointment. Bring every array member, labelled in slot order. Do not rebuild.',
+        answer: 'Yes. Bring every array member, labelled in slot order. Do not rebuild.',
       },
       {
         question: 'What are Tysons hours?',
-        answer: 'By appointment on weekdays. For emergencies, call our 24/7 line at (410) 937-7332 rather than walking in.',
+        answer: 'Monday to Friday, 9 am to 5 pm. For emergencies outside those hours, call our 24/7 line at (410) 937-7332.',
       },
     ],
     relatedServiceIds: ['raid-recovery', 'file-recovery', 'mac-recovery', 'windows-recovery'],
@@ -247,20 +247,20 @@ export const locationCopy: Record<string, LocationCopy> = {
       'Chain of custody, restricted bench access, and return on encrypted drives are routine for DC law firms and contractors. Put that requirement on the form. We do not mine files for marketing and we do not keep copies longer than the agreed retention after you confirm the delivery disk.',
       'Georgetown, Capitol Hill, Dupont, Foggy Bottom, Navy Yard, and Shaw are service areas.',
       'Turnaround: logical 24–48 hours after arrival, physical/RAID 3–7 days, emergency by phone. Evaluation free. No data, no charge on the recovery fee.',
-      'Driving from downtown: I-295 or 395 to the Beltway to 29 north, or 95 if that is moving. Metro does not reach the Columbia suite; our Tysons office on the Silver Line is closer, by appointment, if you will not drive to Howard County. Tysons is by appointment. Call ahead so someone is here to meet you.',
+      'Driving from downtown: I-295 or 395 to the Beltway to 29 north, or 95 if that is moving. Metro does not reach the Columbia suite; our Tysons office on the Silver Line is closer if you will not drive to Howard County. Walk in there Monday to Friday, 9 to 5.',
       'Law firms around Judiciary Square and K Street: BitLocker and FileVault volumes are routine. Bring the protector key or password. We will not “break” encryption as a service. If the SSD is not detected in firmware, chip-level work may still return an encrypted blob you can unlock in-house.',
       'Contractors in Navy Yard and Crystal City (the DC side of that commute): RAID 6 and virtual disks on failed members are the expensive cases. Photograph slot order. Do not let a hardware card finish a rebuild overnight “so it is ready in the morning.”',
       'The service is laboratory recovery for failed media that happens to be used by people who work in the District.',
-      'Dupont, Logan, and Shaw offices: a partner laptop that died the night before a filing is the usual rush. Power it down. Do not run Startup Repair overnight. Drop in Columbia in the morning or ship with tracking. Our Tysons office is closer, by appointment, if you will not cross into Maryland.',
+      'Dupont, Logan, and Shaw offices: a partner laptop that died the night before a filing is the usual rush. Power it down. Do not run Startup Repair overnight. Drop in Columbia in the morning or ship with tracking. Our Tysons office is closer if you will not cross into Maryland.',
       'Georgetown and Foggy Bottom: Fusion Drives and failing NVMe modules are common. Disk Utility First Aid on a clicking HDD is a write. Imaging is a read. Bring the machine or the pulled storage.',
       'If a DC IT vendor already started a RAID rebuild “so it would be ready Monday,” stop it and send the members. Partial writes are often still reconstructable. Finishing the rebuild is how the second disk dies.',
-      'Capitol Hill and Judiciary Square filings: a dead laptop the night before a deadline is not a reason to run Startup Repair until 3 a.m. Power it down. Columbia can image in the morning. Our Tysons office can see you by appointment if you will not cross into Maryland.',
+      'Capitol Hill and Judiciary Square filings: a dead laptop the night before a deadline is not a reason to run Startup Repair until 3 a.m. Power it down. Columbia can image in the morning. Our Tysons office takes walk-ins Monday to Friday, 9 to 5, if you will not cross into Maryland.',
       'Navy Yard and Southwest contractors: RAID 6 and virtual disks are the usual expensive case. Photograph slot order. Do not let a hardware card import a foreign configuration over a weekend. Unclassified media only unless your contracting officer says otherwise.',
       'Georgetown retailers and restaurants: a POS SSD that vanished from BIOS after a power blip still often clones. Do not reinstall the POS image on the failed module. Ticket history lives on the NAND until you overwrite it.',
-      'Our addresses are 10015 Old Columbia Rd in Columbia and 8300 Boone Blvd in Tysons (by appointment). DC is a service area of those two.',
+      'Our addresses are 10015 Old Columbia Rd in Columbia and 8300 Boone Blvd in Tysons (walk-ins Mon–Fri 9–5). DC is a service area of those two.',
       'What to bring from DC: powered-down media, RAID members labeled by slot, BitLocker or FileVault keys if the volume is encrypted, and a note if chain-of-custody is required. Unclassified business and personal media only on this public form.',
       'What happens next: Columbia evaluates at no charge, quotes, clones, and returns files on new media. Pickup in Columbia, scheduled Tysons return, or tracked shipping. We do not email archives of recovered legal files.',
-      'If you are on the Hill and cannot drive to Howard County, book Tysons. By appointment. Call ahead so someone is here to meet you. Do not leave a drive with a building receptionist who is not DiskDoctor staff.',
+      'If you are on the Hill and cannot drive to Howard County, walk in to our Tysons office during office hours, Monday to Friday, 9 to 5. Do not leave a drive with a building receptionist who is not DiskDoctor staff.',
     ],
     scenarios: [
       {
@@ -289,7 +289,7 @@ export const locationCopy: Record<string, LocationCopy> = {
     faqs: [
       {
         question: 'Where is DiskDoctor for Washington DC data recovery?',
-        answer: 'The lab is in Columbia, MD. DC is a service area. Drop off at the Columbia lab, book a Tysons appointment, or ship.',
+        answer: 'The lab is in Columbia, MD. DC is a service area. Drop off at the Columbia lab, walk in to our Tysons office, or ship.',
       },
       {
         question: 'Can you handle legal hold and chain of custody?',
@@ -338,7 +338,7 @@ export const locationCopy: Record<string, LocationCopy> = {
       'Twinbrook and White Flint home offices: Lightroom catalogs on a single 8TB disk are the usual failure. If the disk is clicking, stop the catalog. Every extra spin is how remaining photos disappear. Pad the drive and send it to Columbia.',
       'Gaithersburg life-science and engineering shops: RAID 1 pairs used for instruments should both travel, even if only one is clicking. The quiet mirror is often next. We clone both before anyone rebuilds.',
       'What to bring from Rockville: powered-down NAS or disks, slot photos, BitLocker key if needed, and the folder names that matter. Montgomery County clinics should say if patient files are on the volume so we apply chain-of-custody.',
-      'What happens next: Columbia evaluates free, quotes, clones, returns files on new media. Drive 29 or 270/495, or overnight the box. Book a Tysons appointment only if you live closer to Boone Blvd than to Oakland Ridge.',
+      'What happens next: Columbia evaluates free, quotes, clones, returns files on new media. Drive 29 or 270/495, or overnight the box. Use the Tysons office only if you live closer to Boone Blvd than to Oakland Ridge.',
       'If a Pike District IT person already ran recovery software on the live disks, tell us. Remaining readable sectors can still be cloned. Do not format the original because a partial USB copy exists.',
     ],
     scenarios: [
@@ -384,16 +384,16 @@ export const locationCopy: Record<string, LocationCopy> = {
     kind: 'service-area',
     seoTitle: 'Data Recovery Alexandria VA | Tysons Office',
     seoDescription:
-      'Alexandria VA data recovery for hard drives, SSDs and RAID. Tysons office by appointment, or ship it to us free both ways. Call (410) 937-7332.',
+      'Alexandria VA data recovery for hard drives, SSDs and RAID. Walk-in Tysons office Mon–Fri 9–5, or ship it to us free both ways. Call (410) 937-7332.',
     directAnswer:
-      'Alexandria does not have a DiskDoctor storefront. Old Town, Del Ray and Eisenhower Valley clients meet us at our Tysons office by appointment, or ship the drive to us free both ways. Free evaluation. Call (410) 937-7332.',
+      'Alexandria does not have a DiskDoctor storefront. Old Town, Del Ray and Eisenhower Valley clients walk in to our Tysons office, Monday to Friday, 9 to 5, or ship the drive to us free both ways. Free evaluation. Call (410) 937-7332.',
     heroDescription:
       'Hard drive, SSD and RAID recovery for Alexandria. Stop using a clicking drive. Do not rebuild a NAS.',
     paragraphs: [
       'Alexandria failures are the usual mix: laptop disks that click on the GW Parkway commute and RAID boxes in home offices. It requires a careful clone of the failing disk before anything else is tried.',
-      'Book an appointment at our Tysons office (8300 Boone Blvd), or ship it to us free both ways. Pickup is also available, call for details. Evaluation is free. No data, no charge.',
+      'Walk in to our Tysons office (8300 Boone Blvd) Monday to Friday, 9 to 5, or ship it to us free both ways. Pickup is also available, call for details. Evaluation is free. No data, no charge.',
       'If a local repair shop already opened the drive, tell us. We can still image many of those, but an opened drive needs clean-room work, not another try on a counter.',
-      'From Eisenhower Avenue and Huntington, the Beltway west to Tysons is a short drive if you booked a Boone Blvd appointment. Do not leave a clicking NAS running in a Del Ray office “until Friday.”',
+      'From Eisenhower Avenue and Huntington, the Beltway west to our Tysons office on Boone Blvd is a short drive. Do not leave a clicking NAS running in a Del Ray office “until Friday.”',
       'Alexandria home offices and small firms often keep QuickBooks and photo archives on a single USB disk. When the enclosure dies, the SATA disk inside may still clone. Bring the whole unit if you are unsure how to open it. Evaluation is free.',
       'Waterfront and marina devices: power them off. Do not “dry out” a wet laptop on a heater. Corrosion continues with power, and water-damaged drives need chip-level work, not a King Street counter.',
     ],
@@ -404,8 +404,8 @@ export const locationCopy: Record<string, LocationCopy> = {
       },
     ],
     faqs: [
-      { question: 'Do you have an Alexandria office?', answer: 'No. Meet us at our Tysons office by appointment, or ship it to us free both ways.' },
-      { question: 'Where can Old Town businesses bring RAID disks?', answer: 'Book an appointment at our Tysons office, or ship them to us free both ways. Bring every member.' },
+      { question: 'Do you have an Alexandria office?', answer: 'No. Walk in to our Tysons office, Monday to Friday, 9 to 5, or ship it to us free both ways.' },
+      { question: 'Where can Old Town businesses bring RAID disks?', answer: 'Bring them to our Tysons office, Monday to Friday, 9 to 5, or ship them to us free both ways. Bring every member.' },
       { question: 'Cost?', answer: 'Free evaluation, fixed quote, no data no charge on the recovery fee.' },
     ],
     relatedServiceIds: ['windows-recovery', 'raid-recovery', 'mac-recovery', 'file-recovery'],
@@ -415,14 +415,14 @@ export const locationCopy: Record<string, LocationCopy> = {
     kind: 'service-area',
     seoTitle: 'Data Recovery Arlington VA | Tysons Office',
     seoDescription:
-      'Arlington VA data recovery for RAID, SSDs and hard drives. Tysons office by appointment, or ship it to us free both ways. Call (410) 937-7332.',
+      'Arlington VA data recovery for RAID, SSDs and hard drives. Walk-in Tysons office Mon–Fri 9–5, or ship it to us free both ways. Call (410) 937-7332.',
     directAnswer:
-      'Arlington, Rosslyn, Ballston and Crystal City data recovery: meet us at our Tysons office by appointment, or ship the drive to us free both ways. No Arlington storefront. Free evaluation. Call (410) 937-7332. Power down failed RAID and clicking disks.',
+      'Arlington, Rosslyn, Ballston and Crystal City data recovery: walk in to our Tysons office Monday to Friday, 9 to 5, or ship the drive to us free both ways. No Arlington storefront. Free evaluation. Call (410) 937-7332. Power down failed RAID and clicking disks.',
     heroDescription:
       'Arlington-area hard drive, SSD and RAID recovery. Contractor and office media welcome, with chain-of-custody on request.',
     paragraphs: [
       'Arlington sits next to DC contractor offices and dense apartment NAS setups. When a disk fails, the correct next step is imaging, not another Disk Management “initialize” click.',
-      'Our Tysons office is by appointment, or ship it to us free both ways. Evaluation is free.',
+      'Walk in to our Tysons office Monday to Friday, 9 to 5, or ship it to us free both ways. Evaluation is free.',
       'Rosslyn and Courthouse contractors: BitLocker laptops that vanish from BIOS are chip-level or firmware jobs, not “Startup Repair.” Bring the machine or the NVMe. We will not bypass agency account locks.',
       'Ballston and Virginia Square apartments: USB disks with taxes and photos fail in cheap enclosures. Unplug them. A careful clone is cheaper than another week of Disk Management “initialize.”',
       'Crystal City and Pentagon City offices: RAID members should travel together. Photograph the slots. Do not hot-swap a new disk into a clicking array over a weekend.',
@@ -434,8 +434,8 @@ export const locationCopy: Record<string, LocationCopy> = {
       },
     ],
     faqs: [
-      { question: 'Arlington office?', answer: 'No. Our Tysons office by appointment, or ship it to us free both ways.' },
-      { question: 'RAID in Crystal City?', answer: 'Bring every member to our Tysons office by appointment, or ship them to us. Do not rebuild.' },
+      { question: 'Arlington office?', answer: 'No. Walk in to our Tysons office Monday to Friday, 9 to 5, or ship it to us free both ways.' },
+      { question: 'RAID in Crystal City?', answer: 'Bring every member to our Tysons office (walk-ins Mon–Fri 9–5), or ship them to us. Do not rebuild.' },
       { question: 'How long?', answer: '24–48 hours logical after arrival; 3–7 days physical/RAID.' },
       { question: 'Cost?', answer: 'Free evaluation. No data, no charge on the recovery fee.' },
     ],
@@ -503,14 +503,14 @@ export const locationCopy: Record<string, LocationCopy> = {
     kind: 'service-area',
     seoTitle: 'Data Recovery McLean VA | Tysons Office',
     seoDescription:
-      'McLean VA data recovery via our Tysons office, by appointment, or ship it to us free both ways. Free evaluation. Call (410) 937-7332.',
+      'McLean VA data recovery via our Tysons office, walk-ins Mon–Fri 9–5, or ship it to us free both ways. Free evaluation. Call (410) 937-7332.',
     directAnswer:
-      'McLean data recovery goes through our Tysons office (8300 Boone Blvd Suite 513), by appointment, or ship the drive to us free both ways. No McLean storefront. Call (410) 937-7332 before you drive to Tysons.',
+      'McLean data recovery goes through our Tysons office (8300 Boone Blvd Suite 513). Walk in Monday to Friday, 9 to 5, or ship the drive to us free both ways. No McLean storefront.',
     heroDescription:
-      'McLean and Langley clients can meet us at our Tysons office by appointment. Recovery is careful imaging work.',
+      'McLean and Langley clients can walk in to our Tysons office, Monday to Friday, 9 to 5. Recovery is careful imaging work.',
     paragraphs: [
-      'McLean is minutes from the Tysons office. By appointment. Call ahead so someone is here to meet you.',
-      'From downtown McLean or Langley, Boone Blvd is a short drive. Call (410) 937-7332 first to book a time.',
+      'McLean is minutes from the Tysons office. Walk in during office hours, Monday to Friday, 9 to 5.',
+      'From downtown McLean or Langley, Boone Blvd is a short drive. Walk in during office hours, or call (410) 937-7332 first if you have questions.',
       'McLean household Fusion Drives and iMacs: the HDD side clicks while the SSD side still boots slowly. Do not run Disk Utility First Aid in a loop. Bring the machine or the pulled drives. We clone both parts of the pair.',
       'Professional offices along Chain Bridge and Old Dominion: BitLocker volumes and failing NVMe modules are routine. Bring the key. We return files on new media, not a “repaired” original you should trust as the only copy.',
     ],
@@ -521,8 +521,8 @@ export const locationCopy: Record<string, LocationCopy> = {
       },
     ],
     faqs: [
-      { question: 'McLean office?', answer: 'No. Our Tysons office by appointment, or ship it to us free both ways.' },
-      { question: 'Can I walk into Tysons?', answer: 'By appointment. Call ahead so someone is here to meet you.' },
+      { question: 'McLean office?', answer: 'No. Walk in to our Tysons office Monday to Friday, 9 to 5, or ship it to us free both ways.' },
+      { question: 'Can I walk into Tysons?', answer: 'Yes. Walk in Monday to Friday, 9 am to 5 pm, at 8300 Boone Blvd Suite 513.' },
       { question: 'RAID?', answer: 'Bring every member. Do not rebuild.' },
       { question: 'Cost?', answer: 'Free evaluation. No data, no charge.' },
     ],
@@ -533,17 +533,17 @@ export const locationCopy: Record<string, LocationCopy> = {
     kind: 'service-area',
     seoTitle: 'Data Recovery Great Falls VA | Tysons Office',
     seoDescription:
-      'Great Falls VA data recovery with our Tysons office by appointment, or ship it to us free both ways. Free evaluation. Call (410) 937-7332.',
+      'Great Falls VA data recovery with our walk-in Tysons office (Mon–Fri 9–5), or ship it to us free both ways. Free evaluation. Call (410) 937-7332.',
     directAnswer:
-      'Great Falls does not have a DiskDoctor office. Book an appointment at our Tysons office, or ship the drive to us free both ways. Free evaluation. Call (410) 937-7332.',
+      'Great Falls does not have a DiskDoctor office. Walk in to our Tysons office Monday to Friday, 9 to 5, or ship the drive to us free both ways. Free evaluation. Call (410) 937-7332.',
     heroDescription:
-      'Great Falls and Reston-area recovery, with our Tysons office by appointment.',
+      'Great Falls and Reston-area recovery, with walk-ins at our Tysons office Monday to Friday, 9 to 5.',
     paragraphs: [
-      'Home NAS and workstation failures in Great Falls: book a Tysons appointment, or ship the drive to us free both ways. Power down clicking disks.',
-      'The work is cloning a clicking 8TB desktop disk or a 4-bay RAID under a home-office desk. Our Tysons office is the closest place to meet us, by appointment.',
+      'Home NAS and workstation failures in Great Falls: walk in to our Tysons office, or ship the drive to us free both ways. Power down clicking disks.',
+      'The work is cloning a clicking 8TB desktop disk or a 4-bay RAID under a home-office desk. Our Tysons office is the closest place to meet us; walk in Monday to Friday, 9 to 5.',
       'Photo libraries on a single disk are the usual Great Falls failure. If the disk is clicking, stop the Lightroom catalog on that volume. Every extra spin is a write-adjacent risk. Bring the disk in a padded box.',
       'Mail-in from Great Falls: rigid box, two inches of padding, powered down, note with the folders that matter. We confirm receipt by email.',
-      'Reston and Herndon neighbors use the same path: our Tysons office by appointment, or ship it to us free both ways. There is no Great Falls office; our Tysons office is the closest, by appointment. The job is cloning a failed disk.',
+      'Reston and Herndon neighbors use the same path: our Tysons office (walk-ins Mon–Fri 9–5), or ship it to us free both ways. There is no Great Falls office; our Tysons office is the closest. The job is cloning a failed disk.',
     ],
     scenarios: [
       {
@@ -552,7 +552,7 @@ export const locationCopy: Record<string, LocationCopy> = {
       },
     ],
     faqs: [
-      { question: 'Local office?', answer: 'No. Our Tysons office by appointment, or ship it to us free both ways.' },
+      { question: 'Local office?', answer: 'No. Walk in to our Tysons office Monday to Friday, 9 to 5, or ship it to us free both ways.' },
       { question: 'Mail-in?', answer: 'Yes. Padded box, powered down.' },
       { question: 'Timeline?', answer: '24–48 hours logical after arrival.' },
       { question: 'Cost?', answer: 'Free evaluation. No data, no charge.' },
@@ -640,10 +640,10 @@ export const locationCopy: Record<string, LocationCopy> = {
       'Potomac-area hard drive and RAID recovery at the Columbia laboratory. Stop using a failing disk.',
     paragraphs: [
       'Potomac home offices often run large photo and video volumes on desktop RAIDs. When a member clicks, power the box down and send every disk. Rebuilds are how the second disk dies.',
-      'From Potomac Village, 189 to 495 to 29 is a common drive to Columbia. Bethesda-adjacent streets can also use Tysons by appointment if that is shorter. There is no Potomac office.',
+      'From Potomac Village, 189 to 495 to 29 is a common drive to Columbia. Bethesda-adjacent streets can also use our Tysons office if that is shorter. There is no Potomac office.',
       'Video and photo archives on RAID 5 are the expensive Potomac case. One clicking member plus a rebuild is two holes in the stripe. Label the slots. Bring all disks. We reconstruct from clones in Columbia.',
       'Mac desktops and Fusion pairs are common in Potomac households. If Disk Utility cannot repair the volume, stop. First Aid on a clicking HDD is a write. Imaging is a read.',
-      'Bethesda-adjacent clients can book a Tysons appointment if that is shorter than Columbia. By appointment. Call ahead so someone is here to meet you.',
+      'Bethesda-adjacent clients can walk in to our Tysons office, Monday to Friday, 9 to 5, if that is shorter than Columbia.',
     ],
     scenarios: [
       {
@@ -653,7 +653,7 @@ export const locationCopy: Record<string, LocationCopy> = {
     ],
     faqs: [
       { question: 'Potomac office?', answer: 'No. Columbia lab.' },
-      { question: 'Where do Bethesda clients bring a drive?', answer: 'Drop it off at the Columbia lab, or book an appointment at our Tysons office.' },
+      { question: 'Where do Bethesda clients bring a drive?', answer: 'Drop it off at the Columbia lab, or walk in to our Tysons office.' },
       { question: 'Timeline?', answer: '24–48 hours logical after arrival; 3–7 days RAID.' },
       { question: 'Cost?', answer: 'Free evaluation. No data, no charge.' },
     ],

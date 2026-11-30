@@ -289,7 +289,7 @@ export const seoPostsV5: BlogPost[] = [
       {
         heading: 'Where to bring it',
         content:
-          '<ul><li><strong>Maryland and DC:</strong> our Columbia, MD lab, weekdays 8:30 a.m.–5:00 p.m.</li><li><strong>Northern Virginia:</strong> our Tysons office, by appointment.</li><li><strong>Anywhere:</strong> ship it to us, with free shipping both ways.</li></ul><p>See <a href="/services/server-recovery">server data recovery</a>, <a href="/washington-dc">data recovery in Washington, DC</a>, <a href="/tysons-va">our Tysons office</a>, or <a href="/contact">contact us</a>.</p>',
+          '<ul><li><strong>Maryland and DC:</strong> our Columbia, MD lab, weekdays 8:30 a.m.–5:00 p.m.</li><li><strong>Northern Virginia:</strong> our Tysons office, walk-ins Monday to Friday, 9 a.m.–5 p.m.</li><li><strong>Anywhere:</strong> ship it to us, with free shipping both ways.</li></ul><p>See <a href="/services/server-recovery">server data recovery</a>, <a href="/washington-dc">data recovery in Washington, DC</a>, <a href="/tysons-va">our Tysons office</a>, or <a href="/contact">contact us</a>.</p>',
       },
     ],
   },

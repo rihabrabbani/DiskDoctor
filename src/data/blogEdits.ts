@@ -6,6 +6,8 @@ type BlogEdit = {
   metaTitle?: string;
   /** Exact HTML replacements, applied to the post content and every section. */
   replace?: [string | RegExp, string][];
+  /** When the text edits went live: the post's dateModified and sitemap lastmod use it if later. */
+  modifiedAt?: string;
 };
 
 const BLOG_EDITS: Record<string, BlogEdit> = {
@@ -17,6 +19,7 @@ const BLOG_EDITS: Record<string, BlogEdit> = {
       [/<h3>5\. Flash Drive and Memory Card Issues<\/h3>\s*<p>[\s\S]*?<\/p>\s*/, ''],
       ['<h3>4. Server Failures</h3>', '<h3>3. Server Failures</h3>'],
     ],
+    modifiedAt: '2026-11-16T00:00:00.000Z',
   },
   'mastering-water-damaged-data-recovery-in-easy-steps': {
     replace: [
@@ -31,6 +34,12 @@ const BLOG_EDITS: Record<string, BlogEdit> = {
       ],
       ['Carefully remove any batteries, SIM cards, or memory cards.', 'Carefully remove any batteries and detachable drives.'],
     ],
+    modifiedAt: '2026-11-16T00:00:00.000Z',
+  },
+  // SEO v7, V4: the link pointed at /services/mobile-recovery, which returns 410.
+  'data-recovery-myths-what-you-need-to-know': {
+    replace: [['<a href="/services/mobile-recovery">mobile recovery</a>', '<a href="/services/ssd-recovery">SSD recovery</a>']],
+    modifiedAt: '2026-11-30T00:00:00.000Z',
   },
   'understanding-data-recovery-options-for-business-continuity': {
     metaTitle: 'Data Recovery Options for Business Continuity',
@@ -50,11 +59,23 @@ export const blogMetaTitle = (slug: string, title: string) => BLOG_EDITS[slug]?.
 const editHtml = (html: string, edits: BlogEdit['replace'] = []) =>
   edits.reduce((out, [from, to]) => out.replace(from, to), html);
 
-export function applyBlogEdits<T extends { slug: string; content?: string; sections?: { content: string }[] }>(blog: T): T {
-  const edits = BLOG_EDITS[blog.slug]?.replace;
-  if (!edits) return blog;
+/** The later of the post's own updatedAt and the date its code-side edits went live. */
+export function blogModifiedAt<D extends string | Date | undefined>(slug: string, updatedAt: D): D | string {
+  const edited = BLOG_EDITS[slug]?.modifiedAt;
+  if (!edited) return updatedAt;
+  const own = updatedAt ? new Date(updatedAt).getTime() : NaN;
+  return Number.isNaN(own) || Date.parse(edited) > own ? edited : updatedAt;
+}
+
+export function applyBlogEdits<
+  T extends { slug: string; content?: string; sections?: { content: string }[]; updatedAt?: string | Date },
+>(blog: T): T {
+  const edit = BLOG_EDITS[blog.slug];
+  if (!edit?.replace) return blog;
+  const edits = edit.replace;
   return {
     ...blog,
+    ...('updatedAt' in blog ? { updatedAt: blogModifiedAt(blog.slug, blog.updatedAt) } : {}),
     content: blog.content ? editHtml(blog.content, edits) : blog.content,
     sections: blog.sections?.map((section) => ({ ...section, content: editHtml(section.content, edits) })),
   };

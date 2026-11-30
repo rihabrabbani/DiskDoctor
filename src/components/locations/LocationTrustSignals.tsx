@@ -37,7 +37,7 @@ const trustSignals = [
 ];
 
 // Virginia pages (and the Tysons office page) never say where the recovery is done.
-const appointmentOfficeSignal = {
+const officeSignal = {
   icon: Shield,
   title: 'Free evaluation',
   description: 'No data, no charge on the recovery fee',
@@ -48,7 +48,7 @@ const certifications = [
   { name: 'Free evaluation', logo: '' },
   { name: 'No data, no charge', logo: '' },
   { name: 'Columbia MD laboratory', logo: '' },
-  { name: 'Tysons by appointment', logo: '' }
+  { name: 'Tysons office', logo: '' }
 ];
 
 const features = [
@@ -83,7 +83,7 @@ export default function LocationTrustSignals({ location }: LocationTrustSignalsP
         {/* Trust Metrics */}
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mb-16">
           {trustSignals
-            .map((signal) => (isVirginia(location) && signal.highlight === 'Lab' ? appointmentOfficeSignal : signal))
+            .map((signal) => (isVirginia(location) && signal.highlight === 'Lab' ? officeSignal : signal))
             .map((signal, index) => (
               <motion.div
                 key={index}
@@ -193,7 +193,7 @@ export default function LocationTrustSignals({ location }: LocationTrustSignalsP
             Local Data Recovery Experts Serving {location.fullName}
           </h3>
           <p className="text-[var(--color-text-inverse)]/90 text-lg mb-6 max-w-2xl mx-auto">
-            As {location.isHeadOffice ? 'our head office location' : location.isAppointmentOnly ? 'our Virginia office' : 'a trusted service area'}, 
+            As {location.isHeadOffice ? 'our head office location' : location.isTysonsOffice ? 'our Virginia office' : 'a trusted service area'}, 
             we understand the unique data recovery needs of {location.city} businesses and residents.
           </p>
           <a

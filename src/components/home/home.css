@@ -1,0 +1,76 @@
+/* Homepage (R1.10). Built on the design system in src/components/ui/site.css: flat, 1px lines, white and
+   grey sections, red only for the main button and accents. No animation. */
+@layer components {
+  /* Hero: no breadcrumbs here, so more room above the H1. */
+  .dd .home-hero { padding-top: clamp(40px, 6vw, 88px); }
+  .dd .home-hero .dd-hero-grid { align-items: center; }
+  .dd .home-hero .dd-h1 { max-width: 20ch; }
+  .dd .home-hero-trust { margin-top: 36px; padding-top: 24px; border-top: 1px solid var(--line); font-size: 16px; }
+  @media (min-width: 640px) { .dd .home-hero-trust { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 28px; } }
+  .dd .home-hero-trust a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--red-line); text-decoration-thickness: 2px; }
+  .dd .home-hero-trust a:hover { color: var(--red); text-decoration-color: currentColor; }
+
+  /* Art-directed hero photo: P14 (portrait) on phones, P1 (landscape) from 640 px. The box has a fixed
+     aspect ratio at every width, so nothing shifts while the photo loads. */
+  .dd .home-hero-media { position: relative; overflow: hidden; border-radius: var(--radius-lg); background: var(--line); aspect-ratio: 4 / 5; }
+  @media (min-width: 640px) { .dd .home-hero-media { aspect-ratio: 4 / 3; } }
+  .dd .home-hero-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+  /* What we recover */
+  .dd .home-services { display: grid; gap: clamp(28px, 3vw, 40px) 24px; }
+  @media (min-width: 720px) { .dd .home-services { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1100px) { .dd .home-services { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .dd .home-service { display: flex; flex-direction: column; gap: 10px; }
+  .dd .home-service .dd-figure { margin-bottom: 8px; }
+  .dd .home-service h3 a { text-decoration: none; }
+  .dd .home-service h3 a:hover { color: var(--red); }
+  .dd .home-service p { color: var(--ink-2); }
+  .dd .home-service .dd-link { margin-top: auto; padding-top: 4px; }
+  .dd .home-services-more { margin-top: clamp(32px, 4vw, 48px); }
+  .dd .home-services-more .dd-cell h3 a { text-decoration: none; }
+  .dd .home-services-more .dd-cell h3 a:hover { color: var(--red); }
+  .dd .home-all-link { margin-top: 28px; }
+
+  /* Inside the lab strip: one tall photo, two wide ones. */
+  .dd .home-lab-strip { display: grid; gap: 24px; margin-top: clamp(48px, 6vw, 80px); }
+  @media (min-width: 760px) {
+    .dd .home-lab-strip { grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); align-items: start; }
+    .dd .home-lab-strip > :first-child { grid-row: span 2; }
+  }
+
+  /* Our locations */
+  .dd .home-office { gap: 12px; }
+  .dd .home-office .dd-figure { margin-bottom: 8px; }
+  .dd .home-office-label { font-weight: 600; color: var(--red); }
+  .dd .home-office address { font-style: normal; color: var(--ink); }
+  .dd .home-office p { color: var(--ink-2); }
+  .dd .home-office-phone { font-weight: 600; color: var(--ink); text-decoration: none; }
+  .dd .home-areas { margin-top: clamp(40px, 5vw, 56px); padding-top: 28px; border-top: 1px solid var(--line-strong); }
+  .dd .home-areas > p:first-child { font-weight: 600; color: var(--ink); margin-bottom: 12px; }
+  .dd .home-areas ul { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 22px; }
+  .dd .home-areas a { color: var(--ink-2); text-decoration: underline; text-decoration-color: var(--red-line); text-decoration-thickness: 2px; }
+  .dd .home-areas a:hover { color: var(--red); text-decoration-color: currentColor; }
+
+  /* Team strip: names and titles only. */
+  .dd .home-team { list-style: none; display: grid; gap: 32px 24px; }
+  @media (min-width: 640px) { .dd .home-team { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .dd .home-team img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; border-radius: var(--radius-lg); background: var(--line); }
+  .dd .home-team-name { margin-top: 16px; font-size: 19px; font-weight: 600; color: var(--ink); }
+  .dd .home-team-title { margin-top: 2px; color: var(--muted); }
+  .dd .home-team-link { margin-top: 32px; }
+
+  /* Reviews footer link */
+  .dd .home-reviews-more { margin-top: 32px; }
+
+  /* Free evaluation form */
+  .dd .home-form-copy .dd-lead { margin-top: 20px; }
+
+  /* Emergency contact (closing band) */
+  .dd .home-contact-methods { display: grid; gap: 0; margin-top: 36px; border-top: 1px solid var(--line-strong); }
+  @media (min-width: 760px) { .dd .home-contact-methods { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 32px; } }
+  .dd .home-contact-methods > div { padding: 20px 0; border-bottom: 1px solid var(--line-strong); }
+  .dd .home-contact-methods h3 { font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .dd .home-contact-methods a, .dd .home-contact-methods p { display: inline-block; margin-top: 6px; font-size: 19px; font-weight: 600; color: var(--ink); text-decoration: none; word-break: break-word; }
+  .dd .home-contact-methods a:hover { color: var(--red); text-decoration: underline; }
+  .dd .home-contact .dd-actions { margin-top: 32px; }
+}

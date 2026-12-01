@@ -1,8 +1,9 @@
-'use client';
-
-import Link from 'next/link';
-import Header from '@/components/layout/Header';
-import Footer from '@/components/layout/Footer';
+import '@/components/home/home.css';
+import PageShell from '@/components/ui/PageShell';
+import Section from '@/components/ui/Section';
+import { SectionHead } from '@/components/ui/Heading';
+import Faq from '@/components/ui/Faq';
+import { ArrowLink } from '@/components/ui/Button';
 import Hero from '@/components/home/Hero';
 import ServicesSection from '@/components/home/ServicesSection';
 import RecoveryProcess from '@/components/home/RecoveryProcess';
@@ -11,68 +12,52 @@ import HomeRecoveries from '@/components/home/HomeRecoveries';
 import HomeTeam from '@/components/home/HomeTeam';
 import TestimonialsSection from '@/components/home/TestimonialsSection';
 import EmergencyContact from '@/components/home/EmergencyContact';
-import ScrollAnimations from '@/components/utils/ScrollAnimations';
-import HubspotContactForm from '@/components/contact/HubspotContactForm';
+import SiteLeadForm from '@/components/forms/SiteLeadForm';
 import { homeFaqs } from '@/data/homeFaqs';
 
+// Server component (R1.10). Sections alternate white and grey; the only client code is the quote form
+// (SiteLeadForm → HubSpot contact form, R1.12).
 export default function HomePage() {
   return (
-    <div className="min-h-screen bg-[var(--color-background)] text-[var(--color-foreground)] font-[var(--font-sans)]">
-      <ScrollAnimations />
-      <Header />
+    <PageShell>
+      <Hero />
+      <ServicesSection />
+      <RecoveryProcess />
+      <HomeLocations />
+      <HomeTeam />
+      <HomeRecoveries />
 
-      <main>
-        <Hero />
-        <ServicesSection />
-        <RecoveryProcess />
-        <HomeLocations />
-        <HomeTeam />
-        <HomeRecoveries />
+      <Section id="faq">
+        <SectionHead title="Data recovery FAQs" />
+        {/* Answers are in the server HTML: they must match the FAQPage JSON-LD that page.tsx builds from homeFaqs,
+            so `schema` stays off here. */}
+        <Faq
+          items={homeFaqs.map((faq) => ({
+            question: faq.question,
+            answerText: faq.answer,
+            answer: (
+              <>
+                <p>{faq.answer}</p>
+                {faq.link ? <ArrowLink href={faq.link.href}>{faq.link.label}</ArrowLink> : null}
+              </>
+            ),
+          }))}
+        />
+      </Section>
 
-        <section id="faq" className="py-16 lg:py-24">
-          <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-3xl">
-            <h2 className="text-3xl sm:text-4xl font-bold text-[var(--color-text-primary)] mb-8 text-center">
-              Data recovery FAQs
-            </h2>
-            {/* Answers stay visible: they must match the FAQPage JSON-LD built from homeFaqs. */}
-            <div className="space-y-4">
-              {homeFaqs.map((faq) => (
-                <div key={faq.question} className="border border-[var(--color-border)] rounded-xl bg-[var(--color-surface-100)] px-5 py-4">
-                  <h3 className="font-semibold text-[var(--color-text-primary)] mb-2">{faq.question}</h3>
-                  <p className="text-[var(--color-text-secondary)] leading-relaxed">{faq.answer}</p>
-                  {faq.link ? (
-                    <Link href={faq.link.href} className="inline-block mt-2 text-[var(--color-primary)] font-medium hover:underline">
-                      {faq.link.label} →
-                    </Link>
-                  ) : null}
-                </div>
-              ))}
-            </div>
+      <TestimonialsSection />
+
+      <Section id="evaluation" trackPosition="form_intro">
+        <div className="dd-split is-wide-right">
+          <div className="home-form-copy">
+            <h2 className="dd-h2">Free data recovery evaluation</h2>
+            <p className="dd-lead">Tell us what failed. A specialist replies within one business day. No data, no charge.</p>
           </div>
-        </section>
+          <SiteLeadForm />
+        </div>
+      </Section>
 
-        <TestimonialsSection />
-
-        <section id="evaluation" data-track-position="form_intro" className="py-16 lg:py-24 bg-[var(--color-surface-100)]">
-          <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="max-w-3xl mx-auto">
-              <h2 className="text-3xl sm:text-4xl font-bold text-[var(--color-text-primary)] mb-4 text-center">
-                Free data recovery evaluation
-              </h2>
-              <p className="text-[var(--color-text-secondary)] mb-8 text-center">
-                Tell us what failed. A specialist replies within one business day. No data, no charge.
-              </p>
-              <div className="bg-[var(--color-surface-100)] border border-[var(--color-border)] rounded-2xl p-6 sm:p-8">
-                <HubspotContactForm />
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <EmergencyContact />
-      </main>
-
-      <Footer />
-    </div>
+      <EmergencyContact />
+    </PageShell>
   );
 }

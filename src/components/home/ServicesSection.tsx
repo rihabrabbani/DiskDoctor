@@ -1,13 +1,13 @@
-'use client';
-
-import { motion, Variants } from 'framer-motion';
+import './home.css';
 import Link from 'next/link';
 import { recoveryServices } from '@/data/services';
 import type { LabPhotoCode } from '@/data/labPhotos';
-import LabFigure from '@/components/lab/LabFigure';
+import Section from '@/components/ui/Section';
+import { SectionHead } from '@/components/ui/Heading';
+import PhotoFigure from '@/components/ui/PhotoFigure';
+import { ArrowLink } from '@/components/ui/Button';
 
-// Card photos (manifest "/" what_we_recover). Cards without one show their icon in the same 16:9 box,
-// so every card in a row lines up.
+// Card photos (manifest "/" what_we_recover). The services without a photo follow as plain cells below.
 const CARD_PHOTOS: Record<string, LabPhotoCode> = {
   'hard-drive-recovery': 'P8',
   'ssd-recovery': 'P10',
@@ -15,110 +15,63 @@ const CARD_PHOTOS: Record<string, LabPhotoCode> = {
   'nas-recovery': 'P9',
 };
 
-// Define variants with proper typing
-const containerVariants: Variants = {
-  hidden: {},
-  visible: {
-    transition: {
-      staggerChildren: 0.15
-    }
-  }
-};
+const withPhoto = recoveryServices.filter((s) => CARD_PHOTOS[s.id]);
+const withoutPhoto = recoveryServices.filter((s) => !CARD_PHOTOS[s.id]);
 
-const itemVariants: Variants = {
-  hidden: { opacity: 0, y: 30 },
-  visible: { 
-    opacity: 1, 
-    y: 0,
-    transition: { duration: 0.6, ease: "easeOut" }
-  }
-};
+function LearnMore({ href, title }: { href: string; title: string }) {
+  return (
+    <Link href={href} className="dd-link">
+      Learn more<span className="dd-sr"> about {title.toLowerCase()}</span>
+      <span aria-hidden="true">→</span>
+    </Link>
+  );
+}
 
-const headerVariants: Variants = {
-  hidden: { opacity: 0, y: 20 },
-  visible: { 
-    opacity: 1, 
-    y: 0,
-    transition: { duration: 0.8, ease: "easeOut" }
-  }
-};
-
+// The service titles are links too, so /services/hard-drive-recovery (guardrail 4) is linked from the
+// homepage body with its own name as the anchor text, first in the grid.
 export default function ServicesSection() {
   return (
-    <section id="services" className="py-16 lg:py-24 bg-[var(--color-surface-100)]">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.div 
-          className="text-center max-w-4xl mx-auto mb-16"
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.3 }}
-          variants={headerVariants}
-        >
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight mb-6 text-[var(--color-text-primary)]">
-            What we <span className="text-[var(--color-primary)]">recover</span>
-          </h2>
-          <p className="text-lg sm:text-xl text-[var(--color-text-secondary)] leading-relaxed">
-            Hard drives, SSDs, RAID arrays, NAS units and business servers, recovered in our Columbia, MD lab.
-          </p>
-        </motion.div>
-        
-        <motion.div 
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8"
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.2 }}
-        >
-          {recoveryServices.map((service) => (
-            <motion.div 
-              key={service.id}
-              className="bg-[var(--color-surface-100)] border border-[var(--color-border)] p-6 lg:p-8 rounded-2xl hover:shadow-[var(--shadow-lg)] hover:border-[var(--color-primary-200)] transition-all duration-300 group"
-              variants={itemVariants}
-              whileHover={{ 
-                y: -5,
-                transition: { duration: 0.2 }
-              }}
-            >
-              {CARD_PHOTOS[service.id] ? (
-                <LabFigure
-                  code={CARD_PHOTOS[service.id]}
-                  sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw"
-                  aspect="16 / 9"
-                  caption={false}
-                  className="mb-6"
-                />
-              ) : (
-                <div className="mb-6 aspect-[16/9] rounded-[14px] bg-[var(--color-primary-50)] group-hover:bg-[var(--color-primary-100)] transition-colors duration-300 flex items-center justify-center">
-                  <svg className="w-12 h-12 text-[var(--color-primary)]" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d={service.icon} />
-                  </svg>
-                </div>
-              )}
-              <h3 className="text-xl font-semibold mb-3 text-[var(--color-text-primary)] group-hover:text-[var(--color-primary)] transition-colors duration-300">
-                {service.title}
-              </h3>
-              <p className="text-[var(--color-text-secondary)] leading-relaxed mb-6">
-                {service.description}
-              </p>
-              <Link
-                href={service.href}
-                className="inline-flex items-center text-[var(--color-primary)] font-medium hover:underline"
-              >
-                Learn more<span className="sr-only"> about {service.title.toLowerCase()}</span>
-                <svg className="ml-2 w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                </svg>
-              </Link>
-            </motion.div>
-          ))}
-        </motion.div>
-        
-        <div className="flex justify-center mt-10">
-          <Link href="/services" className="text-[var(--color-primary)] font-medium hover:underline">
-            All services →
-          </Link>
-        </div>
+    <Section id="services" grey flush>
+      <SectionHead
+        title="What we recover"
+        intro="Hard drives, SSDs, RAID arrays, NAS units and business servers, recovered in our Columbia, MD lab."
+      />
+
+      <div className="home-services">
+        {withPhoto.map((service) => (
+          <article key={service.id} className="home-service">
+            <PhotoFigure
+              code={CARD_PHOTOS[service.id]}
+              sizes="(min-width: 1100px) 22vw, (min-width: 720px) 45vw, 100vw"
+              aspect="4 / 3"
+              caption={false}
+            />
+            <h3 className="dd-h3">
+              <Link href={service.href}>{service.title}</Link>
+            </h3>
+            <p>{service.description}</p>
+            <LearnMore href={service.href} title={service.title} />
+          </article>
+        ))}
       </div>
-    </section>
+
+      {withoutPhoto.length > 0 && (
+        <div className="dd-grid is-2 home-services-more">
+          {withoutPhoto.map((service) => (
+            <article key={service.id} className="dd-cell">
+              <h3>
+                <Link href={service.href}>{service.title}</Link>
+              </h3>
+              <p>{service.description}</p>
+              <LearnMore href={service.href} title={service.title} />
+            </article>
+          ))}
+        </div>
+      )}
+
+      <div className="home-all-link">
+        <ArrowLink href="/services">All services</ArrowLink>
+      </div>
+    </Section>
   );
 }

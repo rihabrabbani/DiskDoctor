@@ -6,6 +6,15 @@ import nextTs from "eslint-config-next/typescript";
 export default defineConfig([
   ...nextVitals,
   ...nextTs,
+  // The ad landing page components are frozen (Ads owns them; the rebuild may not edit them). Their few
+  // existing findings stay visible as warnings instead of failing `npm run lint`.
+  {
+    files: ['src/components/lp/**'],
+    rules: {
+      'react-hooks/refs': 'warn',
+      '@next/next/no-html-link-for-pages': 'warn',
+    },
+  },
   globalIgnores([
     ".next/**",
     "out/**",

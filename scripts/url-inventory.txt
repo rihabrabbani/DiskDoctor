@@ -1,0 +1,95 @@
+# URL inventory for scripts/parity-check.mjs (R1.11). One path per line; '#' starts a comment.
+# Every URL here must keep its status (200, or the same 301/308/410) and, for 200s, its SEO content.
+
+# Live sitemap (55 URLs on 1 Dec 2026)
+/
+/about
+/alexandria-va
+/annapolis-md
+/arlington-va
+/baltimore-md
+/bethesda-md
+/blog
+/blog/cloud-data-recovery-solutions-for-lost-files
+/blog/data-loss-prevention-best-practices-for-maryland-residents
+/blog/data-recovery-for-maryland-residents-common-scenarios-solutions
+/blog/data-recovery-myths-what-you-need-to-know
+/blog/diy-data-recovery-fix-common-file-system-errors
+/blog/emergency-data-recovery-for-power-surge-damage
+/blog/essential-data-recovery-tips-for-small-businesses
+/blog/essential-guide-to-ssd-data-recovery-in-maryland
+/blog/essential-guide-to-virtual-machine-data-recovery
+/blog/external-hard-drive-not-showing-up
+/blog/hard-drive-clicking-causes-and-recovery-solutions
+/blog/mastering-water-damaged-data-recovery-in-easy-steps
+/blog/navigating-data-recovery-for-raid-system-failures
+/blog/proactive-steps-to-prevent-data-loss-on-laptops
+/blog/raid-5-failed-two-drives
+/blog/recover-data-from-crashed-macbooks-a-complete-guide
+/blog/recovering-data-from-failed-external-hard-drives
+/blog/ssd-not-detected-or-showing-0-mb
+/blog/synology-volume-crashed
+/blog/top-solutions-for-ransomware-data-recovery
+/blog/understanding-data-recovery-options-for-business-continuity
+/blog/why-is-my-external-hard-drive-clicking
+/columbia-md
+/contact
+/data-recovery-cost
+/frederick-md
+/great-falls-va
+/locations
+/mail-in-data-recovery
+/mclean-va
+/potomac-md
+/privacy
+/rockville-md
+/services
+/services/data-cloning
+/services/file-recovery
+/services/hard-drive-recovery
+/services/mac-recovery
+/services/nas-recovery
+/services/raid-recovery
+/services/server-recovery
+/services/ssd-recovery
+/services/virtual-recovery
+/services/windows-recovery
+/terms
+/tysons-va
+/washington-dc
+
+# Noindexed legacy service pages (src/lib/noindex.ts): 200 with noindex, follow
+/services/data-security
+/services/email-security
+/services/data-backup
+/services/email-recovery
+/services/remote-recovery
+/services/data-duplication
+/services/linux-recovery
+/services/unix-recovery
+
+# Conversion page (noindex)
+/thank-you
+
+# Old blog slugs (src/data/redirects.ts, blogSlugRenames): 301 to the renamed post
+/blog/cloud-data-recovery-solutions-for-lost-files-2
+/blog/data-loss-prevention-best-practices-for-maryland-residents-2
+/blog/data-recovery-for-maryland-residents-common-scenarios-soluti-2
+/blog/data-recovery-myths-what-you-need-to-know-in-2023-2
+/blog/emergency-data-recovery-for-power-surge-damage-2
+/blog/hard-drive-clicking-causes-and-recovery-solutions-2
+/blog/understanding-data-recovery-options-for-business-continuity-2
+
+# Redirect and removed pages (src/lib/gone.ts): 308 / 410
+/home
+/services/mobile-recovery
+/services/photo-recovery
+/services/mobile-device-recovery
+/blog/guide-to-recovering-data-from-corrupted-sd-cards
+/blog/mastering-usb-data-recovery-for-damaged-drives
+/blog/unlocking-data-recovery-for-mobile-devices
+
+# Ad landing pages (spot-check; must be unchanged)
+/lp/md/data-recovery
+/lp/va/hard-drive-recovery
+/lp/raid-nas-server

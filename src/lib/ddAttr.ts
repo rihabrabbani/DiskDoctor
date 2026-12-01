@@ -1,13 +1,19 @@
 // R1-D5: lead-source fields for the main site's form (SiteLeadForm) read the same way the landing-page form
 // (src/components/lp/LpForm.tsx, readAttr + attributionFields) reads them, so both forms send what GTM decided.
 // GTM sets the dd_attr cookie on every page: JSON {first, last}, possibly URI-encoded, with its own channel
-// rules (including the 1-day ad rule that gives "direct"). Hidden fields come from `last`, falling back to
-// `first` for click IDs and the landing page. Only when dd_attr is missing (GTM blocked) do they come from
-// src/lib/leadSource.ts (fallbackFields). Copied, not moved: LpForm stays as it is.
+// rules. Hidden fields come from `last`, falling back to `first` for click IDs and the landing page. Only when
+// dd_attr is missing (GTM blocked) do they come from src/lib/leadSource.ts (fallbackFields). Copied, not moved:
+// LpForm stays as it is.
+// R1-D8: the cookie keeps an old ad click as "google_ads" with the click's `ts`. The 1-day rule (an ad touch
+// older than 24 hours is sent as "direct") is NOT in the cookie: it lives in GTM tag 35 ("fill embed"), which
+// filled the old HubSpot embed. dd_lead_channel here repeats tag 35 exactly (live container v17).
 import { LEAD_CHANNELS } from '@/lp/config/form';
 import { fallbackFields } from '@/lib/leadSource';
 
-export type Touch = Partial<Record<'gclid' | 'gbraid' | 'wbraid' | 'src' | 'med' | 'cmp' | 'term' | 'cnt' | 'lp' | 'ch', string>>;
+export type Touch = Partial<Record<'gclid' | 'gbraid' | 'wbraid' | 'src' | 'med' | 'cmp' | 'term' | 'cnt' | 'lp' | 'ch' | 'ref', string>> & {
+  /** Time of the touch (ms since epoch), set by GTM. */
+  ts?: number;
+};
 export type DdAttr = { first?: Touch; last?: Touch };
 
 function cookie(name: string) {
@@ -38,8 +44,11 @@ export function siteAttributionFields(attr: DdAttr): Record<string, string> {
   if (!attr.last && !attr.first) return { ...fallbackFields(), dd_ga_client_id: gaClientId() };
   const last = attr.last || {};
   const first = attr.first || {};
-  const get = (key: keyof Touch, fallback = false) => last[key] || (fallback ? first[key] : '') || '';
-  const ch = get('ch');
+  const get = (key: Exclude<keyof Touch, 'ts'>, fallback = false) => last[key] || (fallback ? first[key] : '') || '';
+  // GTM tag 35: a = last || first; an ad touch older than 1 day (864e5 ms) is "direct"; no channel is "direct".
+  const a = attr.last || attr.first || {};
+  const ts = Number(a.ts) || 0;
+  const ch = a.ch === 'google_ads' && ts && Date.now() - ts > 864e5 ? 'direct' : a.ch || 'direct';
   return {
     dd_gclid: get('gclid', true),
     dd_gbraid: get('gbraid', true),

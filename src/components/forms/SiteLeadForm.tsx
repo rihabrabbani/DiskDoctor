@@ -133,7 +133,8 @@ export default function SiteLeadForm({
     const lead = {
       form_id: HUBSPOT_FORM_ID,
       conv_id: submissionId.current,
-      ch: (attr.last || attr.first || {}).ch || attribution.dd_lead_channel,
+      // R1-D8: the raw cookie channel, as GTM tag 36 (no 1-day rule there); 'direct' without dd_attr.
+      ch: (attr.last || attr.first || {}).ch || 'direct',
       device,
       state,
       email: email.trim().toLowerCase(),

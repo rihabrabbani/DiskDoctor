@@ -18,8 +18,24 @@ import p16 from '@/../public/lab/p16-lab-wide.webp';
 import p17 from '@/../public/lab/p17-raid-12-bay-chassis.webp';
 import p18 from '@/../public/lab/p18-donor-drive-shelves.webp';
 import p19 from '@/../public/lab/p19-clean-bench-tools.webp';
+import p20 from '@/../public/lab/p20-cleanroom-imaging-benches.webp';
+import p21 from '@/../public/lab/p21-team-group.webp';
+import p22 from '@/../public/lab/p22-team-lead-vertical.webp';
+import p23 from '@/../public/lab/p23-iso-9001-certificate-vertical.webp';
+import p24 from '@/../public/lab/p24-tysons-office-interior.webp';
+import p25 from '@/../public/lab/p25-server-drive-bays-vertical.webp';
+import p26 from '@/../public/lab/p26-raid-nas-bench.webp';
+import p27 from '@/../public/lab/p27-damaged-nvme-closeup.webp';
+import p28 from '@/../public/lab/p28-open-drive-closeup.webp';
+import p29 from '@/../public/lab/p29-drive-imaging.webp';
+import p30 from '@/../public/lab/p30-clean-hood-technician.webp';
+import p31 from '@/../public/lab/p31-return-drive-boxed.webp';
 
 // Lab photos P1–P19 from the client (lab-photos.zip, 9 Nov 2026), 2000 px masters in /public/lab/.
+// P20–P31 (R1.8, from disk_doctors_photos): WebP at the supplied size (1376 px on the long side; not
+// upscaled), quality 80. Alt text describes what is in the photo; Columbia lab photos say Columbia, MD; the
+// people in them are not named. P24 is the Tysons office (never "lab") and is the only photo a Virginia page
+// may show.
 // `alt`/`caption` are the manifest's (used on the MD pages, homepage and service pages). The VA pages
 // never name Columbia next to a photo, so they use `vaAlt`/`vaCaption` where the manifest wording
 // names it or says "our lab". P11/P12 drop the manifest's "Step 1:"/"Step 3:" prefix: the steps they
@@ -27,7 +43,8 @@ import p19 from '@/../public/lab/p19-clean-bench-tools.webp';
 
 export type LabPhotoCode =
   | 'P1' | 'P2' | 'P3' | 'P4' | 'P5' | 'P6' | 'P7' | 'P8' | 'P9' | 'P10'
-  | 'P11' | 'P12' | 'P13' | 'P14' | 'P15' | 'P16' | 'P17' | 'P18' | 'P19';
+  | 'P11' | 'P12' | 'P13' | 'P14' | 'P15' | 'P16' | 'P17' | 'P18' | 'P19'
+  | 'P20' | 'P21' | 'P22' | 'P23' | 'P24' | 'P25' | 'P26' | 'P27' | 'P28' | 'P29' | 'P30' | 'P31';
 
 export type LabPhoto = { src: StaticImageData; alt: string; caption: string; vaAlt?: string; vaCaption?: string };
 
@@ -73,6 +90,67 @@ export const LAB_PHOTOS: Record<LabPhotoCode, LabPhoto> = {
   P17: { src: p17, alt: '12-bay storage chassis with every drive labelled by slot number', caption: 'Every drive labelled by slot' },
   P18: { src: p18, alt: 'Shelves of donor drives in anti-static bags next to the board-repair bench', caption: 'Donor drives on hand' },
   P19: { src: p19, alt: 'Open hard drive and precision tools laid out at the clean bench', caption: 'The clean bench' },
+  P20: {
+    src: p20,
+    alt: 'Engineer at an imaging bench beside the glass-walled clean room in the Disk Doctors lab, Columbia, MD',
+    caption: 'The clean room and imaging benches, Columbia, MD',
+  },
+  P21: {
+    src: p21,
+    alt: 'Four Disk Doctors team members in navy polo shirts talking between the repair benches in the Columbia, MD lab',
+    caption: 'The team in the Columbia, MD lab',
+  },
+  P22: {
+    src: p22,
+    alt: 'Disk Doctors engineer standing between a server rack and a drive repair bench in the Columbia, MD lab',
+    caption: 'At the server rack and drive bench',
+  },
+  P23: {
+    src: p23,
+    alt: 'Framed ISO 9001 Quality Management System certificate on the wall beside the clean-room doors in the Columbia, MD lab',
+    caption: 'Our ISO 9001 certificate, Columbia, MD',
+  },
+  P24: {
+    src: p24,
+    alt: 'Meeting room with a glass table and windows over Tysons at the Disk Doctors Tysons office',
+    vaAlt: 'Meeting room with a glass table and windows over Tysons at the Disk Doctors Tysons office',
+    caption: 'Our Tysons office',
+  },
+  P25: {
+    src: p25,
+    alt: 'Technician in blue gloves taking a drive out of a rack server’s drive bays in the Columbia, MD lab',
+    caption: 'Pulling drives from a failed server',
+  },
+  P26: {
+    src: p26,
+    alt: 'Two NAS units, one a QNAP, on the bench with eight member drives numbered 1 to 8 in slot order, Columbia, MD lab',
+    caption: 'NAS member drives numbered in slot order',
+  },
+  P27: {
+    src: p27,
+    alt: 'Heat-damaged 2.5-inch drive board and an M.2 NVMe SSD on an anti-static mat next to a microscope and soldering station',
+    caption: 'Damaged media on the bench',
+  },
+  P28: {
+    src: p28,
+    alt: 'Opened 3.5-inch hard drive in a fixture, showing the platters and the head stack',
+    caption: 'An opened hard drive in its fixture',
+  },
+  P29: {
+    src: p29,
+    alt: 'Gloved hands connecting a hard drive to an imaging device while a sector-by-sector clone runs on the monitor',
+    caption: 'Sector-by-sector imaging',
+  },
+  P30: {
+    src: p30,
+    alt: 'Technician in a clean suit working on an opened hard drive under a HEPA clean hood in the Columbia, MD lab',
+    caption: 'Head work under the clean hood, Columbia, MD',
+  },
+  P31: {
+    src: p31,
+    alt: 'Recovered data on a new external drive in a foam-lined box, ready to go back to the customer',
+    caption: 'Your files on a new drive',
+  },
 };
 
 /** Alt text and caption for a photo; `va` = the VA-page wording (no Columbia, no "our lab"). */

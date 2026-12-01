@@ -57,7 +57,7 @@ export default function AboutPage() {
               Confidentiality and chain-of-custody are available for legal and medical media.
             </p>
           </div>
-          <PhotoFigure code="P14" sizes="(min-width: 960px) 36vw, 100vw" aspect="3 / 4" />
+          <PhotoFigure code="P23" sizes="(min-width: 960px) 36vw, 100vw" aspect="3 / 4" />
         </div>
       </Section>
 

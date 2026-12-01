@@ -70,7 +70,15 @@ export default function LocationHero({ location, copy, formHref = '/contact' }: 
       note={<RatingLine profile={va ? 'tysons' : 'columbia'} />}
       aside={
         va ? (
-          <OfficeCard data={office('tysons-va')} />
+          location.slug === 'tysons-va' ? (
+            // R1.8: the Tysons office interior, the only photo a Virginia page may show.
+            <div className="grid gap-5">
+              <PhotoFigure code="P24" va sizes="(min-width: 960px) 44vw, 100vw" aspect="16 / 9" priority />
+              <OfficeCard data={office('tysons-va')} />
+            </div>
+          ) : (
+            <OfficeCard data={office('tysons-va')} />
+          )
         ) : photo ? (
           <PhotoFigure code={photo} sizes="(min-width: 960px) 44vw, 100vw" aspect="4 / 3" priority />
         ) : undefined

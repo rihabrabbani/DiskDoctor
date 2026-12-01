@@ -36,7 +36,7 @@ export default function ThankYouPage() {
           </div>
           <div className="mt-8">
             <Callout title="While you wait:" headingLevel={2}>
-              power the device down. Don&apos;t run CHKDSK, Disk Utility First Aid or a RAID rebuild, and keep failed drives in
+              Power the device down. Don&apos;t run CHKDSK, Disk Utility First Aid or a RAID rebuild, and keep failed drives in
               the order they came out of the array.
             </Callout>
           </div>

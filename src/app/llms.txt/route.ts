@@ -29,7 +29,7 @@ export function GET() {
     .join('\n');
   // R1.7/R1.9: content pages appear here only once their file exists.
   const topics = allTopicPages()
-    .map((page) => `- [${page.title}](https://www.diskdoctorsamerica.com${page.path})`)
+    .map((page) => `- [${page.h1}](https://www.diskdoctorsamerica.com${page.url})`)
     .join('\n');
   const guides = topics ? `\n## Guides and problem pages\n\n${topics}\n` : '';
   return new NextResponse(`${body}\n## Blog posts\n\n${posts}\n${guides}`, {

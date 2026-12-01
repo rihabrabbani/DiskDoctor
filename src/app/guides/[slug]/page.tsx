@@ -2,13 +2,13 @@ import { notFound } from 'next/navigation';
 import TopicTemplate, { topicMetadata } from '@/components/templates/TopicTemplate';
 import { allTopicPages, getTopicPage, topicPagesOfType } from '@/lib/content';
 
-// R1.7 guide pages: /guides/<slug>, one per content/guides/<slug>.mdx. Only slugs with a file exist.
+// R1.7 guide pages: /guides/<slug>, one per content/guide/<slug>.mdx. Only slugs with a file exist.
 export const dynamicParams = false;
 
 type Params = { slug: string };
 
 export function generateStaticParams(): Params[] {
-  return topicPagesOfType('guide').map((p) => ({ slug: p.slug }));
+  return topicPagesOfType('guide').map((p) => ({ slug: p.url.split('/').pop()! }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<Params> }) {

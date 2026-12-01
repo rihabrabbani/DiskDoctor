@@ -7,7 +7,7 @@ import { fixture, type ContentType } from '@/lib/content';
 // a 404 in production builds, noindex, never in the sitemap.
 export const metadata: Metadata = { title: 'Template preview (dev only)', robots: { index: false, follow: false } };
 
-const TYPES: ContentType[] = ['problem', 'brand', 'guide', 'state'];
+const TYPES: ContentType[] = ['problem', 'brand', 'guide', 'hub'];
 
 export default async function DevTemplatePage({ params }: { params: Promise<{ type: string }> }) {
   if (process.env.NODE_ENV === 'production') notFound();

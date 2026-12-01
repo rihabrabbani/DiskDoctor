@@ -1,0 +1,13 @@
+/* R1.7/R1-D2 content templates. Scoped to .dd, components layer, like src/components/ui/site.css. */
+@layer components {
+  .dd-topic-hero-proof { display: grid; gap: 18px; max-width: 620px; margin-top: 8px; color: var(--ink); font-size: 16px; }
+  .dd-topic-body { max-width: none; }
+  .dd-topic-body > .dd-topic-block { margin-top: 2.2em; margin-bottom: 2.2em; }
+  .dd-topic-body table { margin-top: 1.4em; }
+  .dd-topic-quote { display: grid; gap: 28px; padding: clamp(24px, 3vw, 36px); border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--grey-bg); }
+  @media (min-width: 900px) { .dd-topic-quote { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: start; } }
+  .dd-topic-quote .dd-section-head { margin-bottom: 20px; }
+  .dd-topic-question { padding: 20px 22px; border: 1px solid var(--line); border-left: 4px solid var(--ink); border-radius: var(--radius); background: #fff; }
+  .dd-topic-question .dd-eyebrow { margin-bottom: 6px; }
+  .dd .dd-topic-question a { text-decoration: none; }
+}

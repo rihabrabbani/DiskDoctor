@@ -1,23 +1,32 @@
 ---
-title: Synology NAS data recovery
-description: Crashed volumes and failed rebuilds on Synology NAS units. Free evaluation, no data, no charge.
+type: brand
+url: /brands/example-synology
+parent: /services/nas-recovery
 region: md
-answer: Crashed volumes and failed rebuilds on Synology units are recovered from clones of every member drive. Power the unit down, do not start a repair, and send every disk in slot order.
-review: R2
-stop:
-  - Do not let the NAS repair itself.
-  - Keep the drives in the order they came out of the unit.
-costFactors:
-  - How many member drives have failed.
-  - Whether the volume was encrypted.
-faq:
-  - q: Should I reinstall DSM?
-    a: Reinstalling the operating system or resetting the unit is not the fix. The data partitions are usually still intact.
+status: new
+metaTitle: "Synology NAS Data Recovery (fixture) | Disk Doctors"
+description: "Fixture for /dev/ui only. Crashed volumes and failed rebuilds on Synology NAS units."
+h1: "Synology NAS data recovery"
+answer: "Crashed volumes and failed rebuilds on Synology units are recovered from clones of every member drive. Power the unit down, do not start a repair, and send every disk in slot order."
+review: C3
 photo: P9
+schema: Service
+faq:
+  - q: "Should I reinstall DSM?"
+    a: "Reinstalling the operating system or resetting the unit is not the fix. The data partitions are usually still intact."
 related:
-  - /services/nas-recovery
   - /services/raid-recovery
   - /blog/synology-volume-crashed
 ---
 
+<StopCallout>
+Do not let the NAS repair itself. Keep the drives in the order they came out of the unit.
+</StopCallout>
+
+## When DSM updates go wrong
+
 A firmware update gone wrong: a DSM update stalls, the unit stops booting, or the volume shows as missing afterward.
+
+<Process />
+
+<QuoteCTA />

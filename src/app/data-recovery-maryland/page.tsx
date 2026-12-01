@@ -2,7 +2,7 @@ import { notFound } from 'next/navigation';
 import TopicTemplate, { topicMetadata } from '@/components/templates/TopicTemplate';
 import { allTopicPages, getTopicPage } from '@/lib/content';
 
-// R1.7 state hub: /data-recovery-maryland from content/states/maryland.mdx. Without the file this URL is a 404.
+// R1.7 state hub: /data-recovery-maryland from content/hub/data-recovery-maryland.mdx. Without the file this URL is a 404.
 const PATH = '/data-recovery-maryland';
 
 export function generateMetadata() {

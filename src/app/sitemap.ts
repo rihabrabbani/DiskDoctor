@@ -120,10 +120,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }))
 
   // R1.7 content pages (problem, brand, guide, state hub): only those with a file. <lastmod> is the file's
-  // `updated` (or `publishDate`) when it has one.
+  // `updated` when it has one.
   const topicPages = allTopicPages().map((page) => ({
-    url: `${baseUrl}${page.path}`,
-    lastModified: page.updated || page.publishDate ? new Date((page.updated || page.publishDate)!) : undefined,
+    url: `${baseUrl}${page.url}`,
+    lastModified: page.updated ? new Date(page.updated) : undefined,
     changeFrequency: 'monthly' as const,
     priority: page.type === 'guide' ? 0.7 : 0.8,
   }))

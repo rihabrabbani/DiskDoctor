@@ -1,6 +1,6 @@
 // R1.9 build guard for src/data/redirects.ts. next.config.ts calls checkRedirects() when it loads, so
 // `next build` (and `next dev`) fails with a list of problems if an active redirect:
-//   - points to a URL that doesn't exist (no route, or a content-backed route without its content file),
+//   - points to a URL that doesn't exist (no route, or a content page without its content file),
 //   - points to a removed page (410, src/lib/gone.ts),
 //   - starts or ends a chain (its destination is another active redirect's source), or
 //   - repeats a source.
@@ -25,8 +25,9 @@ export function knownPaths(root = process.cwd()) {
     }
   };
   walk(path.join(root, 'src/app'), '');
+  // The two state hubs exist only with their content file (content/hub/data-recovery-<state>.mdx).
   for (const state of ['maryland', 'virginia']) {
-    if (!fs.existsSync(path.join(root, `content/states/${state}.mdx`))) paths.delete(`/data-recovery-${state}`);
+    if (!fs.existsSync(path.join(root, `content/hub/data-recovery-${state}.mdx`))) paths.delete(`/data-recovery-${state}`);
   }
   // Service pages: allServices.ts entries and the core pages (src/data/corePages/*.ts), minus removed ones.
   const gone = read(root, 'src/lib/gone.ts');
@@ -44,14 +45,14 @@ export function knownPaths(root = process.cwd()) {
   for (const m of read(root, 'src/data/locations.ts').matchAll(/^\s{4}slug:\s*'([^']+)'/gm)) paths.add(`/${m[1]}`);
   // Blog posts and the R1.7 content pages: only those with a file.
   for (const slug of mdx(path.join(root, 'content/blog'))) paths.add(`/blog/${slug}`);
-  const problems = path.join(root, 'content/problems');
-  if (fs.existsSync(problems)) {
-    for (const service of fs.readdirSync(problems)) {
-      for (const slug of mdx(path.join(problems, service))) paths.add(`/services/${service}/${slug}`);
+  // R1.7 content pages (problem, brand, guide; hubs above): the url in each file's frontmatter.
+  for (const type of ['problem', 'brand', 'guide']) {
+    const dir = path.join(root, 'content', type);
+    for (const slug of mdx(dir)) {
+      const url = fs.readFileSync(path.join(dir, `${slug}.mdx`), 'utf8').match(/^url:\s*["']?([^"'\s]+)/m)?.[1];
+      if (url) paths.add(url);
     }
   }
-  for (const slug of mdx(path.join(root, 'content/brands'))) paths.add(`/brands/${slug}`);
-  for (const slug of mdx(path.join(root, 'content/guides'))) paths.add(`/guides/${slug}`);
   // Ad landing pages.
   for (const p of JSON.parse(read(root, 'src/lp/trust/pages.json'))) paths.add(`/lp/${p.region}/${p.slug}`);
   return paths;

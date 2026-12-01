@@ -2,13 +2,13 @@ import { notFound } from 'next/navigation';
 import TopicTemplate, { topicMetadata } from '@/components/templates/TopicTemplate';
 import { allTopicPages, getTopicPage, topicPagesOfType } from '@/lib/content';
 
-// R1.7 brand pages: /brands/<brand>, one per content/brands/<brand>.mdx. Only slugs with a file exist.
+// R1.7 brand pages: /brands/<brand>, one per content/brand/<brand>.mdx. Only slugs with a file exist.
 export const dynamicParams = false;
 
 type Params = { brand: string };
 
 export function generateStaticParams(): Params[] {
-  return topicPagesOfType('brand').map((p) => ({ brand: p.slug }));
+  return topicPagesOfType('brand').map((p) => ({ brand: p.url.split('/').pop()! }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<Params> }) {

@@ -1,31 +1,49 @@
 ---
-title: Hard drive clicking
-description: A clicking hard drive is usually a failing head stack. Power it down and bring it in. Free evaluation, no data, no charge.
-region: md
-answer: On a spinning hard drive, a repeating click is usually the actuator trying to find servo data and failing. That is a mechanical problem, not a corrupted driver. Unplug the drive, do not run repair software, and bring it in for a free evaluation.
-review: R4
-stop:
-  - Unplug the drive. Every extra spin reduces the odds.
-  - Do not reopen Disk Utility, Windows Repair, or a data recovery app that wants to scan for hours.
-  - Do not freeze it, open it or format it.
-costFactors:
-  - Whether the heads need replacing in the clean room before the drive can be imaged.
-  - How much of the surface still reads, and how many retries the clone needs.
-  - Whether you need the whole drive or a few named folders.
-faq:
-  - q: Can I freeze a clicking hard drive?
-    a: No. Condensation and thermal shock make head and platter damage worse. Power it down and bring it in.
-  - q: Is a clicking drive recoverable?
-    a: Often, if you stop using it. We clone remaining readable surfaces. Every extra spin reduces the odds.
-diagram: clone-first
-diagramCaption: We clone first. Recovery runs on the clone, and your files go to new media.
+type: problem
+url: /services/hard-drive-recovery/example-clicking
+parent: /services/hard-drive-recovery
+region: shared
+status: new
+metaTitle: "Clicking Hard Drive (fixture) | Disk Doctors"
+description: "Fixture for /dev/ui only. A clicking hard drive is usually a failing head stack. Power it down and bring it in."
+h1: "Hard drive clicking"
+answer: "On a spinning hard drive, a repeating click is usually the actuator trying to find servo data and failing. That is a mechanical problem, not a corrupted driver. Unplug the drive, do not run repair software, and bring it in for a free evaluation."
+review: C1
+reviewAlt: C2
 photo: P8
+schema: Service
+updated: 2026-12-01
+faq:
+  - q: "Can I freeze a clicking hard drive?"
+    a: "No. Condensation and thermal shock make head and platter damage worse. Power it down and bring it in."
+  - q: "Is a clicking drive recoverable?"
+    a: "Often, if you stop using it. We clone remaining readable surfaces. Every extra spin reduces the odds."
 related:
   - /services/ssd-recovery
   - /blog/why-is-my-external-hard-drive-clicking
-  - /columbia-md
+  - /services/hard-drive-recovery/not-spinning
+realQuestion:
+  title: "Example thread title (fixture)"
+  subreddit: r/datarecovery
+  url: https://www.reddit.com/r/datarecovery/
 ---
+
+<StopCallout>
+**Unplug the drive.** Do not reopen Disk Utility, Windows Repair, or a data recovery app that wants to scan for hours.
+</StopCallout>
+
+## What the click actually is
 
 External drives click for the same reason internal ones do: shock, age, stiction, or a weak preamp. Sometimes the click is the USB-SATA bridge dying while the disk is fine. The first rule is still the same: stop powering it.
 
+<Diagram name="clicking-head-retry" />
+
+<RealQuestion />
+
 Desktop undelete software assumes the drive still seeks. A clicking head does not. The correct first copy is a sector image, often after a head swap in a cleanroom if the original heads cannot read.
+
+<Process />
+
+<CostDrivers />
+
+<QuoteCTA />

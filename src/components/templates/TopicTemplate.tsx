@@ -5,109 +5,100 @@ import PageHero from '@/components/ui/PageHero';
 import Section from '@/components/ui/Section';
 import { SectionHead } from '@/components/ui/Heading';
 import Button from '@/components/ui/Button';
-import Callout from '@/components/ui/Callout';
-import ProcessSteps from '@/components/ui/ProcessSteps';
 import Faq from '@/components/ui/Faq';
-import Diagram from '@/components/ui/Diagram';
 import PhotoFigure from '@/components/ui/PhotoFigure';
-import CtaBand from '@/components/ui/CtaBand';
-import { ReviewCard, fromReviewCase, fromTestimonial, trustReview, type Review } from '@/components/ui/Review';
+import { ReviewCard, RatingLine, trustReview } from '@/components/ui/Review';
 import SiteLeadForm from '@/components/forms/SiteLeadForm';
-import { DIAGRAMS } from '@/components/diagrams';
-import { renderMdx } from '@/lib/mdx';
-import { isReviewCaseId, type TopicPage } from '@/lib/content';
-import { reviewCases } from '@/data/reviewCases';
-import { testimonials } from '@/data/testimonials';
-import { recoverySteps } from '@/data/services';
+import { topicComponents } from './TopicComponents';
+import { renderMdx, type MdxComponents } from '@/lib/mdx';
+import type { TopicPage } from '@/lib/content';
 import { headerServiceNav } from '@/data/navigation';
 import { locations } from '@/data/locations';
-import { PRICING_STEPS } from '@/lp/trust';
-import type { LabPhotoCode } from '@/data/labPhotos';
+import { allServices } from '@/data/allServices';
+import { coreServicePages, dataRecoveryCost, mailInDataRecovery } from '@/data/corePages';
+import { livePosts } from '@/lib/blog';
+import { GONE_SERVICE_IDS } from '@/lib/gone';
 import { breadcrumbSchema, COLUMBIA_ID, TYSONS_ID, ORGANIZATION_ID } from '@/lib/structuredData';
 import { PHONE_DISPLAY, PHONE_TEL, SITE_URL, absoluteUrl } from '@/lib/site';
 import { INLINE_FORM_PAGES } from '@/data/inlineFormPages';
 import type { Crumb } from '@/components/ui/Breadcrumbs';
+import './topic.css';
 
-// R1.7: one template for the problem, brand, guide and state-hub pages. Top to bottom: H1 (the search
-// query), the direct answer, one verbatim review, quote form + phone; then "stop using the drive", what's
-// happening (MDX body + one diagram), what the lab does (process with real photos), what affects the cost
-// (never prices), FAQ, links up to the parent and across. Virginia pages (region va): no lab, Columbia or
-// Maryland anywhere (src/lib/content.ts refuses such files), Tysons reviews only, Tysons phone, no lab photos.
+// R1.7 + R1-D2: one template for problem, brand, guide and hub pages in SEO OPS's schema
+// (docs/rebuild/content/SCHEMA.md). Top: breadcrumbs, H1, the direct answer, one verbatim Google review,
+// phone, and the quote form (SiteLeadForm → HubSpot contact form). Then the MDX body, which places
+// <StopCallout>, <Process />, <CostDrivers />, <Diagram />, <RealQuestion /> and <QuoteCTA /> itself, next to
+// the hero photo; the second review (reviewAlt); FAQ (server <details> + FAQPage); links up to the parent
+// and across. Virginia pages (region va): Tysons phone, rating and reviews only, no lab photos
+// (src/lib/content.ts refuses files that break the rule).
 
 const SERVICE_LABEL = Object.fromEntries(headerServiceNav.map((s) => [s.href, s.label]));
+const FIXED: Record<string, string> = {
+  '/services': 'All services',
+  '/locations': 'All locations',
+  '/data-recovery-cost': 'Data recovery cost',
+  '/mail-in-data-recovery': 'Ship your drive',
+  '/contact': 'Get a free quote',
+  '/blog': 'Blog',
+};
 
-function label(path: string, pages: TopicPage[]): string {
-  if (SERVICE_LABEL[path]) return SERVICE_LABEL[path];
-  const loc = locations.find((l) => `/${l.slug}` === path);
+/** URLs the site serves today. Related links to pages that don't exist yet (coming in R2) are left out. */
+function servedUrls(pages: TopicPage[]): Set<string> {
+  return new Set([
+    ...Object.keys(FIXED),
+    '/about',
+    ...allServices.filter((s) => !GONE_SERVICE_IDS.includes(s.id)).map((s) => `/services/${s.id}`),
+    ...coreServicePages.map((p) => p.path),
+    dataRecoveryCost.path,
+    mailInDataRecovery.path,
+    ...locations.map((l) => `/${l.slug}`),
+    ...livePosts().map((p) => `/blog/${p.slug}`),
+    ...pages.map((p) => p.url),
+  ]);
+}
+
+function label(url: string, pages: TopicPage[]): string {
+  if (SERVICE_LABEL[url]) return SERVICE_LABEL[url];
+  const loc = locations.find((l) => `/${l.slug}` === url);
   if (loc) return `Data recovery in ${loc.fullName}`;
-  const page = pages.find((p) => p.path === path);
-  if (page) return page.title;
-  const fixed: Record<string, string> = {
-    '/services': 'All services',
-    '/locations': 'All locations',
-    '/data-recovery-cost': 'Data recovery cost',
-    '/mail-in-data-recovery': 'Ship your drive',
-    '/contact': 'Get a free quote',
-    '/blog': 'Blog',
-  };
-  return fixed[path] ?? path;
-}
-
-function review(id: string | undefined): Review | null {
-  if (!id) return null;
-  if (isReviewCaseId(id)) return fromReviewCase(reviewCases[id]);
-  const t = id.match(/^testimonial-(\d+)$/);
-  if (t) {
-    const found = testimonials.find((x) => x.id === Number(t[1]));
-    return found ? fromTestimonial(found) : null;
-  }
-  return trustReview(id);
-}
-
-function parentOf(page: TopicPage): Crumb {
-  if (page.type === 'problem') {
-    const href = `/services/${page.service}`;
-    return { name: SERVICE_LABEL[href] ?? page.service!, href };
-  }
-  if (page.type === 'state') return { name: 'Locations', href: '/locations' };
-  return { name: 'Services', href: '/services' };
+  const page = pages.find((p) => p.url === url);
+  if (page) return page.h1;
+  return FIXED[url] ?? url.split('/').pop()!.replace(/-/g, ' ').replace(/^./, (c) => c.toUpperCase());
 }
 
 export function topicMetadata(page: TopicPage): Metadata {
-  const url = absoluteUrl(page.path);
+  const url = absoluteUrl(page.url);
   return {
-    title: page.metaTitle ?? page.title,
+    title: { absolute: page.metaTitle },
     description: page.description,
     alternates: { canonical: url },
-    openGraph: { title: page.metaTitle ?? page.title, description: page.description, url, type: page.type === 'guide' ? 'article' : 'website' },
+    openGraph: { title: page.metaTitle, description: page.description, url, type: page.schema === 'Article' ? 'article' : 'website' },
     robots: { index: true, follow: true },
   };
 }
 
 function schema(page: TopicPage) {
-  const url = absoluteUrl(page.path);
-  const provider = { '@id': page.region === 'va' ? TYSONS_ID : COLUMBIA_ID };
-  if (page.type === 'guide') {
+  const url = absoluteUrl(page.url);
+  if (page.schema === 'Article') {
     return {
       '@context': 'https://schema.org',
       '@type': 'Article',
-      headline: page.title,
+      headline: page.h1,
       description: page.description,
       mainEntityOfPage: { '@type': 'WebPage', '@id': url },
       author: { '@id': ORGANIZATION_ID },
       publisher: { '@id': ORGANIZATION_ID },
-      ...(page.publishDate ? { datePublished: page.publishDate } : {}),
-      ...(page.updated || page.publishDate ? { dateModified: page.updated ?? page.publishDate } : {}),
+      ...(page.updated ? { dateModified: page.updated } : {}),
     };
   }
   return {
     '@context': 'https://schema.org',
     '@type': 'Service',
-    name: page.title,
+    name: page.h1,
     description: page.description,
     url,
     serviceType: 'Data Recovery',
-    provider,
+    provider: { '@id': page.region === 'va' ? TYSONS_ID : COLUMBIA_ID },
   };
 }
 
@@ -115,15 +106,17 @@ export default async function TopicTemplate({ page, pages = [] }: { page: TopicP
   const va = page.region === 'va';
   const phone = va ? INLINE_FORM_PAGES['tysons-va'].phone : PHONE_DISPLAY;
   const tel = va ? INLINE_FORM_PAGES['tysons-va'].tel : PHONE_TEL;
-  const parent = parentOf(page);
-  const crumbs: Crumb[] = page.type === 'guide' ? [{ name: page.title, href: page.path }] : [parent, { name: page.title, href: page.path }];
-  const rv = review(page.review);
-  const body = page.body ? await renderMdx(page.body) : null;
-  const DiagramSvg = page.diagram ? DIAGRAMS[page.diagram] : null;
-  const steps = va
-    ? PRICING_STEPS.map((s) => ({ title: s.title, text: s.text }))
-    : recoverySteps.map((s) => ({ title: s.title, text: s.description, photo: s.photo as LabPhotoCode }));
-  const links = [parent.href, ...page.related.filter((r) => r !== parent.href)];
+  const crumbs: Crumb[] = [
+    ...(page.parent ? [{ name: label(page.parent, pages), href: page.parent }] : []),
+    { name: page.h1, href: page.url },
+  ];
+  const review = page.review ? trustReview(page.review) : null;
+  const reviewAlt = page.reviewAlt ? trustReview(page.reviewAlt) : null;
+  const components = topicComponents(page, { phone, tel }) as unknown as MdxComponents;
+  const body = page.body ? await renderMdx(page.body, components) : null;
+  const served = servedUrls(pages);
+  const links = [...(page.parent ? [page.parent] : []), ...page.related.filter((r) => r !== page.parent)].filter((u) => served.has(u));
+  const faqs = page.faq.map((f) => ({ question: f.q, answer: f.a }));
 
   return (
     <PageShell>
@@ -139,7 +132,7 @@ export default async function TopicTemplate({ page, pages = [] }: { page: TopicP
         grey
         crumbs={crumbs}
         crumbSchema={false}
-        title={page.title}
+        title={page.h1}
         wideTitle
         intro={page.answer}
         actions={
@@ -147,7 +140,12 @@ export default async function TopicTemplate({ page, pages = [] }: { page: TopicP
             {phone}
           </Button>
         }
-        note={rv ? <div className="mt-4" style={{ maxWidth: 620 }}><ReviewCard review={rv} /></div> : undefined}
+        note={
+          <div className="dd-topic-hero-proof">
+            <RatingLine profile={va ? 'tysons' : 'columbia'} />
+            {review && <ReviewCard review={review} />}
+          </div>
+        }
         aside={
           <div id="free-evaluation">
             <SiteLeadForm phone={phone} tel={tel} va={va} />
@@ -155,88 +153,46 @@ export default async function TopicTemplate({ page, pages = [] }: { page: TopicP
         }
       />
 
-      {page.stop.length > 0 && (
-        <Section flush tight>
-          <Callout title={page.stopHeading ?? 'Stop using the drive'}>
-            <ul>
-              {page.stop.map((s) => (
-                <li key={s}>{s}</li>
-              ))}
-            </ul>
-          </Callout>
-        </Section>
-      )}
-
-      {(body || DiagramSvg) && (
-        <Section>
-          <div className={!va && page.photo ? 'dd-split is-wide-left' : ''}>
-            <div>
-              <SectionHead title={page.bodyHeading ?? (page.type === 'guide' ? 'The short version' : "What's happening to the drive")} />
-              {body && <div className="dd-prose">{body}</div>}
-              {DiagramSvg && (
-                <div className="mt-10">
-                  <Diagram caption={page.diagramCaption}>
-                    <DiagramSvg />
-                  </Diagram>
-                </div>
-              )}
-            </div>
-            {!va && page.photo && <PhotoFigure code={page.photo} sizes="(min-width: 960px) 40vw, 100vw" aspect="4 / 5" />}
+      {body && (
+        <Section flush>
+          <div className={page.photo ? 'dd-split is-wide-left' : ''}>
+            <div className="dd-prose dd-topic-body">{body}</div>
+            {page.photo && (
+              <div className="dd-sticky">
+                <PhotoFigure code={page.photo} va={va} sizes="(min-width: 960px) 40vw, 100vw" aspect="4 / 5" />
+              </div>
+            )}
           </div>
         </Section>
       )}
 
-      <Section grey>
-        <SectionHead
-          title={page.processHeading ?? (va ? 'What happens next' : 'What the lab does')}
-          intro={page.processIntro}
-        />
-        <ProcessSteps steps={steps} va={va} />
-      </Section>
-
-      {page.costFactors.length > 0 && (
-        <Section>
-          <div className="dd-split">
-            <SectionHead title={page.costHeading ?? 'What affects the cost'} />
-            <div>
-              <ul className="dd-list">
-                {page.costFactors.map((c) => (
-                  <li key={c}>
-                    <p>{c}</p>
-                  </li>
-                ))}
-              </ul>
-              <p className="mt-6">
-                <Link href="/data-recovery-cost" className="dd-link">
-                  How pricing works <span aria-hidden="true">→</span>
-                </Link>
-              </p>
-            </div>
-          </div>
+      {reviewAlt && (
+        <Section grey tight>
+          <ReviewCard review={reviewAlt} feature />
         </Section>
       )}
 
-      {page.faq.length > 0 && (
-        <Section grey>
+      {faqs.length > 0 && (
+        <Section grey={!reviewAlt}>
           <SectionHead title="Questions" />
-          <Faq schema items={page.faq.map((f) => ({ question: f.q, answer: f.a }))} />
+          <Faq schema items={faqs} />
         </Section>
       )}
 
-      <Section>
-        <SectionHead title="Related" />
-        <ul className="dd-grid is-3">
-          {links.map((href) => (
-            <li key={href} className="dd-cell">
-              <Link href={href} className="dd-link">
-                {label(href, pages)} <span aria-hidden="true">→</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </Section>
-
-      <CtaBand title="Get a free quote" text={page.answer} phone={phone} tel={tel} />
+      {links.length > 0 && (
+        <Section>
+          <SectionHead title="Related" />
+          <ul className="dd-grid is-3">
+            {links.map((href) => (
+              <li key={href} className="dd-cell">
+                <Link href={href} className="dd-link">
+                  {label(href, pages)} <span aria-hidden="true">→</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </Section>
+      )}
     </PageShell>
   );
 }

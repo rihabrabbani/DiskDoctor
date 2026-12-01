@@ -2,7 +2,11 @@ import type { NextConfig } from "next";
 import { blogSlugRenames } from "./src/data/blogSlugs";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // Another lockfile higher up (~/package-lock.json) made Turbopack pick the home folder as the workspace
+  // root, which broke next/font/google intermittently. The project folder is the root.
+  turbopack: {
+    root: process.cwd(),
+  },
   images: {
     remotePatterns: [
       {

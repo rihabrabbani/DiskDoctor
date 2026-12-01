@@ -1,24 +1,21 @@
 'use client';
 
 import { useEffect, useRef, useState, type FormEvent } from 'react';
-import { EMAIL, PHONE_DISPLAY, PHONE_TEL } from '@/lib/site';
-import { fallbackFields } from '@/lib/leadSource';
-import { isValidEmail, isValidPhone } from '@/lp/phone';
+import { EMAIL, HUBSPOT_FORM_ID, PHONE_DISPLAY, PHONE_TEL } from '@/lib/site';
+import { readAttr, siteAttributionFields, uuid } from '@/lib/ddAttr';
+import { isValidEmail, isValidPhone, toE164 } from '@/lp/phone';
 import { SITE_DEVICES, SITE_STATES, SITE_SYMPTOMS } from '@/lib/siteForm';
 import './forms.css';
 
 // R1.12: the main site's own lead form. Two steps like the landing pages' form (what failed + device, then
 // contact details), but it posts to the HubSpot CONTACT form through /api/site-lead (never the LP form).
 // No iframe, no HubSpot embed script. On success: a full page load of /thank-you, as the old embed did, so
-// GTM's generate_lead fires from the page view unchanged. No dataLayer events are pushed from here.
+// GTM's generate_lead fires from the page view unchanged.
+// R1-D5: the dd_ fields come from GTM's dd_attr cookie like LpForm's (src/lib/ddAttr.ts), and on success the
+// form leaves the same tracking handoff as LpForm (tracking spec section 6, keys as GTM v12 expects):
+// sessionStorage dd_lead + dd_ec, dataLayer dd_form_submit, dd_cta removed.
 
 type Errors = Partial<Record<'device' | 'firstname' | 'email' | 'phone' | 'details', string>>;
-
-/** GA4 client id from the _ga cookie ("GA1.1.123.456" → "123.456"), as GTM filled it in the old embed. */
-function gaClientId(): string {
-  const m = document.cookie.match(/(?:^|;\s*)_ga=GA\d\.\d\.(\d+\.\d+)/);
-  return m ? m[1] : '';
-}
 
 export default function SiteLeadForm({
   title = 'Get a free quote',
@@ -49,12 +46,15 @@ export default function SiteLeadForm({
   const [sending, setSending] = useState(false);
   const [apiFailed, setApiFailed] = useState(false);
   const loadedAt = useRef(0);
+  const submissionId = useRef('');
   const honeypot = useRef<HTMLInputElement>(null);
   const formRef = useRef<HTMLFormElement>(null);
   const H = `h${headingLevel}` as 'h2' | 'h3';
 
   useEffect(() => {
     loadedAt.current = Date.now();
+    // One ID per form: reused on a retry, so GTM and Ads see the same lead.
+    submissionId.current = uuid();
   }, []);
 
   const focusField = (name: string) =>
@@ -93,6 +93,8 @@ export default function SiteLeadForm({
     }
     setSending(true);
     setApiFailed(false);
+    const attr = readAttr();
+    const attribution = siteAttributionFields(attr);
     let ok = false;
     try {
       const res = await fetch('/api/site-lead', {
@@ -107,7 +109,7 @@ export default function SiteLeadForm({
           phone: phoneValue,
           state,
           details,
-          attribution: { ...fallbackFields(), dd_ga_client_id: gaClientId() },
+          attribution,
           pageUri: window.location.href,
           pageName: document.title,
           elapsedMs: Date.now() - loadedAt.current,
@@ -124,6 +126,27 @@ export default function SiteLeadForm({
       setApiFailed(true);
       return;
     }
+
+    // Tracking handoff (spec section 6), as LpForm: keys and values must match GTM v12 exactly. GTM's
+    // "PV – Thank you (target lead)", the Ads "Form lead" conversion, enhanced conversions and
+    // "Util – clear lead" read these.
+    const lead = {
+      form_id: HUBSPOT_FORM_ID,
+      conv_id: submissionId.current,
+      ch: (attr.last || attr.first || {}).ch || attribution.dd_lead_channel,
+      device,
+      state,
+      email: email.trim().toLowerCase(),
+      phone_number: toE164(phoneValue),
+      target: device !== 'Phone, SD card or USB stick',
+    };
+    try {
+      sessionStorage.removeItem('dd_cta');
+      sessionStorage.setItem('dd_lead', JSON.stringify(lead));
+      sessionStorage.setItem('dd_ec', JSON.stringify({ email: lead.email, phone_number: lead.phone_number }));
+    } catch {}
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ event: 'dd_form_submit', dd_form_id: lead.form_id, dd_lead_type: lead.device, dd_lead_channel: lead.ch });
     window.location.assign('/thank-you');
   };
 

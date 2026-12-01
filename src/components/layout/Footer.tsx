@@ -1,112 +1,159 @@
 'use client';
 
 import Link from 'next/link';
+import Image from 'next/image';
 import { usePathname } from 'next/navigation';
+import logo from '@/../public/images/light_mode.png';
 import { serviceRoutes } from '@/data/navigation';
 import { locations } from '@/data/locations';
-import { EMAIL, PHONE_DISPLAY, PHONE_TEL, TYSONS_ADDRESS_LINE, isVirginiaPath } from '@/lib/site';
+import { EMAIL, PHONE_DISPLAY, PHONE_TEL, TYSONS_ADDRESS_LINE, isVirginiaPath, telHref } from '@/lib/site';
+import { siteFont } from '@/components/ui/font';
+import StickyMobileBar from './StickyMobileBar';
+import '@/components/ui/site.css';
 
-// A client component only to know the path; it still renders on the server. Virginia pages show the
-// Tysons office only, with no Columbia address and no "Labs" heading (brief 9 Nov, section 6).
+// R1.5. A client component only to know the path; it renders on the server. Both offices are head offices.
+// Virginia pages show the Tysons office only, with no Columbia address and no "Labs" heading (brief 9 Nov,
+// section 6), exactly as before. NAP comes from locations.ts / site.ts.
 export default function Footer() {
   const virginia = isVirginiaPath(usePathname());
-  const labs = locations.filter((l) => (virginia ? l.slug === 'tysons-va' : l.isHeadOffice || l.slug === 'tysons-va'));
-  const serviceAreas = locations.filter((l) => !l.isHeadOffice && l.slug !== 'tysons-va');
+  const columbia = locations.find((l) => l.isHeadOffice)!;
+  const tysons = locations.find((l) => l.isTysonsOffice)!;
+  const offices = virginia ? [tysons] : [columbia, tysons];
+  const serviceAreas = locations.filter((l) => !l.isHeadOffice && !l.isTysonsOffice);
+  const year = new Date().getFullYear();
 
   return (
-    <footer data-track-position="footer" className="bg-[var(--color-surface-200)] border-t border-[var(--color-border)] py-16">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="mb-12">
-          <Link href="/" className="text-2xl font-bold tracking-tight inline-flex items-center text-[var(--color-primary)]">
-            DiskDoctor
-            <span className="ml-2 text-xs bg-[var(--color-primary)] text-[var(--color-text-inverse)] px-2 py-0.5 rounded">
-              DATA RECOVERY
-            </span>
-          </Link>
-          <p className="mt-4 max-w-xl text-[var(--color-text-secondary)]">
-            {`${virginia ? 'Tysons, VA office' : 'Columbia, MD · Tysons, VA office'}. Hard drive, SSD, RAID and server recovery since 1991.`}
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
-          <div>
-            <h3 className="text-lg font-semibold text-[var(--color-text-primary)] mb-4">Contact</h3>
-            <div className="space-y-3">
-              <a href={PHONE_TEL} className="block text-[var(--color-text-secondary)] hover:text-[var(--color-primary)]">
-                {PHONE_DISPLAY}
-              </a>
-              <a href={`mailto:${EMAIL}`} className="block text-[var(--color-text-secondary)] hover:text-[var(--color-primary)]">
-                {EMAIL}
-              </a>
-              <Link href="/contact" className="block text-[var(--color-primary)] font-medium hover:underline">
-                Free evaluation form
+    <>
+      <footer data-track-position="footer" className={`dd dd-footer ${siteFont.variable}`}>
+        <div className="dd-container">
+          <div className="dd-footer-top">
+            <div className="dd-footer-brand">
+              <Link href="/" aria-label="Disk Doctors home">
+                <Image src={logo} alt="Disk Doctors" height={40} />
               </Link>
-              {virginia ? (
-                <p className="text-sm text-[var(--color-text-secondary)]">Tysons office (walk-ins Mon–Fri 9–5): {TYSONS_ADDRESS_LINE}</p>
-              ) : (
-                labs.map((lab) => (
-                  <p key={lab.slug} className="text-sm text-[var(--color-text-secondary)]">
-                    {lab.address}
-                  </p>
-                ))
-              )}
+              <p>
+                {`${virginia ? 'Tysons, VA office' : 'Columbia, MD · Tysons, VA office'}. Hard drive, SSD, RAID and server recovery since 1991.`}
+              </p>
+              <div className={`dd-footer-offices ${offices.length > 1 ? 'is-2' : ''}`}>
+                {offices.map((o) => (
+                  <div key={o.slug} className="dd-footer-office">
+                    <strong>
+                      <Link href={`/${o.slug}`}>
+                        {o.fullName} {o.isHeadOffice ? '(Head office)' : virginia ? '(office)' : 'office'}
+                      </Link>
+                    </strong>
+                    <address>
+                      {o.isTysonsOffice ? (
+                        <>
+                          Walk-ins Mon–Fri 9–5
+                          <br />
+                          {TYSONS_ADDRESS_LINE}
+                        </>
+                      ) : (
+                        o.address
+                      )}
+                    </address>
+                    {o.officePhone && (
+                      <a href={telHref(o.officePhone)} className="mt-1 inline-block">
+                        {o.officePhone}
+                      </a>
+                    )}
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="dd-footer-cols">
+              <div>
+                <h2>Contact</h2>
+                <ul>
+                  <li>
+                    <a href={PHONE_TEL}>{PHONE_DISPLAY}</a>
+                  </li>
+                  <li>
+                    <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+                  </li>
+                  <li>
+                    <Link href="/contact">Free evaluation form</Link>
+                  </li>
+                  <li>
+                    <Link href="/mail-in-data-recovery">Ship your drive</Link>
+                  </li>
+                  <li>
+                    <Link href="/data-recovery-cost">Data recovery cost</Link>
+                  </li>
+                </ul>
+              </div>
+              <div>
+                <h2>Services</h2>
+                <ul>
+                  {serviceRoutes.map((link) => (
+                    <li key={link.href}>
+                      <Link href={link.href}>{link.label}</Link>
+                    </li>
+                  ))}
+                  <li>
+                    <Link href="/services">All services</Link>
+                  </li>
+                </ul>
+              </div>
+              <div>
+                <h2>{virginia ? 'Office' : 'Offices'}</h2>
+                <ul>
+                  {offices.map((o) => (
+                    <li key={o.slug}>
+                      <Link href={`/${o.slug}`}>
+                        {o.fullName}
+                        {o.isHeadOffice ? ' (Head office)' : virginia ? ' (office)' : ''}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+                <h2 className="mt-8">Service areas</h2>
+                <ul>
+                  {serviceAreas.map((l) => (
+                    <li key={l.slug}>
+                      <Link href={`/${l.slug}`}>{l.fullName}</Link>
+                    </li>
+                  ))}
+                  <li>
+                    <Link href="/locations">All locations</Link>
+                  </li>
+                </ul>
+              </div>
+              <div>
+                <h2>Company</h2>
+                <ul>
+                  <li>
+                    <Link href="/about">About</Link>
+                  </li>
+                  <li>
+                    <Link href="/blog">Blog</Link>
+                  </li>
+                  <li>
+                    <Link href="/contact">Contact</Link>
+                  </li>
+                </ul>
+              </div>
             </div>
           </div>
 
-          <div>
-            <h3 className="text-lg font-semibold text-[var(--color-text-primary)] mb-4">Services</h3>
-            <ul className="space-y-2">
-              {serviceRoutes.map((link) => (
-                <li key={link.href}>
-                  <Link href={link.href} className="text-sm text-[var(--color-text-secondary)] hover:text-[var(--color-primary)] hover:underline">
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div>
-            <h3 className="text-lg font-semibold text-[var(--color-text-primary)] mb-4">{virginia ? 'Office' : 'Labs'}</h3>
-            <ul className="space-y-2">
-              {labs.map((lab) => (
-                <li key={lab.slug}>
-                  <Link href={`/${lab.slug}`} className="text-sm text-[var(--color-text-secondary)] hover:text-[var(--color-primary)] hover:underline">
-                    {lab.fullName}
-                    {lab.isHeadOffice ? ' (Head office)' : virginia ? ' (office)' : ''}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-            <h3 className="text-lg font-semibold text-[var(--color-text-primary)] mt-6 mb-4">Service areas</h3>
-            <ul className="space-y-2">
-              {serviceAreas.map((lab) => (
-                <li key={lab.slug}>
-                  <Link href={`/${lab.slug}`} className="text-sm text-[var(--color-text-secondary)] hover:text-[var(--color-primary)] hover:underline">
-                    {lab.fullName}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div>
-            <h3 className="text-lg font-semibold text-[var(--color-text-primary)] mb-4">Company</h3>
-            <ul className="space-y-2">
-              <li><Link href="/about" className="text-sm text-[var(--color-text-secondary)] hover:underline">About</Link></li>
-              <li><Link href="/locations" className="text-sm text-[var(--color-text-secondary)] hover:underline">All locations</Link></li>
-              <li><Link href="/blog" className="text-sm text-[var(--color-text-secondary)] hover:underline">Blog</Link></li>
-              <li><Link href="/contact" className="text-sm text-[var(--color-text-secondary)] hover:underline">Contact</Link></li>
-              <li><Link href="/privacy" className="text-sm text-[var(--color-text-secondary)] hover:underline">Privacy Policy</Link></li>
-              <li><Link href="/terms" className="text-sm text-[var(--color-text-secondary)] hover:underline">Terms of Service</Link></li>
+          <div className="dd-footer-bottom">
+            <p>© {year} DiskDoctor Data Recovery. Trusted since 1991.</p>
+            <ul>
+              <li>
+                <Link href="/privacy">Privacy Policy</Link>
+              </li>
+              <li>
+                <Link href="/terms">Terms of Service</Link>
+              </li>
             </ul>
           </div>
         </div>
-
-        <div className="pt-8 border-t border-[var(--color-border)] text-sm text-[var(--color-text-tertiary)]">
-          © {new Date().getFullYear()} DiskDoctor Data Recovery. Trusted since 1991.
-        </div>
+      </footer>
+      <div className={`dd ${siteFont.variable}`}>
+        <StickyMobileBar />
       </div>
-    </footer>
+    </>
   );
 }

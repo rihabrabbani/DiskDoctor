@@ -1,553 +1,245 @@
 'use client';
 
-import { useState } from 'react';
-import { motion, AnimatePresence, Variants } from 'framer-motion';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import { primaryServiceNav, mainNavItems } from '@/data/navigation';
-import { locations as allLocations } from '@/data/locations';
 import Image from 'next/image';
-import Light_logo from '@/../public/images/light_mode.png';
 import { usePathname } from 'next/navigation';
+import logo from '@/../public/images/light_mode.png';
+import { locations as allLocations } from '@/data/locations';
+import { headerServiceNav } from '@/data/navigation';
 import { EMAIL, PHONE_DISPLAY, PHONE_TEL, isVirginiaPath } from '@/lib/site';
+import Icon from '@/components/ui/Icon';
+import { siteFont } from '@/components/ui/font';
+import '@/components/ui/site.css';
 
-// Define variants with proper typing
-const mobileMenuVariants: Variants = {
-  hidden: { 
-    opacity: 0, 
-    height: 0,
-    transition: { duration: 0.3, ease: "easeInOut" }
-  },
-  visible: { 
-    opacity: 1, 
-    height: "auto",
-    transition: { duration: 0.3, ease: "easeInOut" }
-  }
-};
-
-const menuItemVariants: Variants = {
-  hidden: { opacity: 0, x: -20 },
-  visible: { 
-    opacity: 1, 
-    x: 0,
-    transition: { duration: 0.3, ease: "easeOut" }
-  }
-};
-
-const menuItemsStagger = {
-  visible: {
-    transition: {
-      staggerChildren: 0.05
-    }
-  }
-};
+// R1.5. A client component only for the menus (open/close) and the path; every link is in the server HTML.
+// Virginia pages (brief 9 Nov, section 6): the top bar names the Tysons office only, and the Locations
+// menu leaves out the Columbia head office.
+const COMPANY = [
+  { label: 'About us', href: '/about' },
+  { label: 'Blog', href: '/blog' },
+  { label: 'Contact', href: '/contact' },
+];
 
 export default function Header() {
-  // Virginia pages: the top bar shows the Tysons office only (brief 9 Nov, section 6).
-  const virginia = isVirginiaPath(usePathname());
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [isServicesOpen, setIsServicesOpen] = useState(false);
-  const [isLocationsOpen, setIsLocationsOpen] = useState(false);
-  const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
-  const [mobileLocationsOpen, setMobileLocationsOpen] = useState(false);
+  const pathname = usePathname();
+  const virginia = isVirginiaPath(pathname);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const navRef = useRef<HTMLUListElement>(null);
 
-  // Virginia pages leave the Columbia head office out of the Locations menu (section 6).
-  const navLocations = virginia ? allLocations.filter((location) => !location.isHeadOffice) : allLocations;
-  const headOffice = navLocations.find((location) => location.isHeadOffice);
-  const sortedLocations = headOffice
-    ? [headOffice, ...navLocations.filter((location) => location.slug !== headOffice.slug)]
-    : navLocations;
+  const navLocations = virginia ? allLocations.filter((l) => !l.isHeadOffice) : allLocations;
+  const offices = navLocations.filter((l) => l.isHeadOffice || l.isTysonsOffice);
+  const areas = navLocations.filter((l) => !l.isHeadOffice && !l.isTysonsOffice);
 
-  const groupedLocations = sortedLocations.reduce((acc, location) => {
-    if (!acc[location.state]) {
-      acc[location.state] = [];
-    }
-    acc[location.state].push(location);
-    return acc;
-  }, {} as Record<string, typeof allLocations>);
-  const otherLocations = sortedLocations.filter((location) => !location.isHeadOffice);
-  const midpoint = Math.ceil(otherLocations.length / 2);
-  const otherLocationsCol1 = otherLocations.slice(0, midpoint);
-  const otherLocationsCol2 = otherLocations.slice(midpoint);
-  
+  // Close menus on navigation, outside clicks and Escape.
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setMobileOpen(false);
+    navRef.current?.querySelectorAll('details[open]').forEach((d) => d.removeAttribute('open'));
+  }, [pathname]);
+  useEffect(() => {
+    const closeAll = (except?: Element | null) =>
+      navRef.current?.querySelectorAll('details[open]').forEach((d) => d !== except && d.removeAttribute('open'));
+    const onClick = (e: MouseEvent) => {
+      const inside = (e.target as Element | null)?.closest?.('.dd-menu details');
+      closeAll(inside);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        closeAll();
+        setMobileOpen(false);
+      }
+    };
+    document.addEventListener('click', onClick);
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('click', onClick);
+      document.removeEventListener('keydown', onKey);
+    };
+  }, []);
+
+  const isCurrent = (href: string) => (pathname === href ? 'page' : undefined);
+
   return (
-    <motion.header
-      data-track-position="header"
-      className="sticky top-0 z-50 bg-[var(--color-surface-100)]/95 backdrop-blur-lg border-b border-[var(--color-border)] shadow-[var(--shadow-sm)]"
-      initial={{ y: -100 }}
-      animate={{ y: 0 }}
-      transition={{ duration: 0.5, ease: "easeOut" }}
-    >
-      {/* Contact Info Bar */}
-      <div className="hidden lg:block bg-[var(--color-surface-200)] border-b border-[var(--color-border)]">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center py-2 text-sm">
-            <div className="flex items-center space-x-6">
-              <div className="flex items-center space-x-2">
-                <span className="text-[var(--color-primary)]">📞</span>
-                <a href={PHONE_TEL} className="text-[var(--color-text-secondary)] hover:text-[var(--color-primary)] transition-colors">
-                  {PHONE_DISPLAY}
-                </a>
-              </div>
-              <div className="flex items-center space-x-2">
-                <span className="text-[var(--color-primary)]">✉️</span>
-                <a href={`mailto:${EMAIL}`} className="text-[var(--color-text-secondary)] hover:text-[var(--color-primary)] transition-colors">
-                  {EMAIL}
-                </a>
-              </div>
-            </div>
-            <div className="flex items-center space-x-4 text-[var(--color-text-secondary)]">
-              <span className="flex items-center space-x-1">
-                <span className="text-[var(--color-primary)]">📍</span>
-                <span>{virginia ? 'Tysons, VA office' : 'Columbia, MD | Tysons, VA'}</span>
-              </span>
-            </div>
+    <header data-track-position="header" className={`dd dd-header ${siteFont.variable}`}>
+      <a href="#main" className="dd-skip">
+        Skip to content
+      </a>
+      <div className="dd-topbar">
+        <div className="dd-container">
+          <ul>
+            <li>
+              <a href={PHONE_TEL}>{PHONE_DISPLAY}</a>
+            </li>
+            <li>
+              <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+            </li>
+          </ul>
+          <span>{virginia ? 'Tysons, VA office' : 'Columbia, MD · Tysons, VA'}</span>
+        </div>
+      </div>
+
+      <div className="dd-container">
+        <nav className="dd-nav" aria-label="Main">
+          <Link href="/" className="dd-logo" aria-label="Disk Doctors home">
+            <Image src={logo} alt="Disk Doctors" height={40} priority />
+          </Link>
+
+          <ul className="dd-menu" ref={navRef}>
+            <li>
+              <details>
+                <summary>
+                  Services <Icon name="chevron" size={16} />
+                </summary>
+                <div className="dd-dropdown">
+                  <ul>
+                    {headerServiceNav.map((s) => (
+                      <li key={s.href}>
+                        <Link href={s.href} aria-current={isCurrent(s.href)}>
+                          {s.label}
+                        </Link>
+                      </li>
+                    ))}
+                    <li>
+                      <Link href="/services" className="is-all">
+                        All services
+                      </Link>
+                    </li>
+                  </ul>
+                </div>
+              </details>
+            </li>
+            <li>
+              <details>
+                <summary>
+                  Locations <Icon name="chevron" size={16} />
+                </summary>
+                <div className="dd-dropdown is-wide">
+                  <ul>
+                    <li className="dd-dropdown-label">{offices.length > 1 ? 'Offices' : 'Office'}</li>
+                    {offices.map((l) => (
+                      <li key={l.slug}>
+                        <Link href={`/${l.slug}`}>{l.fullName}</Link>
+                      </li>
+                    ))}
+                    <li>
+                      <Link href="/locations" className="is-all">
+                        All locations
+                      </Link>
+                    </li>
+                  </ul>
+                  <ul>
+                    <li className="dd-dropdown-label">Service areas</li>
+                    {areas.map((l) => (
+                      <li key={l.slug}>
+                        <Link href={`/${l.slug}`}>{l.fullName}</Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </details>
+            </li>
+            <li>
+              <Link href="/data-recovery-cost" aria-current={isCurrent('/data-recovery-cost')}>
+                Cost
+              </Link>
+            </li>
+            <li>
+              <Link href="/mail-in-data-recovery" aria-current={isCurrent('/mail-in-data-recovery')}>
+                Ship your drive
+              </Link>
+            </li>
+            <li>
+              <details>
+                <summary>
+                  Company <Icon name="chevron" size={16} />
+                </summary>
+                <div className="dd-dropdown">
+                  <ul>
+                    {COMPANY.map((c) => (
+                      <li key={c.href}>
+                        <Link href={c.href}>{c.label}</Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </details>
+            </li>
+          </ul>
+
+          <div className="dd-nav-actions">
+            <a href={PHONE_TEL} className="dd-nav-phone" aria-label={`Call ${PHONE_DISPLAY}`}>
+              <Icon name="phone" size={18} />
+              <span>{PHONE_DISPLAY.replace('+1 ', '')}</span>
+            </a>
+            <Link href="/contact" className="dd-btn dd-btn-primary is-sm">
+              Get a free quote
+            </Link>
+            <button
+              type="button"
+              className="dd-burger"
+              aria-expanded={mobileOpen}
+              aria-controls="dd-mobile-menu"
+              aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
+              onClick={() => setMobileOpen((o) => !o)}
+            >
+              <Icon name={mobileOpen ? 'close' : 'menu'} size={24} />
+            </button>
+          </div>
+        </nav>
+      </div>
+
+      {/* Mobile menu: in the HTML (hidden), so its links are crawlable too. */}
+      <div id="dd-mobile-menu" className="dd-mobile" hidden={!mobileOpen}>
+        <div className="dd-container">
+          <details>
+            <summary>
+              Services <Icon name="chevron" size={18} />
+            </summary>
+            <ul>
+              {headerServiceNav.map((s) => (
+                <li key={s.href}>
+                  <Link href={s.href}>{s.label}</Link>
+                </li>
+              ))}
+              <li>
+                <Link href="/services">All services</Link>
+              </li>
+            </ul>
+          </details>
+          <details>
+            <summary>
+              Locations <Icon name="chevron" size={18} />
+            </summary>
+            <ul>
+              {[...offices, ...areas].map((l) => (
+                <li key={l.slug}>
+                  <Link href={`/${l.slug}`}>{l.fullName}</Link>
+                </li>
+              ))}
+              <li>
+                <Link href="/locations">All locations</Link>
+              </li>
+            </ul>
+          </details>
+          <Link href="/data-recovery-cost">Cost</Link>
+          <Link href="/mail-in-data-recovery">Ship your drive</Link>
+          {COMPANY.map((c) => (
+            <Link key={c.href} href={c.href}>
+              {c.label}
+            </Link>
+          ))}
+          <div className="dd-actions">
+            <Link href="/contact" className="dd-btn dd-btn-primary is-block">
+              Get a free quote
+            </Link>
+            <a href={PHONE_TEL} className="dd-btn dd-btn-outline is-block">
+              <Icon name="phone" />
+              {PHONE_DISPLAY}
+            </a>
           </div>
         </div>
       </div>
-
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-4">
-      <div className="flex justify-between items-center">
-        <div className="flex items-center space-x-6">
-        <motion.button 
-          onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-          className="lg:hidden p-2 rounded-lg hover:bg-[var(--color-surface-200)] transition-colors duration-300"
-          whileHover={{ scale: 1.05 }}
-          whileTap={{ scale: 0.95 }}
-          aria-label="Toggle mobile menu"
-        >
-          <motion.svg 
-          xmlns="http://www.w3.org/2000/svg" 
-          className="h-6 w-6" 
-          fill="none" 
-          viewBox="0 0 24 24" 
-          stroke="currentColor"
-          animate={isMobileMenuOpen ? { rotate: 90 } : { rotate: 0 }}
-          transition={{ duration: 0.2 }}
-          >
-          {isMobileMenuOpen ? (
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-          ) : (
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-          )}
-          </motion.svg>
-        </motion.button>
-        
-        <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-          >
-            <Link href="/" className="flex items-center">
-                <motion.div
-                  whileHover={{ scale: 1.05 }}
-                  transition={{ duration: 0.2 }}
-                  className="flex items-center"
-                >
-                  <Image 
-                      src={Light_logo}
-                      alt="Disk Doctor Logo"                   
-                      className="object-contain h-12 w-auto max-w-[180px]"
-                      width={180}
-                      height={32}
-                      priority
-                    />
-                </motion.div>
-            </Link>
-          </motion.div>
-        </div>
-          
-          {/* Desktop Navigation */}
-          <motion.nav 
-            className="hidden lg:flex items-center space-x-5 xl:space-x-8"
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.3 }}
-          >
-            <motion.div
-              initial={{ opacity: 0, y: -10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.3, delay: 0.35 }}
-            >
-              <Link 
-                href="/" 
-                className="whitespace-nowrap text-sm font-medium text-[var(--color-text-secondary)] hover:text-[var(--color-primary)] transition-colors duration-300"
-              >
-                HOME
-              </Link>
-            </motion.div>
-
-            {/* Services Dropdown */}
-            <div 
-              className="relative"
-              onMouseEnter={() => setIsServicesOpen(true)}
-              onMouseLeave={() => setIsServicesOpen(false)}
-            >
-              <button className="whitespace-nowrap text-sm font-medium text-[var(--color-text-secondary)] hover:text-[var(--color-primary)] transition-colors duration-300 flex items-center">
-                SERVICES
-                <motion.svg 
-                  className="ml-1 w-4 h-4" 
-                  fill="none" 
-                  viewBox="0 0 24 24" 
-                  stroke="currentColor"
-                  animate={{ rotate: isServicesOpen ? 180 : 0 }}
-                  transition={{ duration: 0.2 }}
-                >
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                </motion.svg>
-              </button>
-              
-              <AnimatePresence>
-                {isServicesOpen && (
-                  <motion.div
-                    className="absolute top-full left-0 mt-2 w-72 bg-[var(--color-surface-100)] border border-[var(--color-border)] rounded-lg shadow-[var(--shadow-lg)] z-50"
-                    initial={{ opacity: 0, y: -10, scale: 0.95 }}
-                    animate={{ opacity: 1, y: 0, scale: 1 }}
-                    exit={{ opacity: 0, y: -10, scale: 0.95 }}
-                    transition={{ duration: 0.2 }}
-                  >
-                    <ul className="p-4 space-y-1">
-                      {primaryServiceNav.map((service) => (
-                        <li key={service.href}>
-                          <Link
-                            href={service.href}
-                            className="text-sm text-[var(--color-text-secondary)] hover:text-[var(--color-primary)] transition-colors duration-200 block py-1.5 px-2 rounded hover:bg-[var(--color-surface-200)]"
-                          >
-                            {service.label}
-                          </Link>
-                        </li>
-                      ))}
-                      <li className="border-t border-[var(--color-border)] mt-2 pt-2">
-                        <Link
-                          href="/services"
-                          className="text-sm font-semibold text-[var(--color-primary)] block py-1.5 px-2 rounded hover:bg-[var(--color-surface-200)]"
-                        >
-                          More services →
-                        </Link>
-                      </li>
-                    </ul>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </div>
-
-            {/* Locations Dropdown */}
-            <div 
-              className="relative"
-              onMouseEnter={() => setIsLocationsOpen(true)}
-              onMouseLeave={() => setIsLocationsOpen(false)}
-            >
-              <Link href="/locations" className="whitespace-nowrap text-sm font-medium text-[var(--color-text-secondary)] hover:text-[var(--color-primary)] transition-colors duration-300 flex items-center">
-                LOCATIONS
-                <motion.svg 
-                  className="ml-1 w-4 h-4" 
-                  fill="none" 
-                  viewBox="0 0 24 24" 
-                  stroke="currentColor"
-                  animate={{ rotate: isLocationsOpen ? 180 : 0 }}
-                  transition={{ duration: 0.2 }}
-                >
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                </motion.svg>
-              </Link>
-              
-              <AnimatePresence>
-                {isLocationsOpen && (
-                  <motion.div
-                    className="absolute top-full left-0 mt-2 w-[680px] bg-[var(--color-surface-100)] border border-[var(--color-border)] rounded-lg shadow-[var(--shadow-lg)] z-50"
-                    initial={{ opacity: 0, y: -10, scale: 0.95 }}
-                    animate={{ opacity: 1, y: 0, scale: 1 }}
-                    exit={{ opacity: 0, y: -10, scale: 0.95 }}
-                    transition={{ duration: 0.2 }}
-                  >
-                    <div className="p-6 space-y-6">
-                      {headOffice ? (
-                      <div>
-                        <h4 className="text-xs font-semibold text-[var(--color-text-tertiary)] uppercase tracking-wide mb-3 border-b border-[var(--color-border)] pb-2">
-                          Head Office
-                        </h4>
-                          <Link
-                            href={`/${headOffice.slug}`}
-                            className="text-sm text-[var(--color-text-secondary)] hover:text-[var(--color-primary)] transition-colors duration-200 block py-1 px-2 rounded hover:bg-[var(--color-surface-200)]"
-                          >
-                            {headOffice.fullName}
-                          </Link>
-                      </div>
-                      ) : null}
-
-                      <div className={headOffice ? 'pt-2 border-t border-[var(--color-border)]' : ''}>
-                        <h4 className="text-xs font-semibold text-[var(--color-text-tertiary)] uppercase tracking-wide mb-3 border-b border-[var(--color-border)] pb-2">
-                          Other Locations
-                        </h4>
-                        <div className="grid grid-cols-2 gap-4">
-                          <ul className="space-y-2">
-                            {otherLocationsCol1.map((location) => (
-                              <li key={location.slug}>
-                                <Link
-                                  href={`/${location.slug}`}
-                                  className="text-sm text-[var(--color-text-secondary)] hover:text-[var(--color-primary)] transition-colors duration-200 block py-1 px-2 rounded hover:bg-[var(--color-surface-200)]"
-                                >
-                                  {location.fullName}
-                                </Link>
-                              </li>
-                            ))}
-                          </ul>
-                          <ul className="space-y-2">
-                            {otherLocationsCol2.map((location) => (
-                              <li key={location.slug}>
-                                <Link
-                                  href={`/${location.slug}`}
-                                  className="text-sm text-[var(--color-text-secondary)] hover:text-[var(--color-primary)] transition-colors duration-200 block py-1 px-2 rounded hover:bg-[var(--color-surface-200)]"
-                                >
-                                  {location.fullName}
-                                </Link>
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
-                      </div>
-
-                      <div className="pt-3 border-t border-[var(--color-border)]">
-                        <Link
-                          href="/locations"
-                          className="text-sm font-medium text-[var(--color-primary)] hover:text-[var(--color-primary-hover)]"
-                        >
-                          View All Locations →
-                        </Link>
-                      </div>
-                    </div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </div>
-
-            {mainNavItems.filter((item) => item.href !== '/').map((item, index) => (
-              <motion.div
-                key={item.href}
-                initial={{ opacity: 0, y: -10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.3, delay: 0.4 + (index * 0.1) }}
-              >
-                <Link 
-                  href={item.href} 
-                  className="whitespace-nowrap text-sm font-medium text-[var(--color-text-secondary)] hover:text-[var(--color-primary)] transition-colors duration-300"
-                >
-                  {item.label}
-                </Link>
-              </motion.div>
-            ))}
-
-            {/* Add BLOG navigation item */}
-            <motion.div
-              initial={{ opacity: 0, y: -10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.3, delay: 0.6 }}
-            >
-              <Link 
-                href="/blog" 
-                className="whitespace-nowrap text-sm font-medium text-[var(--color-text-secondary)] hover:text-[var(--color-primary)] transition-colors duration-300"
-              >
-                BLOGS
-              </Link>
-            </motion.div>
-          </motion.nav>
-          
-          <motion.div 
-            className="flex items-center space-x-4"
-            initial={{ opacity: 0, x: 20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-          >
-            <a href={PHONE_TEL} className="hidden sm:block lg:hidden xl:block whitespace-nowrap font-medium text-[var(--color-primary)] hover:text-[var(--color-primary-hover)] transition-colors duration-300">
-              {PHONE_DISPLAY}
-            </a>
-            <motion.div
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-            >
-                <Link href="/contact" className="whitespace-nowrap px-2 py-2 bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)] text-white rounded-lg font-medium text-center transition-all duration-300">
-                Free Quote
-                </Link>
-            </motion.div>
-          </motion.div>
-        </div>
-        
-        {/* Mobile Navigation Menu */}
-        <AnimatePresence>
-          {isMobileMenuOpen && (
-            <motion.div
-              className="lg:hidden mt-4 pb-4 border-t border-[var(--color-border)] pt-4 overflow-hidden"
-              initial="hidden"
-              animate="visible"
-              exit="hidden"
-              variants={mobileMenuVariants}
-            >
-              <motion.nav 
-                className="flex flex-col space-y-1"
-                variants={menuItemsStagger}
-                initial="hidden"
-                animate="visible"
-              >
-                {/* Mobile Services Section */}
-                <motion.div variants={menuItemVariants}>
-                  <button
-                    onClick={() => setMobileServicesOpen(!mobileServicesOpen)}
-                    className="w-full flex items-center justify-between py-3 px-2 text-sm font-semibold text-[var(--color-text-primary)] hover:bg-[var(--color-surface-200)] rounded-lg transition-colors"
-                  >
-                    <span>Services</span>
-                    <motion.svg 
-                      className="w-4 h-4" 
-                      fill="none" 
-                      viewBox="0 0 24 24" 
-                      stroke="currentColor"
-                      animate={{ rotate: mobileServicesOpen ? 180 : 0 }}
-                      transition={{ duration: 0.2 }}
-                    >
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                    </motion.svg>
-                  </button>
-                  
-                  <AnimatePresence>
-                    {mobileServicesOpen && (
-                      <motion.div
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: "auto", opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.3 }}
-                        className="overflow-hidden"
-                      >
-                        <div className="pl-4 mt-2 space-y-1">
-                          {[...primaryServiceNav, { label: 'More services →', href: '/services' }].map((service) => (
-                            <Link
-                              key={service.href}
-                              href={service.href}
-                              className="block text-sm text-[var(--color-text-secondary)] hover:text-[var(--color-primary)] transition-colors duration-200 py-1 px-2 rounded hover:bg-[var(--color-surface-200)]"
-                              onClick={() => {
-                                setIsMobileMenuOpen(false);
-                                setMobileServicesOpen(false);
-                              }}
-                            >
-                              {service.label}
-                            </Link>
-                          ))}
-                        </div>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </motion.div>
-                
-                {/* Mobile Locations Section */}
-                <motion.div variants={menuItemVariants}>
-                  <button
-                    onClick={() => setMobileLocationsOpen(!mobileLocationsOpen)}
-                    className="w-full flex items-center justify-between py-3 px-2 text-sm font-semibold text-[var(--color-text-primary)] hover:bg-[var(--color-surface-200)] rounded-lg transition-colors"
-                  >
-                    <span>Locations</span>
-                    <motion.svg 
-                      className="w-4 h-4" 
-                      fill="none" 
-                      viewBox="0 0 24 24" 
-                      stroke="currentColor"
-                      animate={{ rotate: mobileLocationsOpen ? 180 : 0 }}
-                      transition={{ duration: 0.2 }}
-                    >
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                    </motion.svg>
-                  </button>
-                  
-                  <AnimatePresence>
-                    {mobileLocationsOpen && (
-                      <motion.div
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: "auto", opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.3 }}
-                        className="overflow-hidden"
-                      >
-                        <div className="pl-4 mt-2 space-y-3">
-                          <Link
-                            href="/locations"
-                            className="block text-sm font-medium text-[var(--color-primary)] hover:text-[var(--color-primary-hover)] transition-colors duration-200 py-1 px-2 rounded hover:bg-[var(--color-surface-200)]"
-                            onClick={() => {
-                              setIsMobileMenuOpen(false);
-                              setMobileLocationsOpen(false);
-                            }}
-                          >
-                            View All Locations
-                          </Link>
-                          {Object.entries(groupedLocations).map(([state, stateLocations]) => (
-                            <div key={state} className="mb-3">
-                              <h5 className="text-xs font-medium text-[var(--color-text-tertiary)] uppercase tracking-wide mb-2">
-                                {state}
-                              </h5>
-                              {stateLocations.map((location) => (
-                                <Link
-                                  key={location.slug}
-                                  href={`/${location.slug}`}
-                                  className="block text-sm text-[var(--color-text-secondary)] hover:text-[var(--color-primary)] transition-colors duration-200 py-1 px-2 rounded hover:bg-[var(--color-surface-200)]"
-                                  onClick={() => {
-                                    setIsMobileMenuOpen(false);
-                                    setMobileLocationsOpen(false);
-                                  }}
-                                >
-                                  {location.fullName}{location.isHeadOffice ? ' (Head Office)' : ''}
-                                </Link>
-                              ))}
-                            </div>
-                          ))}
-                        </div>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </motion.div>
-                
-                {/* Add BLOG to mobile menu */}
-                <motion.div variants={menuItemVariants}>
-                  <Link 
-                    href="/" 
-                    className="block text-sm font-medium text-[var(--color-text-secondary)] hover:text-[var(--color-primary)] hover:bg-[var(--color-surface-200)] transition-colors duration-300 py-3 px-2 rounded-lg"
-                    onClick={() => setIsMobileMenuOpen(false)}
-                  >
-                    HOME
-                  </Link>
-                </motion.div>
-
-                <motion.div variants={menuItemVariants}>
-                  <Link 
-                    href="/blog" 
-                    className="block text-sm font-medium text-[var(--color-text-secondary)] hover:text-[var(--color-primary)] hover:bg-[var(--color-surface-200)] transition-colors duration-300 py-3 px-2 rounded-lg"
-                    onClick={() => setIsMobileMenuOpen(false)}
-                  >
-                    BLOGS
-                  </Link>
-                </motion.div>
-                
-                {/* Other Navigation Items */}
-                {mainNavItems.filter((item) => item.href !== '/').map((item) => (
-                  <motion.div key={item.href} variants={menuItemVariants}>
-                    <Link 
-                      href={item.href} 
-                      className="block text-sm font-medium text-[var(--color-text-secondary)] hover:text-[var(--color-primary)] hover:bg-[var(--color-surface-200)] transition-colors duration-300 py-3 px-2 rounded-lg"
-                      onClick={() => setIsMobileMenuOpen(false)}
-                    >
-                      {item.label}
-                    </Link>
-                  </motion.div>
-                ))}
-                
-                <motion.div variants={menuItemVariants}>
-                  <Link 
-                    href={PHONE_TEL} 
-                    className="block text-sm font-medium text-[var(--color-primary)] hover:bg-[var(--color-surface-200)] transition-colors duration-300 py-3 px-2 border-t border-[var(--color-border)] mt-3 pt-4 rounded-lg"
-                    onClick={() => setIsMobileMenuOpen(false)}
-                  >
-                    Call {PHONE_DISPLAY} (Call Now)
-                  </Link>
-                </motion.div>
-              </motion.nav>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </div>
-    </motion.header>
+    </header>
   );
 }

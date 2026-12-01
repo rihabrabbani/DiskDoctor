@@ -5,7 +5,6 @@ import GlobalSchema from "@/components/seo/GlobalSchema";
 import AnalyticsClicks from "@/components/analytics/AnalyticsClicks";
 import HubspotPageViews from "@/components/analytics/HubspotPageViews";
 import FirstTouch from "@/components/analytics/FirstTouch";
-import StickyMobileBar from "@/components/layout/StickyMobileBar";
 import { SITE_URL, SITE_URL_SLASH } from "@/lib/site";
 
 // GTM is the only Google tag on the site: GA4, Google Ads conversions and remarketing all live in the container.
@@ -83,6 +82,7 @@ export default function RootLayout({
   // One light theme everywhere: nothing on the site changes with the visitor's OS theme (R1.3).
   return (
     <html lang="en" style={{ colorScheme: 'light' }}>
+      {/* Bottom padding below lg: room for the site's mobile sticky bar (rendered by the Footer). */}
       <body className="pb-16 lg:pb-0">
         {gtmId ? (
           <>
@@ -112,7 +112,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         <HubspotPageViews />
         <FirstTouch />
         {children}
-        <StickyMobileBar />
       </body>
     </html>
   );

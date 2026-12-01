@@ -1,22 +1,21 @@
-export interface FooterSection {
-  title: string;
-  links: { label: string; href: string }[];
-}
-
 export interface ServiceRoute {
   label: string;
   href: string;
   category: string;
 }
 
-// Main-nav Services dropdown, in the order the spec sets. Everything else is on /services.
-export const primaryServiceNav: { label: string; href: string }[] = [
-  { label: 'Hard drive', href: '/services/hard-drive-recovery' },
-  { label: 'SSD & NVMe', href: '/services/ssd-recovery' },
-  { label: 'RAID & server', href: '/services/raid-recovery' },
-  { label: 'NAS', href: '/services/nas-recovery' },
-  { label: 'Business & virtual servers', href: '/services/server-recovery' },
-  { label: 'Laptop & desktop', href: '/services/windows-recovery' },
+// Header Services menu (R1.5): every indexed service page (guardrail 4). Everything else is on /services.
+export const headerServiceNav: { label: string; href: string }[] = [
+  { label: 'Hard drive recovery', href: '/services/hard-drive-recovery' },
+  { label: 'SSD & NVMe recovery', href: '/services/ssd-recovery' },
+  { label: 'RAID recovery', href: '/services/raid-recovery' },
+  { label: 'NAS recovery', href: '/services/nas-recovery' },
+  { label: 'Server recovery', href: '/services/server-recovery' },
+  { label: 'Virtual machine recovery', href: '/services/virtual-recovery' },
+  { label: 'Mac recovery', href: '/services/mac-recovery' },
+  { label: 'Windows recovery', href: '/services/windows-recovery' },
+  { label: 'File recovery', href: '/services/file-recovery' },
+  { label: 'Data cloning', href: '/services/data-cloning' },
 ];
 
 // Full list, used by the footer.
@@ -39,17 +38,4 @@ export const serviceRoutes: ServiceRoute[] = [
   { label: 'Email Recovery', href: '/services/email-recovery', category: 'Specialized' },
   { label: 'Data Cloning', href: '/services/data-cloning', category: 'Specialized' },
   { label: 'Data Duplication', href: '/services/data-duplication', category: 'Specialized' }
-];
-
-export const mainNavItems = [
-  { href: "/", label: "HOME" },
-  { href: "/mail-in-data-recovery", label: "SHIP YOUR DRIVE" },
-  { href: "/contact", label: "CONTACT" }
-];
-
-export const footerSections: FooterSection[] = [
-  {
-    title: 'Popular Services',
-    links: serviceRoutes.slice(0, 6).map((s) => ({ label: s.label, href: s.href }))
-  }
 ];

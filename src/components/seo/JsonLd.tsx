@@ -1,5 +1,5 @@
 interface JsonLdProps {
-  data: any;
+  data: object;
 }
 
 export default function JsonLd({ data }: JsonLdProps) {

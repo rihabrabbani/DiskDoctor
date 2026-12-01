@@ -4,7 +4,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: 'DiskDoctor - Professional Data Recovery Services',
     short_name: 'DiskDoctor',
-    description: 'Professional data recovery from hard drives, SSDs, RAID systems, and all digital media. Trusted since 1991 with a 95% success rate.',
+    description: 'Professional data recovery from hard drives, SSDs, RAID systems, and all digital media. Trusted since 1991.',
     start_url: '/',
     display: 'standalone',
     background_color: '#ffffff',

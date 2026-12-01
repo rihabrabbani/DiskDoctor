@@ -1,0 +1,80 @@
+/* R1.6 service templates (/services, /services/[service], core pages, /data-recovery-cost, /mail-in-data-recovery).
+   Extra rules on top of src/components/ui/site.css; scoped to .dd and in the components layer like it. */
+
+@layer components {
+  /* Hero */
+  .dd .dd-svc-subtitle { margin-top: 20px; max-width: var(--text-measure); font-size: clamp(19px, 1.7vw, 22px); font-weight: 600; line-height: 1.4; color: var(--ink); }
+  .dd .dd-svc-ticks { list-style: none; display: flex; flex-wrap: wrap; gap: 10px 24px; margin-top: 24px; font-size: 15px; color: var(--ink-2); }
+  .dd .dd-svc-ticks li { display: inline-flex; align-items: center; gap: 8px; }
+  .dd .dd-svc-ticks svg { color: var(--red); }
+  .dd .dd-svc-ticks a { color: var(--ink); font-weight: 600; text-decoration: none; }
+  .dd .dd-svc-ticks a:hover { color: var(--red); text-decoration: underline; }
+  .dd .dd-svc-badges { margin-top: 14px; }
+
+  /* Long-form sections: heading on the left, copy on the right, a line between blocks. */
+  .dd .dd-svc-blocks > * + * { margin-top: clamp(48px, 6vw, 80px); }
+  .dd .dd-svc-block { display: grid; gap: 20px clamp(32px, 5vw, 72px); padding-top: clamp(32px, 4vw, 48px); border-top: 1px solid var(--line); }
+  .dd .dd-svc-blocks > .dd-svc-block:first-child { padding-top: 0; border-top: 0; }
+  @media (min-width: 960px) { .dd .dd-svc-block { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.5fr); } }
+  .dd .dd-svc-block > h2 { font-size: clamp(26px, 2.6vw, 34px); line-height: 1.15; letter-spacing: -0.02em; }
+  @media (min-width: 960px) { .dd .dd-svc-block > h2 { position: sticky; top: 104px; align-self: start; } }
+  .dd .dd-svc-table { overflow-x: auto; }
+  .dd .dd-svc-table th[scope='row'] { font-weight: 600; color: var(--ink); }
+  .dd .dd-svc-table thead th { color: var(--ink); font-weight: 600; border-bottom-color: var(--line-strong); }
+  .dd .dd-svc-callout .dd-callout h2 { font-size: clamp(22px, 2.2vw, 28px); line-height: 1.2; letter-spacing: -0.015em; }
+  .dd .dd-svc-callout .dd-callout { padding: clamp(24px, 3.5vw, 40px); }
+  .dd .dd-svc-callout .dd-prose { color: var(--ink-2); }
+
+  /* Features and benefits: two columns of lined lists. */
+  .dd .dd-svc-col-head { margin-bottom: 20px; }
+  .dd .dd-svc-col-head h3 { font-size: clamp(22px, 2vw, 26px); }
+  .dd .dd-svc-col-head p { margin-top: 6px; color: var(--muted); }
+  .dd .dd-svc-col .dd-list h4 { font-size: 18px; line-height: 1.35; }
+  .dd .dd-svc-col .dd-list p { margin-top: 6px; color: var(--ink-2); }
+  .dd .dd-svc-col .dd-list p.dd-svc-plain { margin-top: 0; font-weight: 500; color: var(--ink); }
+  .dd .dd-svc-item-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 16px; }
+
+  /* "Industry expertise" block under the process */
+  .dd .dd-svc-extra { margin-top: clamp(48px, 6vw, 80px); padding-top: clamp(32px, 4vw, 48px); border-top: 1px solid var(--line); }
+  .dd .dd-svc-extra h3 { font-size: clamp(24px, 2.4vw, 32px); line-height: 1.2; letter-spacing: -0.02em; }
+
+  /* Locations line */
+  .dd .dd-svc-areas { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+  .dd .dd-svc-areas a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid var(--line-strong); border-radius: 999px; background: #fff; font-size: 15px; font-weight: 500; color: var(--ink); text-decoration: none; }
+  .dd .dd-svc-areas a:hover { border-color: var(--ink); color: var(--ink); }
+  .dd .dd-svc-related { margin-top: 24px; color: var(--ink-2); }
+  .dd .dd-svc-related a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--red-line); text-decoration-thickness: 2px; }
+  .dd .dd-svc-related a:hover { color: var(--red); text-decoration-color: currentColor; }
+
+  /* Scenario blocks (labelled examples) */
+  .dd .dd-scenario { display: flex; flex-direction: column; gap: 12px; height: 100%; padding: clamp(24px, 3vw, 32px); border: 1px solid var(--line); border-radius: var(--radius-lg); background: #fff; }
+  .dd .dd-scenario-label { font-size: 13px; line-height: 1.45; color: var(--muted); }
+  .dd .dd-scenario h3 { font-size: 20px; line-height: 1.3; }
+  .dd .dd-scenario p { color: var(--ink-2); font-size: 16px; }
+  .dd .dd-scenario strong { color: var(--ink); font-weight: 600; }
+  .dd .dd-scenario-links { margin-top: auto; padding-top: 6px; display: flex; flex-wrap: wrap; gap: 8px 20px; }
+  .dd .dd-scenarios { display: grid; gap: 20px; }
+  @media (min-width: 760px) { .dd .dd-scenarios.is-2, .dd .dd-scenarios.is-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1040px) { .dd .dd-scenarios.is-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .dd .dd-scenarios.is-1 { max-width: 760px; }
+
+  /* Closing CTA with the page's own button labels */
+  .dd .dd-svc-cta .dd-svc-ticks { margin-top: 20px; }
+  .dd .dd-svc-cta-note { margin-top: 20px; font-size: 15px; color: var(--ink-2); }
+  .dd .dd-svc-cta-note a { color: var(--ink); font-weight: 600; text-decoration: none; }
+  .dd .dd-svc-cta-note a:hover { color: var(--red); text-decoration: underline; }
+  .dd .dd-svc-cta-note small { display: block; margin-top: 4px; font-size: 13px; color: var(--muted); }
+
+  /* Services hub */
+  .dd .dd-hub-groups > * + * { margin-top: clamp(48px, 6vw, 72px); }
+  .dd .dd-hub-group > h2 { margin-bottom: 20px; font-size: clamp(24px, 2.4vw, 30px); line-height: 1.2; letter-spacing: -0.015em; }
+  .dd .dd-hub-grid { list-style: none; }
+  .dd .dd-hub-grid > li { display: flex; background: #fff; }
+  .dd .dd-hub-grid > li > a { flex: 1; }
+  .dd .dd-hub-title { display: block; font-size: 19px; font-weight: 600; line-height: 1.3; color: var(--ink); }
+  .dd .dd-hub-desc { display: block; font-size: 16px; line-height: 1.55; color: var(--ink-2); }
+  .dd .dd-hub-grid a.dd-cell:hover .dd-hub-title { color: var(--red); }
+  .dd .dd-hub-grid > li.is-feature { grid-column: 1 / -1; }
+  .dd .dd-hub-grid > li.is-feature .dd-hub-title { font-size: clamp(24px, 2.6vw, 32px); letter-spacing: -0.015em; }
+  .dd .dd-hub-grid > li.is-feature .dd-hub-desc { font-size: clamp(17px, 1.5vw, 19px); }
+}

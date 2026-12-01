@@ -1,6 +1,11 @@
-import { LocationData } from '@/data/locations';
+import './locations.css';
+import { LocationData, isVirginia } from '@/data/locations';
 import { SCENARIO_LABEL } from '@/data/scenarios';
 import { LocationCopy } from '@/data/locationCopy';
+import type { LabPhotoCode } from '@/data/labPhotos';
+import Section from '@/components/ui/Section';
+import PhotoFigure from '@/components/ui/PhotoFigure';
+import OfficeCard, { office } from '@/components/ui/OfficeCard';
 
 // Splits a paragraph into a bold lead and the rest, without changing the text: a short "Label:" prefix
 // ("Address:", "How to reach the suite:") or else the first sentence.
@@ -18,12 +23,24 @@ function withLinks(text: string) {
     const link = part.match(/^\[([^\]]+)\]\((https:\/\/[^)\s]+)\)$/);
     if (!link) return part;
     return (
-      <a key={i} href={link[2]} target="_blank" rel="noopener" className="text-[var(--color-primary)] underline">
+      <a key={i} href={link[2]} target="_blank" rel="noopener">
         {link[1]}
       </a>
     );
   });
 }
+
+// Second lab photo, next to the intro (Maryland and DC pages only; never on Virginia pages).
+const INTRO_PHOTO: Record<string, LabPhotoCode> = {
+  'columbia-md': 'P13',
+  'baltimore-md': 'P9',
+  'washington-dc': 'P2',
+  'rockville-md': 'P15',
+  'bethesda-md': 'P10',
+  'annapolis-md': 'P12',
+  'frederick-md': 'P17',
+  'potomac-md': 'P14',
+};
 
 export default function LocationUniqueContent({
   location,
@@ -34,61 +51,67 @@ export default function LocationUniqueContent({
 }) {
   const mapQuery = encodeURIComponent(location.address);
   const [intro, ...rest] = copy.paragraphs;
+  const photo = isVirginia(location) ? undefined : INTRO_PHOTO[location.slug];
 
   return (
-    <section className="py-16 bg-[var(--color-background)]">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-5xl">
-        {/* The location copy is long, so it is laid out as an intro plus cards with a bold lead each,
-            instead of one column of paragraphs. The text itself is unchanged. */}
-        {copy.introHeading && (
-          <h2 className="text-2xl font-bold text-[var(--color-text-primary)] mb-4">{copy.introHeading}</h2>
-        )}
-        <p className="text-xl text-[var(--color-text-primary)] leading-relaxed max-w-3xl">{withLinks(intro)}</p>
-        <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-5">
-          {rest.map((p) => {
-            const [lead, body] = splitLead(p);
-            return (
-              <p
-                key={p.slice(0, 40)}
-                className="bg-[var(--color-surface-100)] border border-[var(--color-border)] rounded-xl p-5 text-[var(--color-text-secondary)] leading-relaxed"
-              >
-                {lead && <strong className="block mb-1 text-[var(--color-text-primary)]">{lead}</strong>}
-                {lead && ' '}
-                {withLinks(body.trim())}
-              </p>
-            );
-          })}
+    <>
+      <Section>
+        {/* The location copy is long: an intro, then one row per paragraph with its bold lead on the left.
+            The text itself is unchanged. */}
+        <div className={photo ? 'dd-split is-wide-left loc-intro' : 'loc-intro'}>
+          <div>
+            {copy.introHeading && <h2 className="dd-h2 loc-intro-heading">{copy.introHeading}</h2>}
+            <p className="loc-intro-text">{withLinks(intro)}</p>
+          </div>
+          {photo && <PhotoFigure code={photo} sizes="(min-width: 960px) 38vw, 100vw" aspect="4 / 3" />}
         </div>
-
-        {copy.scenarios.length > 0 && (
-          <div className="mt-12">
-            <h2 className="text-2xl font-bold text-[var(--color-text-primary)] mb-6">
-              Failures we often see
-            </h2>
-            <div className="space-y-6">
-              {copy.scenarios.map((s) => (
-                <div key={s.title} className="border border-[var(--color-border)] rounded-xl p-5 bg-[var(--color-surface-100)]">
-                  <p className="text-sm italic text-[var(--color-text-tertiary)] mb-2">{SCENARIO_LABEL}</p>
-                  <h3 className="font-semibold text-[var(--color-text-primary)] mb-2">{s.title}</h3>
-                  <p className="text-[var(--color-text-secondary)] leading-relaxed">{s.body}</p>
-                </div>
-              ))}
-            </div>
+        {rest.length > 0 && (
+          <div className="loc-rows">
+            {rest.map((p) => {
+              const [lead, body] = splitLead(p);
+              return (
+                <p key={p.slice(0, 40)} className={lead ? '' : 'is-plain'}>
+                  {lead && <strong>{lead}</strong>}
+                  {lead && ' '}
+                  <span>{withLinks(body.trim())}</span>
+                </p>
+              );
+            })}
           </div>
         )}
 
         {copy.kind === 'lab' && (
-          <div className="mt-12">
-            <h2 className="text-2xl font-bold text-[var(--color-text-primary)] mb-4">Map</h2>
-            <iframe
-              title={`Map of ${location.fullName}`}
-              className="w-full h-72 rounded-xl border border-[var(--color-border)]"
-              loading="lazy"
-              src={`https://maps.google.com/maps?q=${mapQuery}&output=embed`}
-            />
+          <div className={`loc-map ${location.isHeadOffice ? 'has-card' : ''}`.trim()}>
+            <div>
+              <h2 className="dd-h2">Map</h2>
+              <div className="loc-map-frame">
+                <iframe
+                  title={`Map of ${location.fullName}`}
+                  loading="lazy"
+                  src={`https://maps.google.com/maps?q=${mapQuery}&output=embed`}
+                />
+              </div>
+            </div>
+            {/* The Tysons office card already sits in the hero of /tysons-va. */}
+            {location.isHeadOffice && <OfficeCard data={office('columbia-md')} />}
           </div>
         )}
-      </div>
-    </section>
+      </Section>
+
+      {copy.scenarios.length > 0 && (
+        <Section grey>
+          <h2 className="dd-h2 loc-section-title">Failures we often see</h2>
+          <div className={`dd-grid ${copy.scenarios.length > 1 ? 'is-2' : ''}`.trim()}>
+            {copy.scenarios.map((s) => (
+              <div key={s.title} className="dd-cell">
+                <p className="dd-small dd-muted loc-scenario-label">{SCENARIO_LABEL}</p>
+                <h3>{s.title}</h3>
+                <p>{s.body}</p>
+              </div>
+            ))}
+          </div>
+        </Section>
+      )}
+    </>
   );
 }

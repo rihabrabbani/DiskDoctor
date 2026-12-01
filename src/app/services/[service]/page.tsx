@@ -2,8 +2,8 @@ import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { allServices } from '@/data/allServices';
 import { serviceLongform } from '@/data/serviceLongform';
-import Header from '@/components/layout/Header';
-import Footer from '@/components/layout/Footer';
+import PageShell from '@/components/ui/PageShell';
+import Section from '@/components/ui/Section';
 import ServiceHero from '@/components/new_components/ServiceHero';
 import ServiceFeatures from '@/components/new_components/ServiceFeatures';
 import ServiceProcess from '@/components/new_components/ServiceProcess';
@@ -13,9 +13,28 @@ import HubspotContactForm from '@/components/contact/HubspotContactForm';
 import { serviceSchema, breadcrumbSchema, faqSchema } from '@/lib/structuredData';
 import { coreServicePages, getCoreServicePage } from '@/data/corePages';
 import CorePageLayout from '@/components/corePage/CorePageLayout';
+import type { LabPhotoCode } from '@/data/labPhotos';
 import { SITE_URL } from '@/lib/site';
 import { GONE_SERVICE_IDS } from '@/lib/gone';
 import { NOINDEX_SERVICE_IDS } from '@/lib/noindex';
+import '@/components/services/services.css';
+
+// R1.6: the heroImage in allServices.ts is an Unsplash stock photo on every page; the design uses a
+// real lab photo instead, picked per page here (the data file is left as it is).
+const HERO_PHOTO: Record<string, LabPhotoCode> = {
+  'windows-recovery': 'P16',
+  'mac-recovery': 'P4',
+  'file-recovery': 'P13',
+  'data-cloning': 'P2',
+  'remote-recovery': 'P16',
+  'linux-recovery': 'P3',
+  'unix-recovery': 'P15',
+  'data-duplication': 'P17',
+  'data-backup': 'P15',
+  'email-recovery': 'P13',
+  'data-security': 'P11',
+  'email-security': 'P16',
+};
 
 export const dynamicParams = false;
 
@@ -117,93 +136,86 @@ export default async function ServicePage({ params }: ServicePageProps) {
   ];
 
   return (
-    <div className="min-h-screen bg-[var(--color-background)] text-[var(--color-foreground)]">
-      <Header />
-      <main className="relative">
+    <PageShell>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema(serviceData)) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema(breadcrumbData)) }}
+      />
+      {faqs.length > 0 && (
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema(serviceData)) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema(faqs)) }}
         />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema(breadcrumbData)) }}
-        />
-        {faqs.length > 0 && (
-          <script
-            type="application/ld+json"
-            dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema(faqs)) }}
-          />
-        )}
+      )}
 
-        <ServiceHero
-          title={serviceData.title}
-          subtitle={serviceData.subtitle}
-          description={longform ? longform.paragraphs[0] : serviceData.description}
-          heroImage={serviceData.heroImage}
-          layoutType={serviceData.layoutType}
-          ctaSection={serviceData.ctaSection}
-        />
+      <ServiceHero
+        crumbs={[
+          { name: 'Services', href: '/services' },
+          { name: serviceData.title, href: `/services/${serviceData.id}` },
+        ]}
+        crumbSchema={false}
+        title={serviceData.title}
+        subtitle={serviceData.subtitle}
+        // R1.6 content rules: the visible intro drops "with 95% success rate" (the meta description is unchanged).
+        description={longform ? longform.paragraphs[0] : serviceData.description.replace(/ with 95% success rate\./, '.')}
+        photo={{ code: HERO_PHOTO[serviceData.id] ?? 'P16' }}
+        primaryButton={serviceData.ctaSection.primaryButton}
+        secondaryButton={serviceData.ctaSection.secondaryButton}
+        urgencyText={serviceData.ctaSection.urgencyText}
+      />
 
-        {longform && (
-          <section className="py-16">
-            <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-3xl space-y-5 text-lg text-[var(--color-text-secondary)] leading-relaxed">
-              {longform.paragraphs.map((p) => (
-                <p key={p.slice(0, 32)}>{p}</p>
-              ))}
-            </div>
-          </section>
-        )}
-
-        <ServiceFeatures
-          features={serviceData.features}
-          benefits={serviceData.benefits}
-          detailedFeatures={serviceData.detailedFeatures}
-          detailedBenefits={serviceData.detailedBenefits}
-        />
-
-        <ServiceProcess
-          process={serviceData.process}
-          additionalContent={serviceData.additionalContent}
-        />
-
-        <ServiceFAQ faqs={faqs} />
-
-        <section className="py-12">
-          <div className="container mx-auto px-4 text-center">
-            <h2 className="text-2xl font-bold text-[var(--color-text-primary)] mb-4">Labs and service areas</h2>
-            <p className="text-[var(--color-text-secondary)] mb-4">
-              {relatedLocations.map((loc, i) => (
-                <span key={loc.slug}>
-                  {i > 0 ? ' · ' : ''}
-                  <Link href={`/${loc.slug}`} className="text-[var(--color-primary)] hover:underline">
-                    {loc.name}
-                  </Link>
-                </span>
-              ))}
-            </p>
+      {longform && (
+        <Section>
+          <div className="dd-prose">
+            {longform.paragraphs.map((p) => (
+              <p key={p.slice(0, 32)}>{p}</p>
+            ))}
           </div>
-        </section>
+        </Section>
+      )}
 
-        <section className="py-16 bg-[var(--color-surface-100)]">
-          <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-3xl">
-            <h2 className="text-3xl font-bold text-[var(--color-text-primary)] mb-4 text-center">
-              Free evaluation
-            </h2>
-            <p className="text-center text-[var(--color-text-secondary)] mb-8">
+      <ServiceFeatures
+        features={serviceData.features}
+        benefits={serviceData.benefits}
+        detailedFeatures={serviceData.detailedFeatures}
+        detailedBenefits={serviceData.detailedBenefits}
+      />
+
+      <ServiceProcess process={serviceData.process} additionalContent={serviceData.additionalContent} />
+
+      <ServiceFAQ faqs={faqs} />
+
+      <Section tight>
+        <h2 className="dd-h2">Labs and service areas</h2>
+        <ul className="dd-svc-areas">
+          {relatedLocations.map((loc) => (
+            <li key={loc.slug}>
+              <Link href={`/${loc.slug}`}>{loc.name}</Link>
+            </li>
+          ))}
+        </ul>
+      </Section>
+
+      <Section>
+        <div className="dd-split is-wide-right">
+          <div>
+            <h2 className="dd-h2">Free evaluation</h2>
+            <p className="dd-lead mt-6">
               No data, no charge. Tell us what failed.{' '}
-              <Link href="/mail-in-data-recovery" className="text-[var(--color-primary)] font-semibold hover:underline">
-                Shipping to our lab and back is free.
-              </Link>
+              <Link href="/mail-in-data-recovery">Shipping to our lab and back is free.</Link>
             </p>
-            <div className="bg-[var(--color-surface-100)] border border-[var(--color-border)] rounded-2xl p-6 sm:p-8">
-              <HubspotContactForm />
-            </div>
           </div>
-        </section>
+          <div className="dd-form-card p-5 sm:p-8">
+            <HubspotContactForm />
+          </div>
+        </div>
+      </Section>
 
-        <ServiceCTA ctaSection={serviceData.ctaSection} />
-      </main>
-      <Footer />
-    </div>
+      <ServiceCTA ctaSection={serviceData.ctaSection} />
+    </PageShell>
   );
 }

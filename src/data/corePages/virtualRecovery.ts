@@ -1,3 +1,4 @@
+import { LAB_PHOTOS } from '@/data/labPhotos';
 import type { CorePage } from './types';
 
 export const virtualRecovery: CorePage = {
@@ -13,7 +14,7 @@ export const virtualRecovery: CorePage = {
   heroEyebrow: 'VMware, Hyper-V and virtual disks',
   heroIntro:
     'A datastore that won’t mount, a VM that won’t boot or a broken snapshot chain. Stop writing to the host, don’t re-create the datastore, and call our 24/7 emergency line at (410) 937-7332.',
-  heroImage: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1200&q=80',
+  heroImage: LAB_PHOTOS.P15.src,
   sections: [
     {
       heading: 'What goes wrong with virtual machines',
@@ -65,7 +66,7 @@ export const virtualRecovery: CorePage = {
       heading: 'Turnaround, cost and contact',
       paragraphs: [
         'Logical jobs, like a deleted VM or a damaged virtual disk on healthy drives, usually take 24–48 hours. Physical and RAID jobs, like failed disks under the datastore, usually take 3–7 days once all disks arrive.',
-        'The evaluation is free. You get a fixed quote before any paid work, and if we can’t recover the data you need, you don’t pay the recovery fee. We have been recovering data since 1991, with 15,000+ cases recovered and a 95% success rate.',
+        'The evaluation is free. You get a fixed quote before any paid work, and if we can’t recover the data you need, you don’t pay the recovery fee. We have been recovering data since 1991, with 15,000+ cases recovered.',
         'Call the 24/7 emergency line at (410) 937-7332, bring the disks to our Columbia lab at 10015 Old Columbia Rd, Suite B 215, Columbia, MD 21046, or ship them to us free both ways. Form enquiries get a reply within one business day.',
       ],
       link: { href: '/data-recovery-cost', label: 'What affects the cost' },

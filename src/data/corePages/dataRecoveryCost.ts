@@ -1,3 +1,4 @@
+import { LAB_PHOTOS } from '@/data/labPhotos';
 import type { CorePage } from './types';
 
 export const dataRecoveryCost: CorePage = {
@@ -13,7 +14,7 @@ export const dataRecoveryCost: CorePage = {
   heroEyebrow: 'Free evaluation. Fixed quote.',
   heroIntro:
     'Data recovery cost depends on what failed and what it takes to get your files back. We evaluate your device for free, give you a fixed quote before any paid work, and if we can’t recover the data you need, you don’t pay the recovery fee.',
-  heroImage: 'https://images.unsplash.com/photo-1563207153-f403bf289096?auto=format&fit=crop&w=1200&q=80',
+  heroImage: LAB_PHOTOS.P11.src,
   sections: [
     {
       heading: 'The short answer',
@@ -99,7 +100,7 @@ export const dataRecoveryCost: CorePage = {
       ],
       closing: [
         'Shipping to our lab and back is free. Pickup is also available: call or use the form for details. You can also walk in to the Columbia lab at 10015 Old Columbia Rd, Suite B 215, Columbia, MD 21046, Monday to Friday, 8:30 a.m. to 5:00 p.m.',
-        'DiskDoctor has been recovering data since 1991, with 15,000+ cases recovered, a 95% success rate and ISO 9001 certification. The evaluation is free, and you see a fixed quote before you commit to anything.',
+        'DiskDoctor has been recovering data since 1991, with 15,000+ cases recovered and ISO 9001 certification. The evaluation is free, and you see a fixed quote before you commit to anything.',
       ],
       link: { href: '/contact', label: 'Request a free evaluation' },
     },

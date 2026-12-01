@@ -1,251 +1,114 @@
-'use client';
-
-import { motion } from 'framer-motion';
-import Image, { type StaticImageData } from 'next/image';
-import Link from 'next/link';
+import type { StaticImageData } from 'next/image';
+import PageHero from '@/components/ui/PageHero';
+import PhotoFigure from '@/components/ui/PhotoFigure';
+import Button from '@/components/ui/Button';
+import Icon from '@/components/ui/Icon';
+import type { Crumb } from '@/components/ui/Breadcrumbs';
+import type { LabPhotoCode } from '@/data/labPhotos';
 import { PHONE_DISPLAY, PHONE_TEL } from '@/lib/site';
+import '@/components/services/services.css';
 
-interface ServiceHeroProps {
+export type ServiceHeroPhoto = {
+  /** A lab photo (alt and caption from labPhotos.ts)… */
+  code?: LabPhotoCode;
+  /** …or any other local image with its alt text. */
+  src?: string | StaticImageData;
+  alt?: string;
+  position?: string;
+};
+
+// The design has no emoji: a leading one on the data's urgency line is not shown (the words are).
+const LEADING_EMOJI = new RegExp('^\\p{Extended_Pictographic}\\uFE0F?\\s*', 'u');
+export const withoutEmoji = (text: string) => text.replace(LEADING_EMOJI, '');
+
+/**
+ * Hero for the service templates: breadcrumbs, H1, the page's subtitle and intro, the trust line, the
+ * page's two buttons (quote → /contact, phone) and the photo. Server-rendered, no animation.
+ */
+export default function ServiceHero({
+  crumbs,
+  crumbSchema = true,
+  title,
+  subtitle,
+  description,
+  photo,
+  primaryButton,
+  secondaryButton,
+  urgencyText,
+  showImageBadges = true,
+}: {
+  crumbs: Crumb[];
+  crumbSchema?: boolean;
   title: string;
   subtitle: string;
   description: string;
-  heroImage: string | StaticImageData;
-  layoutType: 'hero-left' | 'hero-center' | 'hero-split' | 'hero-overlay' | 'hero-video' | 'hero-carousel';
-  ctaSection: {
-    title: string;
-    description: string;
-    primaryButton: string;
-    secondaryButton?: string;
-    urgencyText?: string;
-  };
-  accentColor?: string;
-  heroImageAlt?: string;
-  heroImagePosition?: string;
+  photo?: ServiceHeroPhoto;
+  primaryButton: string;
+  secondaryButton?: string;
+  urgencyText?: string;
   // Off for illustration photos, so the badges don't imply the photo shows the DiskDoctor lab.
   showImageBadges?: boolean;
-}
-
-export default function ServiceHero({ 
-  title, 
-  subtitle, 
-  description, 
-  heroImage,
-  layoutType,
-  ctaSection,
-  accentColor = 'var(--color-primary)',
-  heroImageAlt,
-  heroImagePosition,
-  showImageBadges = true,
-}: ServiceHeroProps) {
-  const getLayoutClasses = () => {
-    switch (layoutType) {
-      case 'hero-center':
-        return 'text-center max-w-4xl mx-auto';
-      case 'hero-split':
-        return 'grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-center';
-      case 'hero-overlay':
-        return 'relative text-center text-white';
-      default:
-        return 'grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-center';
-    }
-  };
-
-  const isOverlay = layoutType === 'hero-overlay';
-
+}) {
+  const hasPhoto = Boolean(photo && (photo.code || photo.src));
   return (
-    <section data-track-position="hero" className={`relative min-h-[80vh] flex items-center overflow-hidden ${
-      isOverlay 
-        ? 'bg-black' 
-        : 'bg-gradient-to-br from-[var(--color-primary-50)] to-[var(--color-primary-100)]'
-    }`}>
-      {/* Enhanced Background Pattern */}
-      {!isOverlay && (
-        <div className="absolute inset-0 opacity-10">
-          <div className="absolute top-20 right-20 w-64 h-64 rounded-full mix-blend-multiply filter blur-xl" style={{ backgroundColor: accentColor }} />
-          <div className="absolute bottom-20 left-20 w-48 h-48 rounded-full mix-blend-multiply filter blur-xl" style={{ backgroundColor: accentColor }} />
-        </div>
-      )}
-
-      {/* Overlay background */}
-      {isOverlay && (
-        <div className="absolute inset-0">
-          <Image
-            src={heroImage}
-            alt={title}
-            fill
-            className="object-cover"
-          />
-          <div className="absolute inset-0 bg-black/60" />
-        </div>
-      )}
-      
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className={getLayoutClasses()}>
-          {/* initial={false} on everything in the hero: it renders visible on the server instead of
-              waiting for hydration and a fade-in, so a slow page never holds back the LCP. */}
-          <motion.div
-            initial={false}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8 }}
-            className={layoutType === 'hero-center' ? 'text-center' : ''}
-          >
-            <motion.div 
-              className="mb-6 mt-2"
-              initial={false}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-            >
-              <span 
-              className="inline-flex items-center text-white px-4 py-2 rounded-full text-sm font-medium shadow-lg"
-              style={{ backgroundColor: accentColor }}
-              >
-              <span className="w-2 h-2 bg-white rounded-full mr-2 animate-pulse"></span>
-              PROFESSIONAL DATA RECOVERY
-              </span>
-            </motion.div>
-            
-            <motion.h1 
-              className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight leading-[1.1] mb-6 !text-[var(--color-text-primary)]"
-              initial={false}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.3 }}
-            >
-              {title}
-            </motion.h1>
-            
-            <motion.p 
-              className="text-xl lg:text-2xl font-medium mb-6"
-              style={{ color: accentColor }}
-              initial={false}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.5 }}
-            >
-              {subtitle}
-            </motion.p>
-            
-            <motion.p 
-              className="text-lg text-[var(--color-text-primary)] mb-8 leading-relaxed max-w-lg"
-              initial={false}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.6 }}
-            >
-              {description}
-            </motion.p>
-
-            {/* Trust indicators */}
-            <motion.div 
-              className="flex flex-wrap gap-4 mb-8 text-sm text-[var(--color-text-secondary)]"
-              initial={false}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.65 }}
-            >
-              <div className="flex items-center bg-[var(--color-surface-100)] px-3 py-1 rounded-full">
-                <span className="text-green-500 mr-1">✓</span>
-                95% Success Rate
-              </div>
-              <div className="flex items-center bg-[var(--color-surface-100)] px-3 py-1 rounded-full">
-                <span className="text-green-500 mr-1">✓</span>
-                <a href={PHONE_TEL} className="hover:underline">24/7: {PHONE_DISPLAY}</a>
-              </div>
-              <div className="flex items-center bg-[var(--color-surface-100)] px-3 py-1 rounded-full">
-                <span className="text-green-500 mr-1">✓</span>
-                No Data, No Charge
-              </div>
-            </motion.div>
-            
-            {/* Enhanced CTA buttons using ctaSection data */}
-            <motion.div 
-              className="flex flex-col sm:flex-row gap-4"
-              initial={false}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.7 }}
-            >
-              <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-                <Link 
-                  href="/contact" 
-                  className="px-6 py-4 whitespace-nowrap text-white rounded-lg font-semibold transition-all duration-300 shadow-[var(--shadow-md)] hover:shadow-[var(--shadow-lg)] hover:brightness-110 text-center block relative overflow-hidden group"
-                  style={{ backgroundColor: accentColor }}
-                >
-                  <span className="relative z-10">{ctaSection.primaryButton}</span>
-                  <motion.div 
-                    className="absolute inset-0 bg-white opacity-0 group-hover:opacity-20"
-                    whileHover={{ opacity: 0.2 }}
-                  />
-                </Link>
-              </motion.div>
-              {ctaSection.secondaryButton && (
-                <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-                  <Link href={PHONE_TEL} className="px-6 py-4 whitespace-nowrap bg-[var(--color-surface-100)] border-2 border-[var(--color-border)] rounded-lg text-[var(--color-text-primary)] font-semibold hover:shadow-[var(--shadow-md)] hover:border-[var(--color-border-hover)] transition-all duration-300 text-center block">
-                    {ctaSection.secondaryButton}
-                  </Link>
-                </motion.div>
-              )}
-            </motion.div>
-
-            {/* Urgency text */}
-            {ctaSection.urgencyText && (
-              <motion.p
-                className="mt-4 text-sm text-[var(--color-text-primary)] font-medium"
-                initial={false}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 0.8 }}
-              >
-                {ctaSection.urgencyText}
-              </motion.p>
-            )}
-          </motion.div>
-          
-          {/* Image section - only show if not overlay */}
-          {!isOverlay && layoutType !== 'hero-center' && (
-            <motion.div 
-              className="relative"
-              initial={false}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 1, delay: 0.4 }}
-            >
-              <div className="relative h-[400px] lg:h-[500px] w-full group">
-                <Image
-                  src={heroImage}
-                  alt={heroImageAlt || title}
-                  fill
-                  priority
-                  sizes="(min-width: 1024px) 50vw, 100vw"
-                  style={heroImagePosition ? { objectPosition: heroImagePosition } : undefined}
-                  className="object-cover rounded-2xl shadow-[var(--shadow-xl)] group-hover:scale-105 transition-transform duration-500"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent rounded-2xl" />
-
-                {/* Floating elements */}
-                {showImageBadges && (<>
-                <motion.div 
-                  className="absolute top-4 right-4 bg-white/90 backdrop-blur-sm px-3 py-2 rounded-lg shadow-lg"
-                  initial={false}
-                  animate={{ opacity: 1, scale: 1 }}
-                  transition={{ delay: 1.2, duration: 0.5 }}
-                >
-                  <div className="text-sm font-semibold" style={{ color: accentColor }}>
-                    ISO 9001 Certified Lab
-                  </div>
-                </motion.div>
-                
-                <motion.div 
-                  className="absolute bottom-4 left-4 bg-white/90 backdrop-blur-sm px-3 py-2 rounded-lg shadow-lg"
-                  initial={false}
-                  animate={{ opacity: 1, scale: 1 }}
-                  transition={{ delay: 1.4, duration: 0.5 }}
-                >
-                  <div className="text-sm font-semibold" style={{ color: accentColor }}>
-                    Certified Clean Room
-                  </div>
-                </motion.div>
-                </>)}
-              </div>
-              
-              <div className="absolute -bottom-6 -right-6 h-24 w-24 rounded-full opacity-80 shadow-lg" style={{ backgroundColor: accentColor }} />
-            </motion.div>
+    <PageHero
+      crumbs={crumbs}
+      crumbSchema={crumbSchema}
+      eyebrow="Professional data recovery"
+      title={title}
+      wideTitle={title.length > 32}
+      intro={
+        <>
+          <p className="dd-svc-subtitle">{subtitle}</p>
+          <p className="dd-lead">{description}</p>
+          {/* R1.6: the "95% Success Rate" item that stood first in this line is not shown (content rules). */}
+          <ul className="dd-svc-ticks">
+            <li>
+              <Icon name="check" size={18} />
+              <a href={PHONE_TEL}>24/7: {PHONE_DISPLAY}</a>
+            </li>
+            <li>
+              <Icon name="check" size={18} />
+              No Data, No Charge
+            </li>
+          </ul>
+        </>
+      }
+      actions={
+        <>
+          <Button href="/contact" size="lg">
+            {primaryButton}
+          </Button>
+          {secondaryButton && (
+            <Button href={PHONE_TEL} variant="outline" size="lg" icon="phone">
+              {secondaryButton}
+            </Button>
           )}
-        </div>
-      </div>
-    </section>
+        </>
+      }
+      note={urgencyText ? withoutEmoji(urgencyText) : undefined}
+      aside={
+        hasPhoto ? (
+          <div>
+            <PhotoFigure
+              code={photo!.code}
+              src={photo!.code ? undefined : photo!.src}
+              alt={photo!.code ? undefined : photo!.alt || title}
+              caption={photo!.code ? undefined : false}
+              position={photo!.position}
+              sizes="(min-width: 960px) 45vw, 100vw"
+              aspect="4 / 3"
+              priority
+            />
+            {showImageBadges && (
+              <ul className="dd-tags dd-svc-badges">
+                <li className="dd-tag">ISO 9001 Certified Lab</li>
+                <li className="dd-tag">Certified Clean Room</li>
+              </ul>
+            )}
+          </div>
+        ) : undefined
+      }
+    />
   );
 }

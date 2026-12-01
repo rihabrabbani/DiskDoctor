@@ -1,7 +1,20 @@
 import { Metadata } from 'next';
 import { notFound, permanentRedirect } from 'next/navigation';
 import { blogPostSchema, breadcrumbSchema, faqSchema } from '@/lib/structuredData';
-import BlogPostContent from './BlogPostContent';
+import { Fragment } from 'react';
+import Link from 'next/link';
+import ShareButton from './ShareButton';
+import PageShell from '@/components/ui/PageShell';
+import { Container } from '@/components/ui/Section';
+import Breadcrumbs from '@/components/ui/Breadcrumbs';
+import PhotoFigure from '@/components/ui/PhotoFigure';
+import Faq from '@/components/ui/Faq';
+import Callout from '@/components/ui/Callout';
+import CtaBand from '@/components/ui/CtaBand';
+import Button from '@/components/ui/Button';
+import Icon from '@/components/ui/Icon';
+import { PHONE_TEL } from '@/lib/site';
+import '../blog.css';
 import { bodyText, getLivePost, livePosts, relatedServiceBox, type BlogPost as Post } from '@/lib/blog';
 import { renderMdx } from '@/lib/mdx';
 import { SITE_URL } from '@/lib/site';
@@ -134,6 +147,31 @@ export async function generateMetadata({ params }: BlogPostProps): Promise<Metad
   };
 }
 
+const formatDate = (iso: string) =>
+  new Date(iso).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+
+// The two in-article boxes the old template showed. R1.6: the "95% success rate" claim is removed from the
+// first (content rules); the rest of their copy is unchanged.
+function ArticleCta() {
+  return (
+    <aside className="dd-post-cta" data-track-position="cta_band">
+      <p className="dd-eyebrow">24/7: (410) 937-7332</p>
+      <h3 className="dd-h3">Need Professional Data Recovery?</h3>
+      <p>
+        Don&apos;t risk permanent data loss. Our ISO 9001 certified lab recovers critical data from failed{' '}
+        <Link href="/services/hard-drive-recovery">hard drives</Link>, <Link href="/services/ssd-recovery">SSDs</Link> and{' '}
+        <Link href="/services/raid-recovery">RAID arrays</Link>.
+      </p>
+      <div className="dd-actions">
+        <Button href="/contact">Get a Free Evaluation</Button>
+        <Button href={PHONE_TEL} variant="outline" icon="phone">
+          (410) 937-7332
+        </Button>
+      </div>
+    </aside>
+  );
+}
+
 // Server Component — blog content is in the initial HTML for crawlers
 export default async function BlogPost({ params }: BlogPostProps) {
   const { id } = await params;
@@ -150,46 +188,142 @@ export default async function BlogPost({ params }: BlogPostProps) {
   }
 
   const sections = await renderSections(post.body);
+  const related = relatedServiceBox(post);
+  const midPoint = Math.floor(sections.length / 2);
+  const faqs = blog.faqs.filter((faq) => faq.question.trim() && faq.answer.trim());
 
   // Breadcrumb data
   const breadcrumbData = [
     { name: 'Home', url: 'https://www.diskdoctorsamerica.com' },
     { name: 'Blog', url: 'https://www.diskdoctorsamerica.com/blog' },
-    { name: blog.title, url: `https://www.diskdoctorsamerica.com/blog/${blog.slug}` }
+    { name: blog.title, url: `https://www.diskdoctorsamerica.com/blog/${blog.slug}` },
   ];
 
   return (
-    <>
+    <PageShell>
       {/* BlogPosting Structured Data */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(blogPostSchema(blog))
-        }}
-      />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(blogPostSchema(blog)) }} />
       {/* Breadcrumb Structured Data */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(breadcrumbSchema(breadcrumbData))
-        }}
-      />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema(breadcrumbData)) }} />
       {/* FAQ Structured Data (when FAQs exist) */}
-      {blog.faqs?.length > 0 && (
+      {faqs.length > 0 && (
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify(
-              faqSchema(
-                blog.faqs
-                  .filter((faq) => faq.question.trim() && faq.answer.trim())
-                  .map((faq) => ({ question: faq.question.trim(), answer: faq.answer.trim() }))
-              )
-            )
+            __html: JSON.stringify(faqSchema(faqs.map((faq) => ({ question: faq.question.trim(), answer: faq.answer.trim() })))),
           }}
         />
       )}
-      <BlogPostContent blog={blog} sections={sections} relatedService={relatedServiceBox(post)} />
-    </>
+
+      <article>
+        <header className="dd-hero dd-post-hero" data-track-position="hero">
+          <Container narrow>
+            <Breadcrumbs schema={false} items={[{ name: 'Blog', href: '/blog' }, { name: blog.title, href: `/blog/${blog.slug}` }]} />
+            {blog.tags.length > 0 && (
+              <ul className="dd-tags">
+                {blog.tags.map((tag) => (
+                  <li key={tag} className="dd-tag">
+                    {tag}
+                  </li>
+                ))}
+              </ul>
+            )}
+            <h1 className="dd-h1 dd-post-title">{blog.title}</h1>
+            <p className="dd-post-meta">
+              {blog.author && <span>{blog.author}</span>}
+              <time dateTime={blog.createdAt}>{formatDate(blog.createdAt)}</time>
+              {blog.readingTime > 0 && <span>{blog.readingTime} min read</span>}
+              {blog.category && <span>{blog.category}</span>}
+            </p>
+          </Container>
+          {post.image && (
+            <Container>
+              <div className="dd-post-image">
+                <PhotoFigure src={post.image} alt={post.imageAlt} caption={false} sizes="(min-width: 1248px) 1200px, 100vw" aspect="16 / 8" priority />
+              </div>
+            </Container>
+          )}
+        </header>
+
+        <div className="dd-section is-flush">
+          <Container narrow>
+            <Link href="/blog" className="dd-link dd-post-back">
+              <span aria-hidden="true">←</span> Back to Blog
+            </Link>
+
+            {blog.keyTakeaways.length > 0 && (
+              <div className="dd-post-takeaways">
+                <h3 className="dd-h4">Key Takeaways</h3>
+                <ul className="dd-ticks">
+                  {blog.keyTakeaways.map((pt) => (
+                    <li key={pt}>
+                      <Icon name="check" size={18} />
+                      <span>{pt}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            <div className="dd-prose dd-post-body">
+              {sections.map((section, index) => (
+                <Fragment key={index}>
+                  {section.heading && <h2>{section.heading}</h2>}
+                  {section.node}
+                  {index === midPoint && <ArticleCta />}
+                </Fragment>
+              ))}
+            </div>
+
+            <div className="mt-12">
+              <Callout title="Critical Data Emergency?" headingLevel={3}>
+                Time is critical. Stop using your damaged device immediately to prevent further logical or physical destruction.
+                Our 24/7 emergency line is <a href={PHONE_TEL}>(410) 937-7332</a>.
+                {' '}
+                <Link href="/contact">Request Emergency Assist</Link>
+              </Callout>
+            </div>
+
+            {related && (
+              <aside className="dd-post-related">
+                <p className="dd-eyebrow">Related service</p>
+                <Link href={related.href} className="dd-h3">
+                  {related.label} <span aria-hidden="true">→</span>
+                </Link>
+                <p className="dd-muted mt-2">{related.description}</p>
+              </aside>
+            )}
+          </Container>
+        </div>
+
+        {faqs.length > 0 && (
+          <section className="dd-section is-grey">
+            <Container narrow>
+              <h2 className="dd-h2 mb-8">Frequently Asked Questions</h2>
+              <Faq items={faqs.map((faq) => ({ question: faq.question, answer: faq.answer }))} />
+            </Container>
+          </section>
+        )}
+
+        <footer className="dd-section">
+          <Container narrow>
+            <div className="dd-post-share">
+              <div>
+                <h3 className="dd-h4">Found this helpful?</h3>
+                <p className="dd-muted mt-1">Share this article with others who might benefit from it.</p>
+              </div>
+              <div className="dd-actions">
+                <ShareButton title={blog.title} />
+                <Button href="/blog" variant="outline">
+                  More Articles
+                </Button>
+              </div>
+            </div>
+          </Container>
+        </footer>
+      </article>
+
+      <CtaBand title="Get a free quote" text="Stop using the failed drive, SSD, or RAID. Power it down and tell us what happened." />
+    </PageShell>
   );
 }

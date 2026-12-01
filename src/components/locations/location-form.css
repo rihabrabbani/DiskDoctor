@@ -1,9 +1,11 @@
 /* Inline /lp form on /columbia-md and /tysons-va (SEO v7, V2). lp.css styles the card; these undo the
-   full-page parts of its .lp wrapper so it sits inside a normal site section. */
-.loc-form-sec { scroll-margin-top: 72px; }
-.lp.lp-embed { min-height: 0; background: transparent; font-family: inherit; overflow-x: visible; }
+   full-page parts of its .lp wrapper so it sits inside a normal site section. The site root (.dd) sets a
+   17px body size; the wrapper keeps the 16px the form was built at. */
+.loc-form-sec { scroll-margin-top: 80px; }
+@media (min-width: 1024px) { .loc-form-sec { scroll-margin-top: 112px; } }
+.lp.lp-embed { min-height: 0; background: transparent; font-family: inherit; font-size: 16px; overflow-x: visible; }
 .lp-embed .lp-form { max-width: none; }
-.loc-form-grid { display: grid; grid-template-columns: minmax(0, 480px) minmax(0, 1fr); gap: 48px; align-items: start; }
+.loc-form-grid { display: grid; grid-template-columns: minmax(0, 480px) minmax(0, 1fr); gap: clamp(40px, 6vw, 80px); align-items: start; }
 @media (max-width: 859px) {
-  .loc-form-grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .loc-form-grid { grid-template-columns: minmax(0, 1fr); gap: 40px; }
 }

@@ -31,7 +31,7 @@ export const organizationSchema = {
   "url": SITE,
   "logo": `${SITE}/images/logo.png`,
   "image": `${SITE}/images/logo.png`,
-  "description": "ISO 9001 certified data recovery lab in Columbia, MD, recovering hard drives, SSDs, RAID arrays, NAS units and servers since 1991. 15,000+ cases recovered, 95% success rate.",
+  "description": "ISO 9001 certified data recovery lab in Columbia, MD, recovering hard drives, SSDs, RAID arrays, NAS units and servers since 1991. 15,000+ cases recovered.",
   "foundingDate": "1991",
   "slogan": "Your Data is Recoverable",
   "email": "shah4268@msn.com",
@@ -172,7 +172,32 @@ const serviceAreaServed = [
   { "@type": "Country", "name": "United States" }
 ]
 
-export const serviceSchema = (service: any) => ({
+type ServiceLike = {
+  id: string;
+  title: string;
+  description: string;
+  category?: string;
+  features?: (string | { title: string; description?: string })[];
+};
+
+type BlogLike = {
+  id?: string;
+  slug?: string;
+  title: string;
+  excerpt?: string;
+  metaDescription?: string;
+  featuredImage?: string | null;
+  images?: string[];
+  sections?: { heading?: string; content?: string; image?: string | null }[];
+  content?: string;
+  createdAt: string;
+  updatedAt?: string;
+  tags?: string[];
+  category?: string;
+  wordCount?: number;
+};
+
+export const serviceSchema = (service: ServiceLike) => ({
   "@context": "https://schema.org",
   "@type": "Service",
   "name": service.title,
@@ -197,7 +222,7 @@ export const serviceSchema = (service: any) => ({
   "hasOfferCatalog": {
     "@type": "OfferCatalog",
     "name": "Data Recovery Services",
-    "itemListElement": service.features?.map((feature: any, index: number) => ({
+    "itemListElement": service.features?.map((feature, index: number) => ({
       "@type": "Offer",
       "itemOffered": {
         "@type": "Service",
@@ -225,16 +250,17 @@ export const coreServiceSchema = (page: { h1: string; seoDescription: string; pa
   }
 })
 
-export const blogPostSchema = (blog: any) => {
+export const blogPostSchema = (blog: BlogLike) => {
   const canonicalPath = blog.slug || blog.id;
-  const image = blog.featuredImage || blog.images?.[0] || blog.sections?.find((section: any) => section?.image)?.image;
+  const image = blog.featuredImage || blog.images?.[0] || blog.sections?.find((section) => section?.image)?.image;
   const featuredImage = image
     ? (image.startsWith('/') ? `https://www.diskdoctorsamerica.com${image}` : image)
     : "https://www.diskdoctorsamerica.com/images/og-blog.jpg";
 
   const sectionText = Array.isArray(blog.sections)
     ? blog.sections
-        .map((section: any) => `${section?.heading || ''} ${section?.content || ''}`)
+        
+        .map((section) => `${section?.heading || ''} ${section?.content || ''}`)
         .join(' ')
     : '';
 

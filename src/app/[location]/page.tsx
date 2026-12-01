@@ -2,8 +2,8 @@ import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getLocationBySlug, getAllLocationSlugs, isVirginia } from '@/data/locations';
 import { locationCopy } from '@/data/locationCopy';
-import Header from '@/components/layout/Header';
-import Footer from '@/components/layout/Footer';
+import PageShell from '@/components/ui/PageShell';
+import Section from '@/components/ui/Section';
 import LocationHero from '@/components/locations/LocationHero';
 import LocationServices from '@/components/locations/LocationServices';
 import LocationPickup from '@/components/locations/LocationPickup';
@@ -97,40 +97,33 @@ export default async function LocationPage({ params }: LocationPageProps) {
           },
         };
 
+  const phone = location.officePhone ?? location.phone;
+
   return (
-    <div className="min-h-screen bg-[var(--color-background)] text-[var(--color-foreground)] font-[var(--font-sans)]">
+    <PageShell>
       <JsonLd data={structuredData} />
       <JsonLd data={faqSchema(copy.faqs)} />
-      <Header />
-      <main>
-        <LocationHero location={location} copy={copy} formHref={formHref} />
-        {formHref && <LocationLeadForm slug={location.slug} />}
-        <LocationUniqueContent location={location} copy={copy} />
-        <LocationPickup phone={location.officePhone ?? location.phone} />
-        <LocationServices location={location} serviceIds={copy.relatedServiceIds} />
-        <LocationTrustSignals location={location} />
-        <LocationTestimonials location={location} reviews={copy.reviews} />
-        <LocationFAQ location={location} faqs={copy.faqs} />
-        <section className="py-8">
-          <div className="container mx-auto px-4 text-center text-sm text-[var(--color-text-secondary)]">
-            Also see{' '}
-            {copy.relatedLocationSlugs.map((slug, i) => (
-              <span key={slug}>
-                {i > 0 ? ', ' : ''}
-                <Link href={`/${slug}`} className="text-[var(--color-primary)] hover:underline">
-                  {slug.replace('-', ' ')}
-                </Link>
-              </span>
-            ))}
-            . Call{' '}
-            <a href={telHref(location.officePhone ?? location.phone)} className="font-semibold text-[var(--color-primary)]">
-              {location.officePhone ?? location.phone}
-            </a>
-          </div>
-        </section>
-        <LocationContact location={location} formHref={formHref} />
-      </main>
-      <Footer />
-    </div>
+      <LocationHero location={location} copy={copy} formHref={formHref} />
+      {formHref && <LocationLeadForm slug={location.slug} />}
+      <LocationUniqueContent location={location} copy={copy} />
+      <LocationPickup phone={phone} />
+      <LocationServices location={location} serviceIds={copy.relatedServiceIds} />
+      <LocationTrustSignals location={location} />
+      <LocationTestimonials location={location} reviews={copy.reviews} />
+      <LocationFAQ location={location} faqs={copy.faqs} />
+      <Section tight label="Nearby locations">
+        <p className="loc-also">
+          Also see{' '}
+          {copy.relatedLocationSlugs.map((slug, i) => (
+            <span key={slug}>
+              {i > 0 ? ', ' : ''}
+              <Link href={`/${slug}`}>{slug.replace('-', ' ')}</Link>
+            </span>
+          ))}
+          . Call <a href={telHref(phone)}>{phone}</a>
+        </p>
+      </Section>
+      <LocationContact location={location} formHref={formHref} />
+    </PageShell>
   );
 }

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
-import Header from '@/components/layout/Header';
-import Footer from '@/components/layout/Footer';
+import PageShell from '@/components/ui/PageShell';
+import PageHero from '@/components/ui/PageHero';
+import { Container } from '@/components/ui/Section';
 import { EMAIL, SITE_URL } from '@/lib/site';
 
 export const metadata: Metadata = {
@@ -11,10 +12,11 @@ export const metadata: Metadata = {
 
 export default function TermsPage() {
   return (
-    <div className="min-h-screen bg-[var(--color-background)]">
-      <Header />
-      <main className="py-16 container mx-auto px-4 max-w-3xl text-[var(--color-text-secondary)] leading-relaxed space-y-4">
-        <h1 className="text-4xl font-bold text-[var(--color-text-primary)]">Terms of Service</h1>
+    <PageShell>
+      <PageHero crumbs={[{ name: 'Terms of Service', href: '/terms' }]} title="Terms of Service" />
+      <section className="dd-section is-flush">
+        <Container>
+          <div className="dd-prose">
         <p>
           Evaluation is free. Paid recovery work proceeds only after you accept a quote. “No data, no
           charge” means no recovery fee if we cannot retrieve the files specified in that quote. Shipping
@@ -29,8 +31,9 @@ export default function TermsPage() {
         <p>
           Maryland law governs. Contact {EMAIL} for questions.
         </p>
-      </main>
-      <Footer />
-    </div>
+          </div>
+        </Container>
+      </section>
+    </PageShell>
   );
 }

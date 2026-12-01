@@ -13,32 +13,28 @@ export default function GlobalError({
 }) {
   return (
     <html>
-      <body className="min-h-screen bg-[var(--color-background)] text-[var(--color-foreground)] flex items-center justify-center">
+      <body style={{ colorScheme: 'light' }} className="min-h-screen bg-white text-[#111827] flex items-center justify-center">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto">
-            <div className="text-6xl sm:text-7xl font-bold text-[var(--color-primary)] mb-8">
-              ⚠️
-            </div>
-            
-            <h1 className="text-2xl sm:text-3xl font-bold text-[var(--color-text-primary)] mb-4">
+            <h1 className="text-2xl sm:text-3xl font-bold text-[#111827] mb-4">
               Something went wrong
             </h1>
             
-            <p className="text-lg text-[var(--color-text-secondary)] mb-8">
+            <p className="text-lg text-[#4b5563] mb-8">
               We encountered an unexpected error. Please try again.
             </p>
             
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <button 
                 onClick={reset}
-                className="px-6 py-3 bg-[var(--color-primary)] text-white rounded-lg font-semibold hover:bg-[var(--color-primary-hover)] transition-all duration-300"
+                className="px-6 py-3 bg-[#b92d1a] text-white rounded-lg font-semibold hover:bg-[#8a2213]"
               >
                 Try Again
               </button>
               
               <Link 
                 href="/"
-                className="px-6 py-3 bg-[var(--color-surface-100)] border-2 border-[var(--color-border)] rounded-lg text-[var(--color-text-primary)] font-semibold hover:shadow-[var(--shadow-md)] hover:border-[var(--color-border-hover)] transition-all duration-300 text-center block"
+                className="px-6 py-3 bg-white border border-[#d9dde3] rounded-lg text-[#111827] font-semibold hover:border-[#111827] text-center block"
               >
                 Go Home
               </Link>

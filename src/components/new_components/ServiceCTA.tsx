@@ -1,8 +1,10 @@
-'use client';
-
-import { motion } from 'framer-motion';
-import Link from 'next/link';
+import { Container } from '@/components/ui/Section';
+import { Eyebrow } from '@/components/ui/Heading';
+import Button from '@/components/ui/Button';
+import Icon from '@/components/ui/Icon';
 import { PHONE_DISPLAY, PHONE_TEL } from '@/lib/site';
+import { withoutEmoji } from './ServiceHero';
+import '@/components/services/services.css';
 
 interface ServiceCTAProps {
   ctaSection: {
@@ -12,117 +14,52 @@ interface ServiceCTAProps {
     secondaryButton?: string;
     urgencyText?: string;
   };
-  accentColor?: string;
 }
 
-export default function ServiceCTA({ 
-  ctaSection,
-  accentColor = 'var(--color-primary)'
-}: ServiceCTAProps) {
+/** Closing band with the service's own CTA copy and button labels (both go to /contact), and the phone. */
+export default function ServiceCTA({ ctaSection }: ServiceCTAProps) {
   return (
-    <section data-track-position="cta_band" className="py-16 lg:py-24 bg-gradient-to-br from-[var(--color-primary-50)] to-[var(--color-primary-100)] relative overflow-hidden">
-      {/* Background decoration */}
-      <div className="absolute inset-0 opacity-10">
-        <div className="absolute top-10 left-10 w-32 h-32 rounded-full" style={{ backgroundColor: accentColor }} />
-        <div className="absolute bottom-10 right-10 w-24 h-24 rounded-full" style={{ backgroundColor: accentColor }} />
-      </div>
-
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <motion.div 
-          className="max-w-5xl mx-auto text-center"
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
-        >
-          {ctaSection.urgencyText && (
-            <motion.div 
-              className="inline-flex items-center px-4 py-2 rounded-full text-sm font-medium text-white mb-6"
-              style={{ backgroundColor: accentColor }}
-              initial={{ scale: 0 }}
-              whileInView={{ scale: 1 }}
-              transition={{ duration: 0.5, delay: 0.2 }}
-            >
-              {ctaSection.urgencyText}
-            </motion.div>
-          )}
-
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight !text-[var(--color-text-primary)] mb-6">
-            {ctaSection.title}
-          </h2>
-          <p className="text-lg lg:text-xl text-[var(--color-text-primary)] mb-8 leading-relaxed max-w-3xl mx-auto">
-            {ctaSection.description}
-          </p>
-          
-          {/* Trust indicators */}
-          <motion.div 
-            className="flex flex-wrap justify-center gap-6 mb-10 text-sm text-[var(--color-text-primary)]"
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            transition={{ duration: 0.6, delay: 0.4 }}
-          >
-            <div className="flex items-center">
-              <span className="text-green-500 mr-2">✓</span>
-              No Data, No Charge
-            </div>
-            <div className="flex items-center">
-              <span className="text-green-500 mr-2">✓</span>
-              ISO 9001 Certified Lab
-            </div>
-            <div className="flex items-center">
-              <span className="text-green-500 mr-2">✓</span>
-              Certified Clean Room
-            </div>
-            <div className="flex items-center">
-              <span className="text-green-500 mr-2">✓</span>
-              95% Success Rate
-            </div>
-          </motion.div>
-          
-          <motion.div 
-            className="flex flex-col sm:flex-row gap-4 justify-center mb-8"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.3 }}
-          >
-            <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-              <Link 
-                href="/contact" 
-                className="px-8 py-4 text-white rounded-lg font-semibold transition-all duration-300 shadow-[var(--shadow-md)] hover:shadow-[var(--shadow-lg)] text-center block group relative overflow-hidden"
-                style={{ backgroundColor: accentColor }}
-              >
-                <span className="relative z-10">{ctaSection.primaryButton}</span>
-                <motion.div 
-                  className="absolute inset-0 bg-white opacity-0 group-hover:opacity-20"
-                  whileHover={{ opacity: 0.2 }}
-                />
-              </Link>
-            </motion.div>
-            {ctaSection.secondaryButton && (
-              <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-                <Link href="/contact" className="px-8 py-4 bg-[var(--color-surface-100)] border-2 border-[var(--color-border)] rounded-lg text-[var(--color-text-primary)] font-semibold hover:shadow-[var(--shadow-md)] hover:border-[var(--color-border-hover)] transition-all duration-300 text-center block">
+    <section className="dd-cta dd-svc-cta" data-track-position="cta_band">
+      <Container>
+        <div className="dd-cta-inner">
+          <div>
+            {ctaSection.urgencyText && <Eyebrow>{withoutEmoji(ctaSection.urgencyText)}</Eyebrow>}
+            <h2 className="dd-h2">{ctaSection.title}</h2>
+            <p className="dd-lead">{ctaSection.description}</p>
+            {/* R1.6: "95% Success Rate", the fourth item in this line, is not shown (content rules). */}
+            <ul className="dd-svc-ticks">
+              <li>
+                <Icon name="check" size={18} />
+                No Data, No Charge
+              </li>
+              <li>
+                <Icon name="check" size={18} />
+                ISO 9001 Certified Lab
+              </li>
+              <li>
+                <Icon name="check" size={18} />
+                Certified Clean Room
+              </li>
+            </ul>
+          </div>
+          <div>
+            <div className="dd-actions">
+              <Button href="/contact" size="lg">
+                {ctaSection.primaryButton}
+              </Button>
+              {ctaSection.secondaryButton && (
+                <Button href="/contact" variant="outline" size="lg">
                   {ctaSection.secondaryButton}
-                </Link>
-              </motion.div>
-            )}
-          </motion.div>
-
-          {/* Contact info */}
-          <motion.div 
-            className="text-center text-[var(--color-text-primary)]"
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            transition={{ duration: 0.6, delay: 0.6 }}
-          >
-            <p className="text-sm mb-2 text-[var(--color-text-primary)]">
-              24/7 emergency line:{' '}
-              <a href={PHONE_TEL} className="font-semibold hover:underline">{PHONE_DISPLAY}</a>
+                </Button>
+              )}
+            </div>
+            <p className="dd-svc-cta-note">
+              24/7 emergency line: <a href={PHONE_TEL}>{PHONE_DISPLAY}</a>
+              <small>Form enquiries get a reply within one business day</small>
             </p>
-            <p className="text-xs text-[var(--color-text-primary)]">Form enquiries get a reply within one business day</p>
-          </motion.div>
-        </motion.div>
-      </div>
+          </div>
+        </div>
+      </Container>
     </section>
   );
 }

@@ -3,6 +3,11 @@ import BlogPageClient from './BlogPageClient';
 import { SITE_URL } from '@/lib/site';
 import { isGoneTag } from '@/lib/gone';
 import { bodyText, livePosts } from '@/lib/blog';
+import PageShell from '@/components/ui/PageShell';
+import PageHero from '@/components/ui/PageHero';
+import Section from '@/components/ui/Section';
+import CtaBand from '@/components/ui/CtaBand';
+import './blog.css';
 
 export const metadata: Metadata = {
   title: 'Data Recovery Blog',
@@ -29,5 +34,17 @@ export default function BlogPage() {
     updatedAt: post.updated,
     searchText: `${post.title} ${bodyText(post.body)}`.toLowerCase(),
   }));
-  return <BlogPageClient initialBlogs={blogs} />;
+  return (
+    <PageShell>
+      <PageHero
+        crumbs={[{ name: 'Blog', href: '/blog' }]}
+        title="Data Recovery Blog"
+        intro="Expert insights, recovery tips, and industry updates from our data recovery specialists."
+      />
+      <Section flush>
+        <BlogPageClient initialBlogs={blogs} />
+      </Section>
+      <CtaBand title="Get a free quote" text="Stop using the failed drive, SSD, or RAID. Power it down and tell us what happened." />
+    </PageShell>
+  );
 }

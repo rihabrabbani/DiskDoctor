@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
-import Header from '@/components/layout/Header';
-import Footer from '@/components/layout/Footer';
+import PageShell from '@/components/ui/PageShell';
+import PageHero from '@/components/ui/PageHero';
+import { Container } from '@/components/ui/Section';
 import { EMAIL, SITE_URL } from '@/lib/site';
 
 export const metadata: Metadata = {
@@ -11,10 +12,11 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return (
-    <div className="min-h-screen bg-[var(--color-background)]">
-      <Header />
-      <main className="py-16 container mx-auto px-4 max-w-3xl text-[var(--color-text-secondary)] leading-relaxed space-y-4">
-        <h1 className="text-4xl font-bold text-[var(--color-text-primary)]">Privacy Policy</h1>
+    <PageShell>
+      <PageHero crumbs={[{ name: 'Privacy Policy', href: '/privacy' }]} title="Privacy Policy" />
+      <section className="dd-section is-flush">
+        <Container>
+          <div className="dd-prose">
         <p>
           DiskDoctor Data Recovery (Columbia, MD) collects the information you submit on our contact
           form and the details needed to diagnose a recovery job. That data is used to quote, recover,
@@ -33,7 +35,7 @@ export default function PrivacyPage() {
             href="https://privacy.microsoft.com/privacystatement"
             target="_blank"
             rel="noopener noreferrer"
-            className="underline text-[var(--color-text-primary)]"
+           
           >
             Microsoft&apos;s privacy statement
           </a>
@@ -47,7 +49,7 @@ export default function PrivacyPage() {
             href="https://adssettings.google.com"
             target="_blank"
             rel="noopener noreferrer"
-            className="underline text-[var(--color-text-primary)]"
+           
           >
             Google&apos;s Ads Settings
           </a>
@@ -75,8 +77,9 @@ export default function PrivacyPage() {
           Questions: {EMAIL}.
         </p>
         <p className="text-sm">Last updated: November 6, 2026</p>
-      </main>
-      <Footer />
-    </div>
+          </div>
+        </Container>
+      </section>
+    </PageShell>
   );
 }

@@ -43,8 +43,10 @@ export default function PhotoFigure({
     alt: altText,
     fill: true,
     sizes,
-    priority,
-    loading: priority ? undefined : 'lazy',
+    // Next 16: `preload` replaces the deprecated `priority`. getImageProps only returns <img> props, so the
+    // hero image is loaded eagerly with fetchpriority=high (the <link rel=preload> needs <Image>).
+    loading: priority ? 'eager' : 'lazy',
+    fetchPriority: priority ? 'high' : undefined,
   });
   return (
     <figure className={`dd-figure ${bleed ? 'is-bleed' : ''} ${className}`.trim()}>

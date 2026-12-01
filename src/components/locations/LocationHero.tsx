@@ -1,9 +1,12 @@
-'use client';
-
-import { motion } from 'framer-motion';
+import './locations.css';
 import { LocationData, isVirginia } from '@/data/locations';
 import { LocationCopy } from '@/data/locationCopy';
-import { Phone, Mail, MapPin } from 'lucide-react';
+import type { LabPhotoCode } from '@/data/labPhotos';
+import PageHero from '@/components/ui/PageHero';
+import Button from '@/components/ui/Button';
+import PhotoFigure from '@/components/ui/PhotoFigure';
+import OfficeCard, { office } from '@/components/ui/OfficeCard';
+import { RatingLine } from '@/components/ui/Review';
 import { PHONE_TEL, telHref } from '@/lib/site';
 
 interface LocationHeroProps {
@@ -13,57 +16,65 @@ interface LocationHeroProps {
   formHref?: string;
 }
 
+// Hero photo for the Maryland and DC pages (real lab photos, manifest wording). Virginia pages never show
+// a lab photo: they get the Tysons office card instead.
+const HERO_PHOTO: Record<string, LabPhotoCode> = {
+  'columbia-md': 'P16',
+  'baltimore-md': 'P2',
+  'washington-dc': 'P11',
+  'rockville-md': 'P1',
+  'bethesda-md': 'P4',
+  'annapolis-md': 'P8',
+  'frederick-md': 'P3',
+  'potomac-md': 'P19',
+};
+
 export default function LocationHero({ location, copy, formHref = '/contact' }: LocationHeroProps) {
+  const va = isVirginia(location);
+  const phone = location.officePhone ?? location.phone;
+  const eyebrow = location.isHeadOffice
+    ? 'Head office laboratory'
+    : location.isTysonsOffice
+      ? 'Office · walk-ins Mon–Fri 9–5'
+      : copy.kind === 'service-area'
+        ? va
+          ? 'Service area — Tysons office'
+          : 'Service area — lab in Columbia, MD'
+        : undefined;
+  const photo = va ? undefined : HERO_PHOTO[location.slug];
+
   return (
-    <section data-track-position="hero" className="relative pt-24 pb-16 bg-[var(--color-primary-800)] overflow-hidden">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="max-w-4xl mx-auto text-center">
-          {location.isHeadOffice && (
-            <div className="inline-flex items-center px-4 py-2 bg-white/20 rounded-full text-white text-sm font-medium mb-6">
-              <MapPin className="h-4 w-4 mr-2" />
-              Head office laboratory
-            </div>
-          )}
-          {location.isTysonsOffice && (
-            <div className="inline-flex items-center px-4 py-2 bg-white/20 rounded-full text-white text-sm font-medium mb-6">
-              Office · walk-ins Mon–Fri 9–5
-            </div>
-          )}
-          {copy.kind === 'service-area' && (
-            <div className="inline-flex items-center px-4 py-2 bg-white/20 rounded-full text-white text-sm font-medium mb-6">
-              {isVirginia(location) ? 'Service area — Tysons office' : 'Service area — lab in Columbia, MD'}
-            </div>
-          )}
-
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight">
-            Data recovery in {location.fullName}
-          </h1>
-
-          <p className="text-lg md:text-xl text-white/95 mb-6 leading-relaxed max-w-3xl mx-auto">
-            {copy.directAnswer}
-          </p>
-          <p className="text-base text-white/85 mb-8 leading-relaxed max-w-3xl mx-auto">
-            {copy.heroDescription}
-          </p>
-
-          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-            <a
-              href={telHref(location.officePhone ?? location.phone) || PHONE_TEL}
-              className="inline-flex items-center px-8 py-4 bg-[var(--color-accent-700)] text-white font-semibold rounded-lg"
-            >
-              <Phone className="h-5 w-5 mr-3" />
-              Call {location.officePhone ?? location.phone}
-            </a>
-            <a
-              href={formHref}
-              className="inline-flex items-center px-8 py-4 bg-white/20 text-white font-semibold rounded-lg border border-white/30"
-            >
-              <Mail className="h-5 w-5 mr-3" />
-              Free evaluation
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
+    <PageHero
+      crumbs={[
+        { name: 'Locations', href: '/locations' },
+        { name: location.fullName, href: `/${location.slug}` },
+      ]}
+      eyebrow={eyebrow}
+      title={`Data recovery in ${location.fullName}`}
+      intro={
+        <>
+          <p className="dd-lead">{copy.directAnswer}</p>
+          <p className="loc-hero-sub">{copy.heroDescription}</p>
+        </>
+      }
+      actions={
+        <>
+          <Button href={formHref} size="lg">
+            Free evaluation
+          </Button>
+          <Button href={telHref(phone) || PHONE_TEL} variant="outline" size="lg" icon="phone">
+            Call {phone}
+          </Button>
+        </>
+      }
+      note={<RatingLine profile={va ? 'tysons' : 'columbia'} />}
+      aside={
+        va ? (
+          <OfficeCard data={office('tysons-va')} />
+        ) : photo ? (
+          <PhotoFigure code={photo} sizes="(min-width: 960px) 44vw, 100vw" aspect="4 / 3" priority />
+        ) : undefined
+      }
+    />
   );
 }

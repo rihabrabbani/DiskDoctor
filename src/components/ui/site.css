@@ -36,6 +36,28 @@
     --radius: 12px;
     --radius-lg: 16px;
 
+    /* The old site variables (globals.css), mapped onto the new palette inside .dd, so components that still
+       use them — e.g. the landing pages' LpPrepare on /thank-you, which isn't edited — follow the new look. */
+    --color-primary: var(--red);
+    --color-primary-hover: var(--red-hover);
+    --color-primary-50: var(--red-tint);
+    --color-accent: var(--red);
+    --color-accent-hover: var(--red-hover);
+    --color-background: var(--white);
+    --color-foreground: var(--ink);
+    --color-surface-100: var(--white);
+    --color-surface-200: var(--grey-bg);
+    --color-surface-300: var(--line);
+    --color-text-primary: var(--ink);
+    --color-text-secondary: var(--ink-2);
+    --color-text-tertiary: var(--muted);
+    --color-text-inverse: var(--white);
+    --color-border: var(--line);
+    --color-border-hover: var(--line-strong);
+    --shadow-sm: none;
+    --shadow-md: none;
+    --shadow-lg: none;
+
     color-scheme: light;
     background: var(--white);
     color: var(--ink);

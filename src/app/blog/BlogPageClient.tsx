@@ -1,11 +1,8 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { motion, Variants } from 'framer-motion';
 import Link from 'next/link';
 import Image from 'next/image';
-import Header from '@/components/layout/Header';
-import Footer from '@/components/layout/Footer';
 
 interface Blog {
   id: string;
@@ -17,43 +14,19 @@ interface Blog {
   tags: string[];
   category?: string;
   readingTime?: number;
-  featuredImage?: string | null;
-  image: {
-    url: string;
-    alt: string;
-    width: number;
-    height: number;
-  } | null;
+  image: { url: string; alt: string; width: number; height: number } | null;
   createdAt: string;
   updatedAt: string;
 }
 
-const containerVariants = {
-  hidden: {},
-  visible: {
-    transition: {
-      staggerChildren: 0.1
-    }
-  }
-};
+const formatDate = (dateString: string) =>
+  new Date(dateString).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 
-// Define cardVariants with proper typing
-const cardVariants: Variants = {
-  hidden: { opacity: 0, y: 30 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.6, ease: "easeInOut" }
-  }
-};
-
-export default function BlogPageClient({
-  initialBlogs,
-}: {
-  initialBlogs: Blog[];
-}) {
-  const [blogs] = useState<Blog[]>(initialBlogs);
+// The list renders on the server with every post (titles, excerpts, links in the HTML); the search box and
+// tag filter only hide rows on the client.
+export default function BlogPageClient({ initialBlogs }: { initialBlogs: Blog[] }) {
   const [searchTerm, setSearchTerm] = useState('');
+  const [selectedTag, setSelectedTag] = useState('');
 
   // /blog?search=… (the WebSite SearchAction): read on the client so /blog itself stays static.
   useEffect(() => {
@@ -61,164 +34,102 @@ export default function BlogPageClient({
     // eslint-disable-next-line react-hooks/set-state-in-effect
     if (q) setSearchTerm(q);
   }, []);
-  const [selectedTag, setSelectedTag] = useState('');
 
-  const filteredBlogs = blogs.filter(blog => {
-    const searchLower = searchTerm.toLowerCase();
-    const matchesSearch = blog.searchText.includes(searchLower);
-    const matchesTag = !selectedTag || blog.tags.includes(selectedTag);
-    return matchesSearch && matchesTag;
-  });
-
-  const allTags = [...new Set(blogs.flatMap(blog => blog.tags))];
-
-  const formatDate = (dateString: string) => {
-    return new Date(dateString).toLocaleDateString('en-US', {
-      year: 'numeric',
-      month: 'long',
-      day: 'numeric'
-    });
-  };
+  const searchLower = searchTerm.toLowerCase();
+  const filteredBlogs = initialBlogs.filter(
+    (blog) => blog.searchText.includes(searchLower) && (!selectedTag || blog.tags.includes(selectedTag)),
+  );
+  const allTags = [...new Set(initialBlogs.flatMap((blog) => blog.tags))];
+  const [first, ...rest] = filteredBlogs;
+  const filtering = Boolean(searchTerm || selectedTag);
 
   return (
-    <div className="min-h-screen bg-[var(--color-background)] text-[var(--color-foreground)]">
-      <Header />
+    <>
+      <div className="dd-blog-tools">
+        <label className="dd-field">
+          <span className="dd-sr">Search blogs</span>
+          <input type="search" placeholder="Search blogs..." value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} />
+        </label>
+        <label className="dd-field">
+          <span className="dd-sr">Filter by topic</span>
+          <select value={selectedTag} onChange={(e) => setSelectedTag(e.target.value)}>
+            <option value="">All Categories</option>
+            {allTags.map((tag) => (
+              <option key={tag} value={tag}>
+                {tag}
+              </option>
+            ))}
+          </select>
+        </label>
+      </div>
 
-      <main className="py-16 lg:py-24">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          {/* Header Section */}
-          <motion.div
-            className="text-center max-w-4xl mx-auto mb-16"
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-          >
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight mb-6 !text --color-text-primary">
-              Data Recovery <span className="text-[var(--color-primary)]">Blog</span>
-            </h1>
-            <p className="text-lg sm:text-xl text-[var(--color-text-secondary)] leading-relaxed">
-              Expert insights, recovery tips, and industry updates from our data recovery specialists.
-            </p>
-          </motion.div>
-
-          {/* Search and Filter Section */}
-          <motion.div
-            className="mb-12 max-w-4xl mx-auto"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-          >
-            <div className="flex flex-col sm:flex-row gap-4">
-              <div className="flex-1">
-                <input
-                  type="text"
-                  placeholder="Search blogs..."
-                  value={searchTerm}
-                  onChange={(e) => setSearchTerm(e.target.value)}
-                  className="w-full px-4 py-3 border border-[var(--color-border)] rounded-lg bg-[var(--color-surface-100)] text-[var(--color-text-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)] focus:border-transparent"
-                />
-              </div>
-              <div>
-                <select
-                  value={selectedTag}
-                  onChange={(e) => setSelectedTag(e.target.value)}
-                  className="px-4 py-3 border border-[var(--color-border)] rounded-lg bg-[var(--color-surface-100)] text-[var(--color-text-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)] focus:border-transparent"
-                >
-                  <option value="">All Categories</option>
-                  {allTags.map(tag => (
-                    <option key={tag} value={tag}>{tag}</option>
-                  ))}
-                </select>
-              </div>
-            </div>
-          </motion.div>
-
-          {/* Blog Grid */}
-          {filteredBlogs.length === 0 ? (
-            <motion.div
-              className="text-center py-16"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.6 }}
-            >
-              <div className="text-6xl mb-4">📝</div>
-              <h3 className="text-2xl font-semibold mb-2 text-[var(--color-text-primary)]">No blogs found</h3>
-              <p className="text-[var(--color-text-secondary)]">
-                {searchTerm || selectedTag ? 'Try adjusting your search criteria.' : 'Check back soon for new content!'}
-              </p>
-            </motion.div>
-          ) : (
-            <motion.div
-              className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
-              variants={containerVariants}
-              initial="hidden"
-              animate="visible"
-            >
-              {filteredBlogs.map((blog) => (
-                <motion.article
-                  key={blog.id}
-                  variants={cardVariants}
-                  whileHover={{ y: -5 }}
-                  className="bg-[var(--color-surface-100)] border border-[var(--color-border)] rounded-2xl overflow-hidden shadow-[var(--shadow-md)] hover:shadow-[var(--shadow-lg)] transition-all duration-300 group"
-                >
-                  {blog.image && (
-                    <div className="relative w-full overflow-hidden">
-                      <Image
-                        src={`${blog.image.url}`}
-                        alt={blog.title}
-                        width={0}
-                        height={0}
-                        sizes="100vw"
-                        style={{ width: '100%', height: 'auto' }}
-                        className="group-hover:scale-105 transition-transform duration-300"
-                      />
-                    </div>
-                  )}
-
-                  <div className="p-6">
-                    <div className="flex flex-wrap gap-2 mb-3">
-                      {blog.tags.slice(0, 2).map(tag => (
-                        <span
-                          key={tag}
-                          className="text-xs px-2 py-1 bg-[var(--color-primary-50)] text-[var(--color-primary)] rounded-full"
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-
-                    <h2 className="text-xl font-semibold mb-3 text-[var(--color-text-primary)] group-hover:text-[var(--color-primary)] transition-colors duration-300 line-clamp-2">
-                      {blog.title}
-                    </h2>
-
-                    <p className="text-[var(--color-text-secondary)] mb-4 line-clamp-3">
-                      {blog.excerpt}
-                    </p>
-
-                    <div className="flex items-center justify-between">
-                      <span className="text-sm text-[var(--color-text-tertiary)]">
-                        {formatDate(blog.createdAt)}
-                      </span>
-
-                      <Link
-                        href={`/blog/${blog.slug || blog.id}`}
-                        className="inline-flex items-center text-[var(--color-primary)] font-medium hover:underline"
-                      >
-                        Read More
-                        <svg className="ml-1 w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                        </svg>
-                      </Link>
-                    </div>
-                  </div>
-                </motion.article>
-              ))}
-            </motion.div>
-          )}
+      {filteredBlogs.length === 0 ? (
+        <div className="dd-blog-empty">
+          <h3 className="dd-h3">No blogs found</h3>
+          <p className="dd-muted mt-2">{filtering ? 'Try adjusting your search criteria.' : 'Check back soon for new content!'}</p>
         </div>
-      </main>
-
-      <Footer />
-    </div>
+      ) : (
+        <>
+          {first && !filtering && (
+            <article className="dd-blog-feature">
+              {first.image && (
+                <Link href={`/blog/${first.slug || first.id}`} tabIndex={-1} aria-hidden="true" className="dd-blog-feature-media">
+                  <Image src={first.image.url} alt="" fill sizes="(min-width: 960px) 50vw, 100vw" priority />
+                </Link>
+              )}
+              <div>
+                <p className="dd-blog-meta">
+                  <time dateTime={first.createdAt}>{formatDate(first.createdAt)}</time>
+                  {first.readingTime ? <span> · {first.readingTime} min read</span> : null}
+                </p>
+                <h2 className="dd-h2 mt-3">
+                  <Link href={`/blog/${first.slug || first.id}`}>{first.title}</Link>
+                </h2>
+                <p className="dd-lead mt-4">{first.excerpt}</p>
+                <ul className="dd-tags mt-5">
+                  {first.tags.slice(0, 2).map((tag) => (
+                    <li key={tag} className="dd-tag">
+                      {tag}
+                    </li>
+                  ))}
+                </ul>
+                <p className="mt-6">
+                  <Link href={`/blog/${first.slug || first.id}`} className="dd-link">
+                    Read More <span aria-hidden="true">→</span>
+                  </Link>
+                </p>
+              </div>
+            </article>
+          )}
+          <ul className="dd-list dd-blog-list">
+            {(filtering ? filteredBlogs : rest).map((blog) => (
+              <li key={blog.id}>
+                <article className="dd-blog-row">
+                  <p className="dd-blog-meta">
+                    <time dateTime={blog.createdAt}>{formatDate(blog.createdAt)}</time>
+                  </p>
+                  <div>
+                    <h2 className="dd-h3">
+                      <Link href={`/blog/${blog.slug || blog.id}`}>{blog.title}</Link>
+                    </h2>
+                    <p className="mt-2 dd-muted">{blog.excerpt}</p>
+                    <ul className="dd-tags mt-3">
+                      {blog.tags.slice(0, 2).map((tag) => (
+                        <li key={tag} className="dd-tag">
+                          {tag}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                  <Link href={`/blog/${blog.slug || blog.id}`} className="dd-link dd-blog-more">
+                    Read More <span aria-hidden="true">→</span>
+                  </Link>
+                </article>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+    </>
   );
 }

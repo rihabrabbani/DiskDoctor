@@ -1,11 +1,15 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import Header from '@/components/layout/Header';
-import Footer from '@/components/layout/Footer';
+import PageShell from '@/components/ui/PageShell';
+import PageHero from '@/components/ui/PageHero';
+import Section from '@/components/ui/Section';
+import Button, { ArrowLink } from '@/components/ui/Button';
+import PhotoFigure from '@/components/ui/PhotoFigure';
 import { allServices } from '@/data/allServices';
 import { coreServicePages } from '@/data/corePages';
 import { GONE_SERVICE_IDS } from '@/lib/gone';
 import { PHONE_TEL, SITE_URL } from '@/lib/site';
+import '@/components/services/services.css';
 
 export const metadata: Metadata = {
   title: 'Data Recovery Services',
@@ -63,64 +67,64 @@ const sections = [
   ...(ungrouped.length > 0 ? [{ title: 'More services', services: ungrouped }] : []),
 ].filter((section) => section.services.length > 0);
 
+// Guardrail 4: /services/hard-drive-recovery is linked prominently from this page's body (the first,
+// full-width entry, plus the link under the intro), and every service page is listed.
+const FEATURED = 'hard-drive-recovery';
+const featured = directory.find((service) => service.id === FEATURED);
+
 export default function ServicesIndexPage() {
   return (
-    <div className="min-h-screen bg-[var(--color-background)] text-[var(--color-foreground)]">
-      <Header />
+    <PageShell>
+      <PageHero
+        crumbs={[{ name: 'Services', href: '/services' }]}
+        title="Data recovery services"
+        intro={
+          <p className="dd-lead">
+            Every job is handled in our ISO 9001 certified Columbia, MD lab. Free evaluation, a fixed quote before any
+            paid work, and no data, no charge. Emergencies: call our 24/7 line, <a href={PHONE_TEL}>(410) 937-7332</a>.
+          </p>
+        }
+        actions={
+          <>
+            <Button href="/contact" size="lg">
+              Get a free evaluation
+            </Button>
+            <Button href={PHONE_TEL} variant="outline" size="lg" icon="phone">
+              (410) 937-7332
+            </Button>
+          </>
+        }
+        note={featured ? <ArrowLink href={`/services/${featured.id}`}>{featured.title}</ArrowLink> : undefined}
+        aside={<PhotoFigure code="P16" sizes="(min-width: 960px) 45vw, 100vw" aspect="4 / 3" priority />}
+      />
 
-      <main className="py-16 lg:py-24">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-5xl mx-auto">
-            <h1 className="text-4xl sm:text-5xl font-bold text-[var(--color-text-primary)] mb-4">
-              Data recovery services
-            </h1>
-            <p className="text-lg text-[var(--color-text-secondary)] max-w-3xl leading-relaxed mb-12">
-              Every job is handled in our ISO 9001 certified Columbia, MD lab. Free evaluation, a fixed quote
-              before any paid work, and no data, no charge. Emergencies: call our 24/7 line,{' '}
-              <a href={PHONE_TEL} className="text-[var(--color-primary)] font-semibold">
-                (410) 937-7332
-              </a>
-              .
-            </p>
-
-            <div className="space-y-12">
-              {sections.map((section) => (
-                <section key={section.title}>
-                  <h2 className="text-2xl font-bold text-[var(--color-text-primary)] mb-5">{section.title}</h2>
-                  <ul className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    {section.services.map((service) => (
-                      <li key={service.id}>
-                        <Link
-                          href={`/services/${service.id}`}
-                          className="block h-full bg-[var(--color-surface-100)] border border-[var(--color-border)] rounded-xl p-5 hover:border-[var(--color-primary-200)] hover:shadow-[var(--shadow-md)] transition-all"
-                        >
-                          <span className="block font-semibold text-[var(--color-text-primary)] mb-1">
-                            {service.title}
-                          </span>
-                          <span className="block text-sm text-[var(--color-text-secondary)] leading-relaxed line-clamp-3">
-                            {service.description}
-                          </span>
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </section>
-              ))}
-            </div>
-
-            <div className="mt-14 text-center" data-track-position="cta_band">
-              <Link
-                href="/contact"
-                className="inline-block px-8 py-4 bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)] text-white rounded-lg font-semibold transition-all"
-              >
-                Get a free evaluation
-              </Link>
-            </div>
-          </div>
+      <Section>
+        <div className="dd-hub-groups">
+          {sections.map((section) => (
+            <section key={section.title} className="dd-hub-group">
+              <h2>{section.title}</h2>
+              <ul className="dd-grid is-2 dd-hub-grid">
+                {section.services.map((service) => (
+                  <li key={service.id} className={service.id === FEATURED ? 'is-feature' : undefined}>
+                    <Link href={`/services/${service.id}`} className="dd-cell is-link">
+                      <span className="dd-hub-title">{service.title}</span>
+                      <span className="dd-hub-desc">{service.description}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))}
         </div>
-      </main>
+      </Section>
 
-      <Footer />
-    </div>
+      <section className="dd-cta" data-track-position="cta_band">
+        <div className="dd-container">
+          <Button href="/contact" size="lg">
+            Get a free evaluation
+          </Button>
+        </div>
+      </section>
+    </PageShell>
   );
 }

@@ -14,7 +14,7 @@
   `faq` (list of `{ q, a }`), `legacyId` (old MongoDB UUID, redirected to the slug).
 - A post with a future `publishDate` is a 404, not listed and not in the sitemap until that moment;
   `/blog`, `/blog/[id]`, `sitemap.ts` and `llms.txt` revalidate every 600 s, so it appears without a deploy.
-- Renamed slugs 301 via `src/data/blogSlugs.ts`; removed posts answer 410 via `src/lib/gone.ts`.
+- Redirects: all in `src/data/redirects.ts` (build fails on a missing target or a chain); removed posts answer 410 via `src/lib/gone.ts`.
 
 ## Developer workflows
 - Install/start: `npm install` then `npm run dev`.

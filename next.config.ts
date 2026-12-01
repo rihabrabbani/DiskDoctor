@@ -1,5 +1,10 @@
 import type { NextConfig } from "next";
-import { blogSlugRenames } from "./src/data/blogSlugs";
+import { REDIRECTS, activeRedirects } from "./src/data/redirects";
+import { GONE_PATHS } from "./src/lib/gone";
+import { checkRedirects } from "./scripts/check-redirects.mjs";
+
+// R1.9: fails the build if an active redirect points nowhere, at a 410 page, or chains.
+checkRedirects(REDIRECTS, { gonePaths: GONE_PATHS });
 
 const nextConfig: NextConfig = {
   // Another lockfile higher up (~/package-lock.json) made Turbopack pick the home folder as the workspace
@@ -99,20 +104,9 @@ const nextConfig: NextConfig = {
       },
     ];
   },
+  // R1.9: all redirects live in src/data/redirects.ts (active ones only).
   async redirects() {
-    return [
-      {
-        source: '/home',
-        destination: '/',
-        permanent: true,
-      },
-      // /services/mobile-device-recovery is gone (410, src/lib/gone.ts), not redirected.
-      ...Object.entries(blogSlugRenames).map(([oldSlug, newSlug]) => ({
-        source: `/blog/${oldSlug}`,
-        destination: `/blog/${newSlug}`,
-        statusCode: 301 as const,
-      })),
-    ];
+    return activeRedirects().map((r) => ({ source: r.source, destination: r.destination, statusCode: r.statusCode }));
   },
 };
 

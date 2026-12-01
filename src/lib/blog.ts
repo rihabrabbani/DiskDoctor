@@ -8,6 +8,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import matter from 'gray-matter';
 import { GONE_BLOG_SLUGS } from '@/lib/gone';
+import { redirectedPaths } from '@/data/redirects';
 
 export type BlogFaq = { q: string; a: string };
 
@@ -122,8 +123,14 @@ export function allPosts(): BlogPost[] {
 
 export const isLive = (post: BlogPost, now = Date.now()) => Date.parse(post.publishDate) <= now;
 
-/** Posts whose publishDate has passed, newest first. */
-export const livePosts = (now = Date.now()) => allPosts().filter((p) => isLive(p, now));
+/**
+ * Posts whose publishDate has passed, newest first. A post that an active redirect (src/data/redirects.ts)
+ * sends elsewhere is left out of the listing, the sitemap and llms.txt.
+ */
+export const livePosts = (now = Date.now()) => {
+  const redirected = redirectedPaths();
+  return allPosts().filter((p) => isLive(p, now) && !redirected.has(`/blog/${p.slug}`));
+};
 
 /** A live post by slug, or by its old MongoDB id (the caller redirects those to the slug). */
 export function getLivePost(slugOrId: string, now = Date.now()) {

@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { livePosts } from '@/lib/blog';
+import { allTopicPages } from '@/lib/content';
 
 // Lists the live blog posts (content/blog); a scheduled post is added within 10 minutes of its publishDate.
 export const revalidate = 600;
@@ -26,7 +27,12 @@ export function GET() {
   const posts = livePosts()
     .map((post) => `- [${post.title}](https://www.diskdoctorsamerica.com/blog/${post.slug})`)
     .join('\n');
-  return new NextResponse(`${body}\n## Blog posts\n\n${posts}\n`, {
+  // R1.7/R1.9: content pages appear here only once their file exists.
+  const topics = allTopicPages()
+    .map((page) => `- [${page.title}](https://www.diskdoctorsamerica.com${page.path})`)
+    .join('\n');
+  const guides = topics ? `\n## Guides and problem pages\n\n${topics}\n` : '';
+  return new NextResponse(`${body}\n## Blog posts\n\n${posts}\n${guides}`, {
     headers: {
       'Content-Type': 'text/plain; charset=utf-8',
       'Cache-Control': 'public, max-age=600',

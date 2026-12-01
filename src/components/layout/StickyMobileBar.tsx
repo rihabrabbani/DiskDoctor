@@ -1,16 +1,17 @@
 import Link from 'next/link';
-import { PHONE_DISPLAY, PHONE_TEL } from '@/lib/site';
+import { sitePhone } from '@/lib/site';
 import Icon from '@/components/ui/Icon';
 
 // Phones and small tablets: call and "Get a free quote" always in reach (R1.5). Rendered by the Footer,
 // so it is on every site page and never on the /lp pages (they have their own bar). The body keeps
 // padding at the bottom below lg (app/layout.tsx) so the bar never covers content.
-export default function StickyMobileBar() {
+export default function StickyMobileBar({ virginia = false }: { virginia?: boolean }) {
+  const phone = sitePhone(virginia);
   return (
     <div data-track-position="sticky_mobile" className="dd-sticky-bar">
-      <a href={PHONE_TEL} className="dd-btn dd-btn-outline">
+      <a href={phone.tel} className="dd-btn dd-btn-outline">
         <Icon name="phone" size={18} />
-        Call {PHONE_DISPLAY.replace('+1 ', '')}
+        Call {phone.display.replace('+1 ', '')}
       </a>
       <Link href="/contact" className="dd-btn dd-btn-primary">
         Get a free quote

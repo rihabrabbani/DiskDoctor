@@ -6,7 +6,7 @@ import { usePathname } from 'next/navigation';
 import logo from '@/../public/images/light_mode.png';
 import { serviceRoutes } from '@/data/navigation';
 import { locations } from '@/data/locations';
-import { EMAIL, PHONE_DISPLAY, PHONE_TEL, TYSONS_ADDRESS_LINE, isVirginiaPath, telHref } from '@/lib/site';
+import { EMAIL, TYSONS_ADDRESS_LINE, isVirginiaPath, sitePhone, telHref } from '@/lib/site';
 import { siteFont } from '@/components/ui/font';
 import StickyMobileBar from './StickyMobileBar';
 import '@/components/ui/site.css';
@@ -16,6 +16,7 @@ import '@/components/ui/site.css';
 // section 6), exactly as before. NAP comes from locations.ts / site.ts.
 export default function Footer() {
   const virginia = isVirginiaPath(usePathname());
+  const phone = sitePhone(virginia);
   const columbia = locations.find((l) => l.isHeadOffice)!;
   const tysons = locations.find((l) => l.isTysonsOffice)!;
   const offices = virginia ? [tysons] : [columbia, tysons];
@@ -68,7 +69,7 @@ export default function Footer() {
                 <h2>Contact</h2>
                 <ul>
                   <li>
-                    <a href={PHONE_TEL}>{PHONE_DISPLAY}</a>
+                    <a href={phone.tel}>{phone.display}</a>
                   </li>
                   <li>
                     <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
@@ -152,7 +153,7 @@ export default function Footer() {
         </div>
       </footer>
       <div className={`dd ${siteFont.variable}`}>
-        <StickyMobileBar />
+        <StickyMobileBar virginia={virginia} />
       </div>
     </>
   );

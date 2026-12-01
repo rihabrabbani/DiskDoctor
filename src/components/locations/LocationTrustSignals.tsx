@@ -85,7 +85,7 @@ export default function LocationTrustSignals({ location }: LocationTrustSignalsP
         <div>
           <h3 className="dd-h3">What Makes Us Different in {location.city}</h3>
           <ul className="dd-ticks">
-            {features.map((feature) => (
+            {features.map((f) => f.replace('(410) 937-7332', location.phone)).map((feature) => (
               <li key={feature}>
                 <Icon name="check" />
                 <span>{feature}</span>

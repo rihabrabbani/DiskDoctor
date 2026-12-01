@@ -4,6 +4,13 @@ export const SITE_URL_SLASH = 'https://www.diskdoctorsamerica.com/';
 
 export const PHONE_DISPLAY = '+1 (410) 937-7332';
 export const PHONE_TEL = 'tel:+14109377332';
+// R1-D6 (Abdul, 1 Dec): Virginia pages (isVirginiaPath) show the Tysons number everywhere: body copy, contact
+// blocks, header, sticky bar and footer. Shared pages keep (410). GTM has a Website call tag for each number.
+export const VA_PHONE_DISPLAY = '+1 (571) 202-8529';
+export const VA_PHONE_TEL = 'tel:+15712028529';
+/** The phone for a page: Tysons on Virginia pages, the main line everywhere else. */
+export const sitePhone = (virginia: boolean) =>
+  virginia ? { display: VA_PHONE_DISPLAY, tel: VA_PHONE_TEL } : { display: PHONE_DISPLAY, tel: PHONE_TEL };
 export const EMAIL = 'shah4268@msn.com';
 
 export const HUBSPOT_PORTAL_ID = '245521023';

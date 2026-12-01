@@ -7,7 +7,7 @@ import { usePathname } from 'next/navigation';
 import logo from '@/../public/images/light_mode.png';
 import { locations as allLocations } from '@/data/locations';
 import { headerServiceNav } from '@/data/navigation';
-import { EMAIL, PHONE_DISPLAY, PHONE_TEL, isVirginiaPath } from '@/lib/site';
+import { EMAIL, isVirginiaPath, sitePhone } from '@/lib/site';
 import Icon from '@/components/ui/Icon';
 import { siteFont } from '@/components/ui/font';
 import '@/components/ui/site.css';
@@ -24,6 +24,7 @@ const COMPANY = [
 export default function Header() {
   const pathname = usePathname();
   const virginia = isVirginiaPath(pathname);
+  const { display: PHONE_DISPLAY, tel: PHONE_TEL } = sitePhone(virginia);
   const [mobileOpen, setMobileOpen] = useState(false);
   const navRef = useRef<HTMLUListElement>(null);
 

@@ -99,7 +99,8 @@ export default function LocationsPage() {
                   <h3>{location.fullName}</h3>
                   <p>{locationCopy[location.slug]?.heroDescription}</p>
                 </div>
-                <span className="loc-area-phone">{location.phone}</span>
+                {/* R1-D6: a shared page, so the main line, even for the Virginia areas. */}
+                <span className="loc-area-phone">{PHONE_DISPLAY.replace('+1 ', '')}</span>
               </Link>
             </li>
           ))}

@@ -112,7 +112,7 @@ export const locationCopy: Record<string, LocationCopy> = {
       'Address: 8300 Boone Blvd Suite 513, Tysons, VA 22182. Parking is in the Boone Boulevard garage. McLean, Vienna, Falls Church, Dunn Loring, and Merrifield clients drop off here to save a trip.',
       'What happens after you drop off your drive: the device is logged, evaluated at no charge, and quoted before any paid work. You can collect recovered files in Tysons on a scheduled return or receive a shipped encrypted drive. Chain of custody is kept for business and legal jobs.',
       'Do not start a RAID rebuild on a Tysons-area NAS while you wait to drop it off. Power the array down. The second disk in a degraded RAID 5 often dies during the rebuild, which is the expensive case.',
-      'Urgent jobs do not have to wait for office hours. Call our 24/7 emergency line at (410) 937-7332 and we will work out the fastest way to start.',
+      'Urgent jobs do not have to wait for office hours. Call our 24/7 emergency line at (571) 202-8529 and we will work out the fastest way to start.',
       'How to reach the suite: 8300 Boone Blvd is the office tower next to the Tysons Corner corridor, not a mall inside Tysons I or II. Suite 513 is upstairs. Bring a photo ID if the building desk asks. Do not leave a drive with a receptionist who is not DiskDoctor staff. If you cannot get in, call (571) 202-8529 from the lobby.',
       'If you need to watch chain-of-custody paperwork signed, say so when you drop off; we can do that at drop-off and again at return.',
       'What to bring: the failed disk powered off, every RAID member, any passwords you will share, and a note with the OS and the folders that matter. Do not bring a running NAS that is still rebuilding. Power it down at the office before you drive.',
@@ -143,7 +143,7 @@ export const locationCopy: Record<string, LocationCopy> = {
       },
       {
         question: 'What are Tysons hours?',
-        answer: 'Monday to Friday, 9 am to 5 pm. For emergencies outside those hours, call our 24/7 line at (410) 937-7332.',
+        answer: 'Monday to Friday, 9 am to 5 pm. For emergencies outside those hours, call our 24/7 line at (571) 202-8529.',
       },
     ],
     relatedServiceIds: ['raid-recovery', 'file-recovery', 'mac-recovery', 'windows-recovery'],
@@ -384,9 +384,9 @@ export const locationCopy: Record<string, LocationCopy> = {
     kind: 'service-area',
     seoTitle: 'Data Recovery Alexandria VA | Tysons Office',
     seoDescription:
-      'Alexandria VA data recovery for hard drives, SSDs and RAID. Walk-in Tysons office Mon–Fri 9–5, or ship it to us free both ways. Call (410) 937-7332.',
+      'Alexandria VA data recovery for hard drives, SSDs and RAID. Walk-in Tysons office Mon–Fri 9–5, or ship it to us free both ways. Call (571) 202-8529.',
     directAnswer:
-      'Alexandria does not have a DiskDoctor storefront. Old Town, Del Ray and Eisenhower Valley clients walk in to our Tysons office, Monday to Friday, 9 to 5, or ship the drive to us free both ways. Free evaluation. Call (410) 937-7332.',
+      'Alexandria does not have a DiskDoctor storefront. Old Town, Del Ray and Eisenhower Valley clients walk in to our Tysons office, Monday to Friday, 9 to 5, or ship the drive to us free both ways. Free evaluation. Call (571) 202-8529.',
     heroDescription:
       'Hard drive, SSD and RAID recovery for Alexandria. Stop using a clicking drive. Do not rebuild a NAS.',
     paragraphs: [
@@ -415,9 +415,9 @@ export const locationCopy: Record<string, LocationCopy> = {
     kind: 'service-area',
     seoTitle: 'Data Recovery Arlington VA | Tysons Office',
     seoDescription:
-      'Arlington VA data recovery for RAID, SSDs and hard drives. Walk-in Tysons office Mon–Fri 9–5, or ship it to us free both ways. Call (410) 937-7332.',
+      'Arlington VA data recovery for RAID, SSDs and hard drives. Walk-in Tysons office Mon–Fri 9–5, or ship it to us free both ways. Call (571) 202-8529.',
     directAnswer:
-      'Arlington, Rosslyn, Ballston and Crystal City data recovery: walk in to our Tysons office Monday to Friday, 9 to 5, or ship the drive to us free both ways. No Arlington storefront. Free evaluation. Call (410) 937-7332. Power down failed RAID and clicking disks.',
+      'Arlington, Rosslyn, Ballston and Crystal City data recovery: walk in to our Tysons office Monday to Friday, 9 to 5, or ship the drive to us free both ways. No Arlington storefront. Free evaluation. Call (571) 202-8529. Power down failed RAID and clicking disks.',
     heroDescription:
       'Arlington-area hard drive, SSD and RAID recovery. Contractor and office media welcome, with chain-of-custody on request.',
     paragraphs: [
@@ -503,14 +503,14 @@ export const locationCopy: Record<string, LocationCopy> = {
     kind: 'service-area',
     seoTitle: 'Data Recovery McLean VA | Tysons Office',
     seoDescription:
-      'McLean VA data recovery via our Tysons office, walk-ins Mon–Fri 9–5, or ship it to us free both ways. Free evaluation. Call (410) 937-7332.',
+      'McLean VA data recovery via our Tysons office, walk-ins Mon–Fri 9–5, or ship it to us free both ways. Free evaluation. Call (571) 202-8529.',
     directAnswer:
       'McLean data recovery goes through our Tysons office (8300 Boone Blvd Suite 513). Walk in Monday to Friday, 9 to 5, or ship the drive to us free both ways. No McLean storefront.',
     heroDescription:
       'McLean and Langley clients can walk in to our Tysons office, Monday to Friday, 9 to 5. Recovery is careful imaging work.',
     paragraphs: [
       'McLean is minutes from the Tysons office. Walk in during office hours, Monday to Friday, 9 to 5.',
-      'From downtown McLean or Langley, Boone Blvd is a short drive. Walk in during office hours, or call (410) 937-7332 first if you have questions.',
+      'From downtown McLean or Langley, Boone Blvd is a short drive. Walk in during office hours, or call (571) 202-8529 first if you have questions.',
       'McLean household Fusion Drives and iMacs: the HDD side clicks while the SSD side still boots slowly. Do not run Disk Utility First Aid in a loop. Bring the machine or the pulled drives. We clone both parts of the pair.',
       'Professional offices along Chain Bridge and Old Dominion: BitLocker volumes and failing NVMe modules are routine. Bring the key. We return files on new media, not a “repaired” original you should trust as the only copy.',
     ],
@@ -533,9 +533,9 @@ export const locationCopy: Record<string, LocationCopy> = {
     kind: 'service-area',
     seoTitle: 'Data Recovery Great Falls VA | Tysons Office',
     seoDescription:
-      'Great Falls VA data recovery with our walk-in Tysons office (Mon–Fri 9–5), or ship it to us free both ways. Free evaluation. Call (410) 937-7332.',
+      'Great Falls VA data recovery with our walk-in Tysons office (Mon–Fri 9–5), or ship it to us free both ways. Free evaluation. Call (571) 202-8529.',
     directAnswer:
-      'Great Falls does not have a DiskDoctor office. Walk in to our Tysons office Monday to Friday, 9 to 5, or ship the drive to us free both ways. Free evaluation. Call (410) 937-7332.',
+      'Great Falls does not have a DiskDoctor office. Walk in to our Tysons office Monday to Friday, 9 to 5, or ship the drive to us free both ways. Free evaluation. Call (571) 202-8529.',
     heroDescription:
       'Great Falls and Reston-area recovery, with walk-ins at our Tysons office Monday to Friday, 9 to 5.',
     paragraphs: [
@@ -558,7 +558,7 @@ export const locationCopy: Record<string, LocationCopy> = {
       { question: 'Cost?', answer: 'Free evaluation. No data, no charge.' },
     ],
     relatedServiceIds: ['file-recovery', 'raid-recovery', 'mac-recovery', 'windows-recovery'],
-    relatedLocationSlugs: ['tysons-va', 'mclean-va', 'arlington-va', 'potomac-md'],
+    relatedLocationSlugs: ['tysons-va', 'mclean-va', 'arlington-va'],
   },
   'bethesda-md': {
     kind: 'service-area',

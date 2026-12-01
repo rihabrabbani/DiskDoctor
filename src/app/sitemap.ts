@@ -2,6 +2,7 @@ import { MetadataRoute } from 'next'
 import { allServices } from '@/data/allServices'
 import { coreServicePages, dataRecoveryCost, mailInDataRecovery } from '@/data/corePages'
 import { livePosts } from '@/lib/blog'
+import { allTopicPages } from '@/lib/content'
 import { GONE_SERVICE_IDS } from '@/lib/gone'
 import { NOINDEX_SERVICE_IDS } from '@/lib/noindex'
 import { locations } from '@/data/locations'
@@ -118,13 +119,22 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.7,
   }))
 
+  // R1.7 content pages (problem, brand, guide, state hub): only those with a file. <lastmod> is the file's
+  // `updated` (or `publishDate`) when it has one.
+  const topicPages = allTopicPages().map((page) => ({
+    url: `${baseUrl}${page.path}`,
+    lastModified: page.updated || page.publishDate ? new Date((page.updated || page.publishDate)!) : undefined,
+    changeFrequency: 'monthly' as const,
+    priority: page.type === 'guide' ? 0.7 : 0.8,
+  }))
+
   // /blog changes when a post goes live or is edited: its date is the newest post date.
   const postTimes = blogPages.map((entry) => new Date(entry.lastModified || NaN).getTime())
   const newestPost = Math.max(...postTimes.filter((t) => !Number.isNaN(t)))
   const blogIndex = staticPages.find((entry) => entry.url === `${baseUrl}/blog`)
   if (blogIndex && Number.isFinite(newestPost)) blogIndex.lastModified = new Date(newestPost).toISOString()
 
-  const merged = [...staticPages, ...servicePages, ...locationPages, ...blogPages]
+  const merged = [...staticPages, ...servicePages, ...locationPages, ...topicPages, ...blogPages]
   const deduped = new Map<string, MetadataRoute.Sitemap[number]>()
 
   for (const entry of merged) {

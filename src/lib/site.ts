@@ -48,7 +48,11 @@ export const VIRGINIA_CITY_SLUGS = ['tysons-va', 'mclean-va', 'arlington-va', 'a
 export function isVirginiaPath(pathname: string | null | undefined): boolean {
   if (!pathname) return false;
   if (pathname.startsWith('/lp/va/')) return true;
-  return VIRGINIA_CITY_SLUGS.includes(pathname.replace(/^\/|\/$/g, ''));
+  const path = pathname.replace(/^\/|\/$/g, '');
+  if (VIRGINIA_CITY_SLUGS.includes(path)) return true;
+  // R1.7: the Virginia state hub, and any future page whose last segment ends in "-va" (brief: "and any
+  // future -va page"). src/lib/content.ts only accepts region: va on such URLs.
+  return path === 'data-recovery-virginia' || /-va$/.test(path);
 }
 
 export const TYSONS_ADDRESS_LINE = '8300 Boone Blvd, Suite 513, Tysons, VA 22182';

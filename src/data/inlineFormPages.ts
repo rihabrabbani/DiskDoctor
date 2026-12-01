@@ -4,6 +4,10 @@
 export const INLINE_FORM_PAGES: Record<string, { variant: string; phone: string; tel: string; serviceState: string }> = {
   'columbia-md': { variant: 'md/site-columbia-md', phone: '(410) 937-7332', tel: 'tel:+14109377332', serviceState: 'Maryland' },
   'tysons-va': { variant: 'va/site-tysons-va', phone: '(571) 202-8529', tel: 'tel:+15712028529', serviceState: 'Virginia' },
+  // R1.7 content templates (problem, brand, guide and state pages: src/components/templates). Not a location
+  // slug: TopicTemplate picks one by region. Ads: new dd_lp_variant values once such pages go live.
+  'content-md': { variant: 'md/site-content', phone: '(410) 937-7332', tel: 'tel:+14109377332', serviceState: 'Maryland' },
+  'content-va': { variant: 'va/site-content', phone: '(571) 202-8529', tel: 'tel:+15712028529', serviceState: 'Virginia' },
 };
 
 /** Section id the page's free-evaluation buttons scroll to. */

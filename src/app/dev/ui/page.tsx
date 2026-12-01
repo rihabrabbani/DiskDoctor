@@ -181,6 +181,17 @@ export default function DevUiPage() {
         </div>
       </Section>
 
+      <Section>
+        <SectionHead eyebrow="R1.7" title="Content templates" intro="Each template rendered from its fixture in content/_fixtures." />
+        <ul className="dd-grid is-4">
+          {['problem', 'brand', 'guide', 'state'].map((t) => (
+            <li key={t} className="dd-cell">
+              <ArrowLink href={`/dev/ui/${t}`}>{t}</ArrowLink>
+            </li>
+          ))}
+        </ul>
+      </Section>
+
       <CtaBand title="Get a free quote" text={columbia.directAnswer} />
       <Container>
         <p className="dd-small dd-muted py-8">Dev only. 404 in production.</p>

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// R1.11 parity check: compares every URL in scripts/url-inventory.txt between the live site and a local
+// R1.11 parity check: compares every URL in scripts/url-inventory.txt (committed; docs/ is gitignored) between the live site and a local
 // build, and exits non-zero on any SEO regression.
 //
 //   npm run build && npm start                      # local build on :3000

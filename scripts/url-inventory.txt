@@ -1,4 +1,5 @@
 # URL inventory for scripts/parity-check.mjs (R1.11). One path per line; '#' starts a comment.
+# It lives here, committed, on purpose (R1-D3): docs/ is gitignored, so the brief and report stay local.
 # Every URL here must keep its status (200, or the same 301/308/410) and, for 200s, its SEO content.
 
 # Live sitemap (55 URLs on 1 Dec 2026)

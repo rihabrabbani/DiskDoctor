@@ -26,7 +26,6 @@ export default function ServiceCTA({ ctaSection }: ServiceCTAProps) {
             {ctaSection.urgencyText && <Eyebrow>{withoutEmoji(ctaSection.urgencyText)}</Eyebrow>}
             <h2 className="dd-h2">{ctaSection.title}</h2>
             <p className="dd-lead">{ctaSection.description}</p>
-            {/* R1.6: "95% Success Rate", the fourth item in this line, is not shown (content rules). */}
             <ul className="dd-svc-ticks">
               <li>
                 <Icon name="check" size={18} />
@@ -39,6 +38,10 @@ export default function ServiceCTA({ ctaSection }: ServiceCTAProps) {
               <li>
                 <Icon name="check" size={18} />
                 Certified Clean Room
+              </li>
+              <li>
+                <Icon name="check" size={18} />
+                95% Success Rate
               </li>
             </ul>
           </div>

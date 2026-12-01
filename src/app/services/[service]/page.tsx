@@ -160,8 +160,7 @@ export default async function ServicePage({ params }: ServicePageProps) {
         crumbSchema={false}
         title={serviceData.title}
         subtitle={serviceData.subtitle}
-        // R1.6 content rules: the visible intro drops "with 95% success rate" (the meta description is unchanged).
-        description={longform ? longform.paragraphs[0] : serviceData.description.replace(/ with 95% success rate\./, '.')}
+        description={longform ? longform.paragraphs[0] : serviceData.description}
         photo={{ code: HERO_PHOTO[serviceData.id] ?? 'P16' }}
         primaryButton={serviceData.ctaSection.primaryButton}
         secondaryButton={serviceData.ctaSection.secondaryButton}

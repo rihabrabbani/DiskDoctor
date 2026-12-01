@@ -39,8 +39,11 @@ export default function ContactPage() {
                 Tell us what failed and we&apos;ll give you a free evaluation and a fixed quote before any paid work. No data, no
                 charge. We reply within one business day; for emergencies call our 24/7 line, <a href={PHONE_TEL}>(410) 937-7332</a>.
               </p>
-              {/* R1.6: the "Success Rate 95%" tile is gone (content rules); the other two facts stay as text. */}
               <dl className="dd-facts mt-8">
+                <div>
+                  <dt>Success Rate</dt>
+                  <dd>95%</dd>
+                </div>
                 <div>
                   <dt>In Business Since</dt>
                   <dd>1991</dd>

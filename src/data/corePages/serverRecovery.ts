@@ -75,7 +75,7 @@ export const serverRecovery: CorePage = {
       paragraphs: [
         'A down server is a business outage. Call the 24/7 emergency line at (410) 937-7332 and tell us the RAID level if you know it, how many disks, which bays failed, whether a rebuild started, and whether the server held virtual machines. Form enquiries get a reply within one business day.',
         'Bring the disks to our Columbia lab at 10015 Old Columbia Rd, Suite B 215, Columbia, MD 21046, weekdays 8:30 a.m. to 5:00 p.m. You can also ship the disks to us free both ways. Pickup is available too; call or use the form for details.',
-        'Once all disks arrive, RAID and physical jobs usually take 3–7 days. The evaluation is free. You get a fixed quote before any paid work, and if we can’t recover the data you need, you don’t pay the recovery fee. Over 15,000 cases recovered.',
+        'Once all disks arrive, RAID and physical jobs usually take 3–7 days. The evaluation is free. You get a fixed quote before any paid work, and if we can’t recover the data you need, you don’t pay the recovery fee. Over 15,000 cases recovered, with a 95% success rate.',
       ],
       link: { href: '/data-recovery-cost', label: 'What affects the cost' },
     },

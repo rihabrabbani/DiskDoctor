@@ -150,15 +150,15 @@ export async function generateMetadata({ params }: BlogPostProps): Promise<Metad
 const formatDate = (iso: string) =>
   new Date(iso).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 
-// The two in-article boxes the old template showed. R1.6: the "95% success rate" claim is removed from the
-// first (content rules); the rest of their copy is unchanged.
+// The two in-article boxes the old template showed, with their copy unchanged.
 function ArticleCta() {
   return (
     <aside className="dd-post-cta" data-track-position="cta_band">
       <p className="dd-eyebrow">24/7: (410) 937-7332</p>
       <h3 className="dd-h3">Need Professional Data Recovery?</h3>
       <p>
-        Don&apos;t risk permanent data loss. Our ISO 9001 certified lab recovers critical data from failed{' '}
+        Don&apos;t risk permanent data loss. Our ISO 9001 certified lab has a 95% success rate recovering critical data from
+        failed{' '}
         <Link href="/services/hard-drive-recovery">hard drives</Link>, <Link href="/services/ssd-recovery">SSDs</Link> and{' '}
         <Link href="/services/raid-recovery">RAID arrays</Link>.
       </p>

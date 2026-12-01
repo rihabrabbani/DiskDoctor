@@ -26,6 +26,11 @@ const trustSignals = [
     description: 'Open-drive work is done in a controlled lab, not on a shop counter',
     highlight: 'Lab',
   },
+  {
+    title: '95% Success Rate',
+    description: 'Industry-leading recovery success rate',
+    highlight: '95%',
+  },
 ];
 
 // Virginia pages (and the Tysons office page) never say where the recovery is done.

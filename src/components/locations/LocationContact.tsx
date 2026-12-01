@@ -111,10 +111,9 @@ export default function LocationContact({ location, formHref }: LocationContactP
         <Container>
           <div className="loc-band is-end">
             <div>
-              {/* R1.6: "Don't wait!" lost its exclamation mark (design rules); the words are unchanged. */}
               <h3 className="dd-h2">Emergency Data Recovery in {location.city}?</h3>
               <p className="dd-lead">
-                Don&apos;t wait. The sooner you contact us, the better your chances of successful data recovery.
+                Don&apos;t wait! The sooner you contact us, the better your chances of successful data recovery.
               </p>
             </div>
             <Button href={telHref(location.phone)} variant="ink" size="lg" icon="phone">

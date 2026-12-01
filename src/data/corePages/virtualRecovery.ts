@@ -66,7 +66,7 @@ export const virtualRecovery: CorePage = {
       heading: 'Turnaround, cost and contact',
       paragraphs: [
         'Logical jobs, like a deleted VM or a damaged virtual disk on healthy drives, usually take 24–48 hours. Physical and RAID jobs, like failed disks under the datastore, usually take 3–7 days once all disks arrive.',
-        'The evaluation is free. You get a fixed quote before any paid work, and if we can’t recover the data you need, you don’t pay the recovery fee. We have been recovering data since 1991, with 15,000+ cases recovered.',
+        'The evaluation is free. You get a fixed quote before any paid work, and if we can’t recover the data you need, you don’t pay the recovery fee. We have been recovering data since 1991, with 15,000+ cases recovered and a 95% success rate.',
         'Call the 24/7 emergency line at (410) 937-7332, bring the disks to our Columbia lab at 10015 Old Columbia Rd, Suite B 215, Columbia, MD 21046, or ship them to us free both ways. Form enquiries get a reply within one business day.',
       ],
       link: { href: '/data-recovery-cost', label: 'What affects the cost' },

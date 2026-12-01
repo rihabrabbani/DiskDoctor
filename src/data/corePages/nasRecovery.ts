@@ -77,7 +77,7 @@ export const nasRecovery: CorePage = {
       ],
       closing: [
         'RAID and NAS jobs usually take 3–7 days after all disks arrive.',
-        'Evaluation is free. You get a fixed quote before any paid work. No data, no charge: if we can’t recover the files you need, you don’t pay a recovery fee. DiskDoctor has been recovering data since 1991, with more than 15,000 cases recovered and an ISO 9001 certified lab.',
+        'Evaluation is free. You get a fixed quote before any paid work. No data, no charge: if we can’t recover the files you need, you don’t pay a recovery fee. DiskDoctor has been recovering data since 1991, with more than 15,000 cases recovered, a 95% success rate and an ISO 9001 certified lab.',
       ],
       link: { href: '/data-recovery-cost', label: 'What affects the cost' },
     },

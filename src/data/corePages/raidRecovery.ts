@@ -84,7 +84,7 @@ export const raidRecovery: CorePage = {
     {
       heading: 'Why businesses send arrays to our lab',
       bullets: [
-        'Recovering data since 1991, with 15,000+ cases.',
+        'Recovering data since 1991, with 15,000+ cases and a 95% success rate.',
         'ISO 9001 certified lab with a clean room for physical work on failed members.',
         'Written chain-of-custody on request for medical, legal and enterprise arrays.',
       ],

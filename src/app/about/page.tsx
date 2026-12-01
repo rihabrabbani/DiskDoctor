@@ -27,11 +27,10 @@ export default function AboutPage() {
         title="About DiskDoctor Data Recovery"
         wideTitle
         intro={
-          // R1.6: "and a 95% success rate" removed (content rules: no success rates).
           <p className="dd-lead">
             This website is the Columbia, Maryland and Tysons, Virginia operation at {COLUMBIA_ADDRESS}. We recover failed hard
-            drives, SSDs, RAID arrays, NAS units and servers. The laboratory has been doing that work since 1991: 35+ years and
-            15,000+ cases recovered.
+            drives, SSDs, RAID arrays, NAS units and servers. The laboratory has been doing that work since 1991: 35+ years,
+            15,000+ cases recovered and a 95% success rate.
           </p>
         }
         note={<RatingLine />}

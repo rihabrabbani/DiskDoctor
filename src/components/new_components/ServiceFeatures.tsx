@@ -62,13 +62,12 @@ export default function ServiceFeatures({ features, benefits, detailedFeatures, 
                   <li key={benefit.title}>
                     <div className="dd-svc-item-head">
                       <h4>{benefit.title}</h4>
-                      {/* R1.6 content rules: no success rates or other percentage claims (allServices.ts metrics). */}
-                      {!/\d\s?%/.test(benefit.metric) && <span className="dd-tag">{benefit.metric}</span>}
+                      <span className="dd-tag">{benefit.metric}</span>
                     </div>
                     <p>{benefit.description}</p>
                   </li>
                 ))
-              : benefits.filter((benefit) => !/\d\s?%/.test(benefit)).map((benefit) => (
+              : benefits.map((benefit) => (
                   <li key={benefit}>
                     <p className="dd-svc-plain">{benefit}</p>
                   </li>

@@ -61,8 +61,11 @@ export default function ServiceHero({
         <>
           <p className="dd-svc-subtitle">{subtitle}</p>
           <p className="dd-lead">{description}</p>
-          {/* R1.6: the "95% Success Rate" item that stood first in this line is not shown (content rules). */}
           <ul className="dd-svc-ticks">
+            <li>
+              <Icon name="check" size={18} />
+              95% Success Rate
+            </li>
             <li>
               <Icon name="check" size={18} />
               <a href={PHONE_TEL}>24/7: {PHONE_DISPLAY}</a>

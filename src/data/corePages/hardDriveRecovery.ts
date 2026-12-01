@@ -50,7 +50,7 @@ export const hardDriveRecovery: CorePage = {
       heading: 'What we do with your drive',
       paragraphs: [
         'Our hard drive data recovery services follow the same order on every job, whether it’s a deleted folder or a drive with failed heads. We work from a copy, not from the original.',
-        'All recovery work happens at our ISO 9001 certified lab in Columbia, MD. We’ve been recovering data since 1991, with 15,000+ cases recovered.',
+        'All recovery work happens at our ISO 9001 certified lab in Columbia, MD. We’ve been recovering data since 1991, with 15,000+ cases recovered and a 95% success rate.',
       ],
       bullets: [
         'Diagnosis. We identify the drive, check the board, heads and motor, and work out whether the fault is physical, firmware or logical. The evaluation is free.',

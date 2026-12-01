@@ -1,6 +1,7 @@
 import './locations.css';
 import { LocationData } from '@/data/locations';
-import HubspotContactForm from '@/components/contact/HubspotContactForm';
+import SiteLeadForm from '@/components/forms/SiteLeadForm';
+import { isVirginia } from '@/data/locations';
 import { Container } from '@/components/ui/Section';
 import { SectionHead } from '@/components/ui/Heading';
 import Button from '@/components/ui/Button';
@@ -96,7 +97,7 @@ export default function LocationContact({ location, formHref }: LocationContactP
                 </>
               ) : (
                 <>
-                  <HubspotContactForm />
+                  <SiteLeadForm headingLevel={3} va={isVirginia(location)} />
                   <p className="dd-small dd-muted">We reply within one business day. Emergencies: call our 24/7 line.</p>
                 </>
               )}

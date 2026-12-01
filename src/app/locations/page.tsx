@@ -3,7 +3,7 @@ import Link from 'next/link';
 import '@/components/locations/locations.css';
 import { locations } from '@/data/locations';
 import { locationCopy } from '@/data/locationCopy';
-import HubspotContactForm from '@/components/contact/HubspotContactForm';
+import SiteLeadForm from '@/components/forms/SiteLeadForm';
 import PageShell from '@/components/ui/PageShell';
 import PageHero from '@/components/ui/PageHero';
 import Section from '@/components/ui/Section';
@@ -116,8 +116,8 @@ export default function LocationsPage() {
               </Button>
             </div>
           </div>
-          <div data-track-position="form_intro" className="dd-form-card loc-contact-form">
-            <HubspotContactForm />
+          <div data-track-position="form_intro" className="loc-contact-form">
+            <SiteLeadForm />
           </div>
         </div>
       </Section>

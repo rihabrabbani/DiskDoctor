@@ -1,0 +1,35 @@
+/* R1.12 SiteLeadForm. Scoped to .dd, components layer, like src/components/ui/site.css. */
+@layer components {
+  .dd-sf { display: flex; flex-direction: column; gap: 18px; padding: clamp(20px, 3vw, 28px); border: 1px solid var(--line-strong); border-radius: 18px; background: #fff; font-size: 16px; scroll-margin-top: 110px; }
+  .dd-sf-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+  .dd-sf-head h2, .dd-sf-head h3 { font-size: 22px; line-height: 1.25; letter-spacing: -0.01em; }
+  .dd-sf-step { font-size: 13px; color: var(--muted); white-space: nowrap; }
+  .dd-sf-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: -8px; }
+  .dd-sf-bar span { height: 4px; border-radius: 4px; background: var(--line); }
+  .dd-sf-bar span.is-on { background: var(--red); }
+  .dd-sf-group { margin: 0; padding: 0; border: 0; min-width: 0; }
+  .dd-sf-group legend { margin-bottom: 10px; padding: 0; font-weight: 600; }
+  .dd-sf-hint { font-weight: 400; color: var(--muted); }
+  .dd-sf-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  @media (max-width: 420px) { .dd-sf-options { grid-template-columns: minmax(0, 1fr); } }
+  .dd-sf-option, .dd-sf-chip { position: relative; display: flex; cursor: pointer; }
+  .dd-sf-option input, .dd-sf-chip input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .dd-sf-option span { display: flex; align-items: center; width: 100%; min-height: 52px; padding: 10px 12px; border: 1px solid var(--line-strong); border-radius: 10px; font-weight: 600; font-size: 15px; line-height: 1.25; }
+  .dd-sf-option input:checked + span { border: 2px solid var(--red); padding: 9px 11px; background: var(--red-tint); }
+  .dd-sf-option input:focus-visible + span, .dd-sf-chip input:focus-visible + span { outline: 3px solid #2563eb; outline-offset: 2px; }
+  .dd-sf-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .dd-sf-chip span { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border: 1px solid var(--line-strong); border-radius: 999px; font-size: 14px; font-weight: 500; }
+  .dd-sf-chip input:checked + span { border-color: var(--ink); background: var(--ink); color: #fff; }
+  .dd-sf-grid { display: grid; gap: 14px; }
+  @media (min-width: 480px) { .dd-sf-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .dd-sf-field { display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; }
+  .dd-sf-field input, .dd-sf-field select, .dd-sf-field textarea { width: 100%; min-height: 48px; padding: 0 12px; border: 1px solid var(--line-strong); border-radius: 10px; background: #fff; color: var(--ink); font: inherit; font-size: 16px; font-weight: 400; }
+  .dd-sf-field textarea { min-height: 96px; padding: 10px 12px; resize: vertical; }
+  .dd-sf-field [aria-invalid='true'] { border: 2px solid var(--red); }
+  .dd-sf-err { margin: 0; font-size: 13px; font-weight: 600; color: var(--red-dark); }
+  .dd-sf-summary { margin: -4px 0 0; padding: 10px 12px; border-radius: 10px; background: var(--grey-bg); font-size: 14px; color: var(--ink-2); }
+  .dd .dd-sf-link { padding: 0; border: 0; background: none; color: var(--ink); font: inherit; font-weight: 600; text-decoration: underline; cursor: pointer; }
+  .dd-sf-foot { margin: 0; font-size: 14px; color: var(--muted); }
+  .dd .dd-sf-foot a, .dd .dd-sf-err a { color: var(--ink); font-weight: 600; }
+  .dd-sf .dd-btn[disabled] { opacity: .7; cursor: progress; }
+}

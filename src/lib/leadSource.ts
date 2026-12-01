@@ -1,6 +1,7 @@
 // First-touch lead source for the main HubSpot form when GTM is blocked (dev brief 9 Nov 2026, item 1).
-// Site code saves the first touch in sessionStorage `dd_fb`; HubspotContactForm fills the dd_ fields
-// from it only if GTM did not (window.__ddHsFill). No cookies, no third-party calls.
+// Site code saves the first touch in sessionStorage `dd_fb`. SiteLeadForm (R1.12) sends these dd_ fields
+// with every contact-form lead (the old HubSpot embed used them only if GTM did not). No cookies, no
+// third-party calls.
 // The landing-page form (LpForm, form cfcbdbd3) has its own fallback and does not use this.
 
 export const FB_KEY = 'dd_fb';

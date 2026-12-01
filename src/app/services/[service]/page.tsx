@@ -9,7 +9,7 @@ import ServiceFeatures from '@/components/new_components/ServiceFeatures';
 import ServiceProcess from '@/components/new_components/ServiceProcess';
 import ServiceCTA from '@/components/new_components/ServiceCTA';
 import ServiceFAQ from '@/components/new_components/ServiceFAQ';
-import HubspotContactForm from '@/components/contact/HubspotContactForm';
+import SiteLeadForm from '@/components/forms/SiteLeadForm';
 import { serviceSchema, breadcrumbSchema, faqSchema } from '@/lib/structuredData';
 import { coreServicePages, getCoreServicePage } from '@/data/corePages';
 import CorePageLayout from '@/components/corePage/CorePageLayout';
@@ -209,9 +209,7 @@ export default async function ServicePage({ params }: ServicePageProps) {
               <Link href="/mail-in-data-recovery">Shipping to our lab and back is free.</Link>
             </p>
           </div>
-          <div className="dd-form-card p-5 sm:p-8">
-            <HubspotContactForm />
-          </div>
+          <SiteLeadForm />
         </div>
       </Section>
 

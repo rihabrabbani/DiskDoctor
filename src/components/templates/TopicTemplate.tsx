@@ -12,7 +12,7 @@ import Diagram from '@/components/ui/Diagram';
 import PhotoFigure from '@/components/ui/PhotoFigure';
 import CtaBand from '@/components/ui/CtaBand';
 import { ReviewCard, fromReviewCase, fromTestimonial, trustReview, type Review } from '@/components/ui/Review';
-import ContentLeadForm from './ContentLeadForm';
+import SiteLeadForm from '@/components/forms/SiteLeadForm';
 import { DIAGRAMS } from '@/components/diagrams';
 import { renderMdx } from '@/lib/mdx';
 import { isReviewCaseId, type TopicPage } from '@/lib/content';
@@ -113,9 +113,8 @@ function schema(page: TopicPage) {
 
 export default async function TopicTemplate({ page, pages = [] }: { page: TopicPage; pages?: TopicPage[] }) {
   const va = page.region === 'va';
-  const form = va ? INLINE_FORM_PAGES['content-va'] : INLINE_FORM_PAGES['content-md'];
-  const phone = va ? form.phone : PHONE_DISPLAY;
-  const tel = va ? form.tel : PHONE_TEL;
+  const phone = va ? INLINE_FORM_PAGES['tysons-va'].phone : PHONE_DISPLAY;
+  const tel = va ? INLINE_FORM_PAGES['tysons-va'].tel : PHONE_TEL;
   const parent = parentOf(page);
   const crumbs: Crumb[] = page.type === 'guide' ? [{ name: page.title, href: page.path }] : [parent, { name: page.title, href: page.path }];
   const rv = review(page.review);
@@ -149,7 +148,11 @@ export default async function TopicTemplate({ page, pages = [] }: { page: TopicP
           </Button>
         }
         note={rv ? <div className="mt-4" style={{ maxWidth: 620 }}><ReviewCard review={rv} /></div> : undefined}
-        aside={<ContentLeadForm variant={form.variant} phone={form.phone} tel={form.tel} serviceState={form.serviceState} />}
+        aside={
+          <div id="free-evaluation">
+            <SiteLeadForm phone={phone} tel={tel} va={va} />
+          </div>
+        }
       />
 
       {page.stop.length > 0 && (

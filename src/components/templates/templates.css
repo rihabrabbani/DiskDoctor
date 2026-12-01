@@ -1,4 +1,0 @@
-/* R1.7 content templates. The LP form embed: lp.css styles the card; these undo the full-page parts of its
-   .lp wrapper so it sits in a site section (same rules as the inline form on /columbia-md and /tysons-va). */
-.lp.lp-embed.dd-topic-form { min-height: 0; background: transparent; font-family: inherit; overflow-x: visible; scroll-margin-top: 96px; }
-.dd-topic-form .lp-form { max-width: none; }

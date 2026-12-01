@@ -10,7 +10,7 @@ import { ReviewCard, ReviewGrid, fromReviewCase } from '@/components/ui/Review';
 import ServiceHero, { type ServiceHeroPhoto } from '@/components/new_components/ServiceHero';
 import ServiceFAQ from '@/components/new_components/ServiceFAQ';
 import ScenarioCard from '@/components/scenarios/ScenarioCard';
-import HubspotContactForm from '@/components/contact/HubspotContactForm';
+import SiteLeadForm from '@/components/forms/SiteLeadForm';
 import type { CorePage, CorePageSection } from '@/data/corePages/types';
 import { LAB_PHOTOS, type LabPhotoCode } from '@/data/labPhotos';
 import { reviewCases } from '@/data/reviewCases';
@@ -172,9 +172,7 @@ export default function CorePageLayout({ page }: { page: CorePage }) {
             data, no charge.
           </p>
         </div>
-        <div className="dd-form-card p-5 sm:p-8">
-          <HubspotContactForm />
-        </div>
+        <SiteLeadForm />
       </div>
     </Section>
   ));

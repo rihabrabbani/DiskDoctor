@@ -32,4 +32,11 @@
   .dd-sf-foot { margin: 0; font-size: 14px; color: var(--muted); }
   .dd .dd-sf-foot a, .dd .dd-sf-err a { color: var(--ink); font-weight: 600; }
   .dd-sf .dd-btn[disabled] { opacity: .7; cursor: progress; }
+  /* QA mobile sweep, check G: 44px tap targets on phones and tablets for the "what happened" chips and the
+     "Change" button. Not on the homepage form (#evaluation): / is the Brand ads landing page and waits for Ads.
+     The Change button grows to 44px tall with negative margins, so the summary line keeps its height. */
+  @media (max-width: 1023px) {
+    .dd-sf-chip:not(#evaluation *) span { min-height: 44px; }
+    .dd .dd-sf-link:not(#evaluation *) { display: inline-flex; align-items: center; min-height: 44px; margin: -11px 0; vertical-align: middle; }
+  }
 }

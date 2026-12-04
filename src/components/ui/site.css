@@ -258,6 +258,10 @@
   /* Sticks only where .dd-split has two columns (one column below 960px, so a pinned column would sit on top of
      the content scrolling under it), and only on screens tall enough to show all of it: /contact's column is up to
      664px, so it needs 104 + 664 = 768px; 780px leaves a little slack (QA mobile brief §1). */
+  /* QA mobile sweep, check C: one column below 960px that never grows past its container (form step 2 widened
+     the column to 329px on a 288px row at 320px, pushing the page sideways on location pages and /locations).
+     Not on the homepage (report-only for Ads). */
+  @media (max-width: 959px) { html:not(:has(#evaluation)) .dd-split { grid-template-columns: minmax(0, 1fr); } }
   .dd-sticky { position: static; }
   @media (min-width: 960px) and (min-height: 780px) { .dd-sticky { position: sticky; top: 104px; } }
   .dd-list { list-style: none; border-top: 1px solid var(--line); }

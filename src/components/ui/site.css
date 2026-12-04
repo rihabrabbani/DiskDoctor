@@ -255,7 +255,11 @@
   /* Lists, cards and splits used by templates */
   .dd-split { display: grid; gap: clamp(32px, 5vw, 72px); align-items: start; }
   @media (min-width: 960px) { .dd-split { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .dd-split.is-wide-left { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); } .dd-split.is-wide-right { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); } }
-  .dd-sticky { position: sticky; top: 104px; }
+  /* Sticks only where .dd-split has two columns (one column below 960px, so a pinned column would sit on top of
+     the content scrolling under it), and only on screens tall enough to show all of it: /contact's column is up to
+     664px, so it needs 104 + 664 = 768px; 780px leaves a little slack (QA mobile brief §1). */
+  .dd-sticky { position: static; }
+  @media (min-width: 960px) and (min-height: 780px) { .dd-sticky { position: sticky; top: 104px; } }
   .dd-list { list-style: none; border-top: 1px solid var(--line); }
   .dd-list > li { padding: 20px 0; border-bottom: 1px solid var(--line); }
   .dd-list h3 { font-size: 19px; }
@@ -359,6 +363,21 @@
   .dd-sticky-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 8px var(--gutter) calc(8px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: #fff; }
   .dd-sticky-bar .dd-btn { min-height: 48px; padding: 0 10px; font-size: 15px; }
   @media (min-width: 1024px) { .dd-sticky-bar { display: none; } }
+
+  /* QA mobile sweep, check C (page wider than the screen, WebKit and Chromium):
+     - under 360px the header row (logo, phone icon, "Get a free quote", menu) needs 320px of a 288px row;
+     - under 375px the two bottom-bar buttons need up to 362px, so they may wrap onto two lines.
+     Not on the homepage (html:has(#evaluation), the only page with that id): / is the Brand ads landing page and
+     changes there wait for Ads (same fix, minus the guard). */
+  @media (max-width: 359px) {
+    html:not(:has(#evaluation)) .dd-nav { gap: 8px; }
+    html:not(:has(#evaluation)) .dd-logo img { height: 34px; }
+    html:not(:has(#evaluation)) .dd-header .dd-btn.is-sm { padding: 0 8px; font-size: 13px; }
+  }
+  @media (max-width: 374px) {
+    html:not(:has(#evaluation)) .dd-sticky-bar { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    html:not(:has(#evaluation)) .dd-sticky-bar .dd-btn { padding: 0 8px; line-height: 1.15; text-align: center; white-space: normal; }
+  }
 
   /* Inline form (LpForm) next to copy */
   .dd-form-card { border: 1px solid var(--line-strong); border-radius: 18px; background: #fff; }

@@ -141,6 +141,12 @@ export default function Header() {
               </details>
             </li>
             <li>
+              <Link href="/free-pickup-and-return" aria-current={isCurrent('/free-pickup-and-return')}>
+                <Icon name="truck" size={18} />
+                Free pickup
+              </Link>
+            </li>
+            <li>
               <Link href="/data-recovery-cost" aria-current={isCurrent('/data-recovery-cost')}>
                 Cost
               </Link>
@@ -223,6 +229,7 @@ export default function Header() {
               </li>
             </ul>
           </details>
+          <Link href="/free-pickup-and-return">Free pickup &amp; return</Link>
           <Link href="/data-recovery-cost">Cost</Link>
           <Link href="/mail-in-data-recovery">Ship your drive</Link>
           {COMPANY.map((c) => (

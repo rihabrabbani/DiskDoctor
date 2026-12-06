@@ -106,7 +106,7 @@ export default async function LocationPage({ params }: LocationPageProps) {
       <LocationHero location={location} copy={copy} formHref={formHref} />
       {formHref && <LocationLeadForm slug={location.slug} />}
       <LocationUniqueContent location={location} copy={copy} />
-      <LocationPickup phone={phone} />
+      <LocationPickup phone={phone} va={isVirginia(location)} />
       <LocationServices location={location} serviceIds={copy.relatedServiceIds} />
       <LocationTrustSignals location={location} />
       <LocationTestimonials location={location} reviews={copy.reviews} />

@@ -35,14 +35,30 @@ function heroPhoto(page: CorePage): ServiceHeroPhoto {
     : { src: page.heroImage, alt: page.heroImageAlt || page.h1, position: page.heroImagePosition };
 }
 
+// Part B: a paragraph or bullet may carry inline links as [label](/path). Text without them renders as before.
+function rich(text: string): ReactNode {
+  const parts = text.split(/(\[[^\]]+\]\([^)\s]+\))/g);
+  if (parts.length === 1) return text;
+  return parts.map((part, i) => {
+    const m = part.match(/^\[([^\]]+)\]\(([^)\s]+)\)$/);
+    return m ? (
+      <Link key={i} href={m[2]}>
+        {m[1]}
+      </Link>
+    ) : (
+      part
+    );
+  });
+}
+
 function SectionBody({ section }: { section: CorePageSection }) {
   return (
     <div className="dd-prose">
-      {section.paragraphs?.map((paragraph) => <p key={paragraph.slice(0, 40)}>{paragraph}</p>)}
+      {section.paragraphs?.map((paragraph) => <p key={paragraph.slice(0, 40)}>{rich(paragraph)}</p>)}
       {section.bullets && section.bullets.length > 0 && (
         <ul>
           {section.bullets.map((bullet) => (
-            <li key={bullet.slice(0, 40)}>{bullet}</li>
+            <li key={bullet.slice(0, 40)}>{rich(bullet)}</li>
           ))}
         </ul>
       )}
@@ -76,7 +92,7 @@ function SectionBody({ section }: { section: CorePageSection }) {
           </table>
         </div>
       )}
-      {section.closing?.map((paragraph) => <p key={paragraph.slice(0, 40)}>{paragraph}</p>)}
+      {section.closing?.map((paragraph) => <p key={paragraph.slice(0, 40)}>{rich(paragraph)}</p>)}
       {section.link && (
         <p>
           <ArrowLink href={section.link.href}>{section.link.label}</ArrowLink>
@@ -143,7 +159,9 @@ export default function CorePageLayout({ page }: { page: CorePage }) {
             ) : (
               <Link href="/mail-in-data-recovery">Ship your drive to us free both ways</Link>
             )}
-            . Pickup is also available, call for details. 24/7 emergency line: <a href={PHONE_TEL}>(410) 937-7332</a>.
+            .{' '}
+            {page.path === '/free-pickup-and-return' ? 'Free pickup and return' : <Link href="/free-pickup-and-return">Free pickup and return</Link>}{' '}
+            across Maryland, Northern Virginia and DC. 24/7 emergency line: <a href={PHONE_TEL}>(410) 937-7332</a>.
           </p>
           {page.relatedLinks && page.relatedLinks.length > 0 && (
             <p className="dd-svc-related">

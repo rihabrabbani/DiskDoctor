@@ -28,8 +28,8 @@ const OFFICE_BY_CID: Record<string, string> = {
   [cidOf(TYSONS_MAPS_URL) ?? '']: 'tysons',
 };
 
-const CTA_PATHS = ['/contact', '/mail-in-data-recovery'];
-const CTA_TEXT = /get a free evaluation|free evaluation|free quote|book an appointment|ship your drive/i;
+const CTA_PATHS = ['/contact', '/mail-in-data-recovery', '/free-pickup-and-return'];
+const CTA_TEXT = /get a free evaluation|free evaluation|free quote|book an appointment|ship your drive|free pickup/i;
 
 // Where on the page the click happened: the nearest data-track-position on the element or an
 // ancestor (header, hero, cta_band, location_card, footer, sticky_mobile, form_intro), else body.

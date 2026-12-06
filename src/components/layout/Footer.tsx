@@ -78,6 +78,9 @@ export default function Footer() {
                     <Link href="/contact">Free evaluation form</Link>
                   </li>
                   <li>
+                    <Link href="/free-pickup-and-return">Free pickup &amp; return</Link>
+                  </li>
+                  <li>
                     <Link href="/mail-in-data-recovery">Ship your drive</Link>
                   </li>
                   <li>

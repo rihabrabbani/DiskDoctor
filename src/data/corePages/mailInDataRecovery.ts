@@ -44,7 +44,7 @@ export const mailInDataRecovery: CorePage = {
     {
       heading: 'Prefer not to ship it?',
       paragraphs: [
-        'Pickup and drop-off and on-site diagnostics are also available. Call us or use the form for details. You can also walk in to our Columbia, MD lab, Monday to Friday, 8:30 a.m. to 5:00 p.m.',
+        'We offer [free pickup and return](/free-pickup-and-return) across Maryland, Northern Virginia and DC. Call us or use the form for details. You can also walk in to our Columbia, MD lab, Monday to Friday, 8:30 a.m. to 5:00 p.m.',
       ],
     },
     {
@@ -73,7 +73,8 @@ export const mailInDataRecovery: CorePage = {
     {
       question: 'Do you offer pickup?',
       answer:
-        'Yes. If you’d rather not ship it, pickup and drop-off and on-site diagnostics are also available. Call us or fill in the form for details.',
+        'Yes. Pickup and return are free across Maryland, Northern Virginia and DC, whether or not you go ahead. Fill in the form or call us to arrange a time.',
+      link: { href: '/free-pickup-and-return', label: 'Free pickup & return' },
     },
   ],
   relatedLinks: [

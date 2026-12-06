@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import type { Metadata } from 'next';
 import PageShell from '@/components/ui/PageShell';
 import { Container } from '@/components/ui/Section';
@@ -36,8 +37,9 @@ export default function ContactPage() {
             <div data-track-position="form_intro" className="dd-sticky">
               <h1 className="dd-h1">Free data recovery evaluation</h1>
               <p className="dd-lead mt-6">
-                Tell us what failed and we&apos;ll give you a free evaluation and a fixed quote before any paid work. No data, no
-                charge. We reply within one business day; for emergencies call our 24/7 line, <a href={PHONE_TEL}>(410) 937-7332</a>.
+                Tell us what failed and we&apos;ll give you a free evaluation and a fixed quote before any paid work. Can&apos;t
+                bring it in? We offer <Link href="/free-pickup-and-return">free pickup and return</Link> across Maryland, Northern
+                Virginia and DC. No data, no charge. We reply within one business day; for emergencies call our 24/7 line, <a href={PHONE_TEL}>(410) 937-7332</a>.
               </p>
               <dl className="dd-facts mt-8">
                 <div>

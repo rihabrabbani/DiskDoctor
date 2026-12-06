@@ -17,6 +17,11 @@
   .dd .dd-svc-blocks > .dd-svc-block:first-child { padding-top: 0; border-top: 0; }
   @media (min-width: 960px) { .dd .dd-svc-block { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.5fr); } }
   .dd .dd-svc-block > h2 { font-size: clamp(26px, 2.6vw, 34px); line-height: 1.15; letter-spacing: -0.02em; }
+  /* R2.3: real question box. */
+  .dd .dd-svc-question { max-width: var(--text-measure, 720px); margin-top: 40px; padding: 20px 24px; border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--grey-bg); }
+  .dd .dd-svc-question-title { margin-top: 8px; font-size: 18px; font-weight: 600; }
+  .dd .dd-svc-question-title a { color: var(--ink); }
+  .dd .dd-svc-question p + p { margin-top: 10px; color: var(--ink-2); }
   /* Part B, B1.2: the form section is a jump target (#schedule); land below the sticky header. */
   .dd .dd-svc-form { scroll-margin-top: 112px; }
   @media (min-width: 960px) { .dd .dd-svc-block > h2 { position: sticky; top: 104px; align-self: start; } }

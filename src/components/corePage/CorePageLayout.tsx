@@ -234,6 +234,19 @@ export default function CorePageLayout({ page }: { page: CorePage }) {
             ),
           )}
         </div>
+        {page.realQuestion && (
+          <aside className="dd-svc-question">
+            <p className="dd-eyebrow">A real question from {page.realQuestion.subreddit}</p>
+            <p className="dd-svc-question-title">
+              <a href={page.realQuestion.url} target="_blank" rel="noopener nofollow">
+                {page.realQuestion.title} <span aria-hidden="true">↗</span>
+              </a>
+            </p>
+            <p>
+              <strong>Our answer:</strong> {page.realQuestion.answer}
+            </p>
+          </aside>
+        )}
       </Section>
 
       {after.map((render, i) => render(i % 2 === 0))}

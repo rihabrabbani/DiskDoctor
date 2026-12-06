@@ -37,6 +37,9 @@ export const dataRecoveryCost: CorePage = {
         'Urgency. Emergency handling is available when you need your data back as fast as possible. Urgency is one of the factors in the quote, and you’ll know it before you approve.',
         'What already happened to the device. Repeated power-ons, recovery software or a started rebuild can add damage. More damage means more work.',
       ],
+      closing: [
+        'Go deeper: [Hard drive recovery cost](/guides/hard-drive-recovery-cost) · [Why is data recovery so expensive?](/guides/why-is-data-recovery-expensive) · [Software or a lab?](/guides/data-recovery-software-vs-professional) · [Geek Squad or a lab?](/guides/geek-squad-vs-data-recovery-lab)',
+      ],
     },
     {
       heading: 'Which jobs usually cost more',
@@ -153,6 +156,12 @@ export const dataRecoveryCost: CorePage = {
       question: 'Is it cheaper to try recovery software first?',
       answer:
         'For a healthy drive with accidentally deleted files, software can sometimes work, as long as you install it on a different drive. Never run it on a clicking drive or a degraded RAID. That can turn a recoverable job into a harder or impossible one.',
+    },
+    {
+      question: 'How much does it cost to recover data from a 1TB hard disk?',
+      answer:
+        'Capacity matters less than what failed. Free evaluation, fixed quote before any work, no data no charge.',
+      link: { href: '/guides/hard-drive-recovery-cost', label: 'Hard drive recovery cost' },
     },
   ],
   relatedLinks: [

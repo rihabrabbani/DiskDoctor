@@ -56,4 +56,6 @@ export interface CorePage {
   formIntro?: string;
   formTitle?: string;
   formSubmitLabel?: string;
+  // R2.3: a real question from a forum, shown as a box (nofollow link) with our short answer.
+  realQuestion?: { title: string; subreddit: string; url: string; answer: string };
 }

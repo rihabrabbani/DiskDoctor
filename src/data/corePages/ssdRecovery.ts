@@ -42,6 +42,12 @@ export const ssdRecovery: CorePage = {
       ],
     },
     {
+      heading: 'Common SSD problems',
+      paragraphs: [
+        '[SSD not detected or showing 0 MB](/blog/ssd-not-detected-or-showing-0-mb) · [Laptop data recovery](/services/laptop-data-recovery) · [Mac data recovery](/services/mac-recovery) (soldered SSDs)',
+      ],
+    },
+    {
       heading: 'What not to do with a failing SSD',
       paragraphs: [
         'An SSD that is powered on can still be changing. The controller runs garbage collection and TRIM in the background, and a failing controller can get worse each time it starts. The best move is usually to stop.',
@@ -88,6 +94,14 @@ export const ssdRecovery: CorePage = {
   ],
   reviewIds: ['R3'],
   scenarioIds: ['S4'],
+  // R2.3: a real question (shown as a box with a nofollow link).
+  realQuestion: {
+    title: 'Everyone is telling me my SSD data is unrecoverable. Is there still any hope?',
+    subreddit: 'r/datarecovery',
+    url: 'https://www.reddit.com/r/datarecovery/comments/1u3mhkv/everyone_is_telling_me_my_ssd_data_is/',
+    answer:
+      'Sometimes there is: it depends on whether TRIM already erased the data and whether the controller can be worked around. A lab can tell you honestly after a free evaluation.',
+  },
   faqs: [
     {
       question: 'Can you recover data from an SSD that isn’t detected?',
@@ -113,6 +127,22 @@ export const ssdRecovery: CorePage = {
       question: 'How long does SSD recovery take?',
       answer:
         'Logical jobs usually take 24–48 hours, and physical jobs usually take 3–7 days. For an emergency, call our 24/7 line at (410) 937-7332.',
+    },
+    {
+      question: 'What are the signs of a dying SSD?',
+      answer:
+        'Freezing, files that won’t open, the drive turning read-only, disappearing and reappearing, or showing 0 MB / the wrong name. Stop using it and get it evaluated.',
+    },
+    {
+      question: 'Can a corrupted SSD be repaired?',
+      answer:
+        'The file system often can be rebuilt from a copy; if the controller failed, recovery needs chip- or board-level work. Don’t run repair tools or a firmware update first.',
+    },
+    {
+      question: 'Why is my SSD not detected in BIOS?',
+      answer:
+        'Usually a controller or firmware failure, sometimes a loose M.2 connection. If reseating doesn’t help, it’s a lab job.',
+      link: { href: '/blog/ssd-not-detected-or-showing-0-mb', label: 'SSD not detected' },
     },
   ],
   relatedLinks: [

@@ -26,6 +26,12 @@ export const raidRecovery: CorePage = {
       ],
     },
     {
+      heading: 'Common RAID cases',
+      paragraphs: [
+        '[RAID 5 with two failed drives / failed rebuild](/services/raid-recovery/raid-5) · [Synology](/services/nas-recovery/synology) · [QNAP](/services/nas-recovery/qnap) · [VMware datastore](/services/virtual-recovery/vmware-datastore)',
+      ],
+    },
+    {
       heading: 'What not to do with a degraded array',
       bullets: [
         'Don’t hot-swap a new disk into a clicking or degraded array.',
@@ -103,6 +109,8 @@ export const raidRecovery: CorePage = {
     { question: 'Can you recover after a failed rebuild?', answer: 'Often. Stop the rebuild and send the members. We clone whatever is left, including the disk that was being written.' },
     { question: 'Is evaluation free?', answer: 'Yes. Fixed quote before work. No data, no charge on the recovery fee if we cannot get the files you need.' },
     { question: 'Where do I bring a RAID in Maryland or Virginia?', answer: 'Drop it off at the Columbia lab, 10015 Old Columbia Rd Suite B 215, or walk in to our Tysons office, 8300 Boone Blvd Suite 513, Monday to Friday, 9 to 5.' },
+    { question: 'How many drives can I lose in RAID 5?', answer: 'One. With two failed, the array can’t rebuild itself, but a lab can usually reconstruct it from images of every drive.' },
+    { question: 'How long does it take to rebuild a RAID drive?', answer: 'Hours to days; that heavy read is exactly when a second weak drive tends to fail. If the data matters and there’s no backup, image first.' },
   ],
   relatedLinks: [
     { href: '/services/nas-recovery', label: 'NAS recovery' },

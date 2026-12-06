@@ -32,6 +32,12 @@ export const hardDriveRecovery: CorePage = {
       ],
     },
     {
+      heading: 'Find your symptom',
+      paragraphs: [
+        '[Clicking](/services/hard-drive-recovery/clicking) · [Beeping](/services/hard-drive-recovery/beeping) · [Not detected](/services/hard-drive-recovery/not-detected) · [Won’t spin / dead](/services/hard-drive-recovery/not-spinning) · [Dropped](/services/hard-drive-recovery/dropped) · [Corrupted / RAW](/services/hard-drive-recovery/corrupted) · [“Short DST check failed”](/services/hard-drive-recovery/short-dst-failed) · [“Boot device not found”](/services/hard-drive-recovery/boot-device-not-found)',
+      ],
+    },
+    {
       heading: 'Stop before you make it worse',
       paragraphs: [
         'What you do in the first hour matters more than anything we do later. A clicking hard drive damages itself every time it spins. Recovery software doesn’t fix that. It makes the drive read every sector, which is the hardest work you can ask of a failing head.',
@@ -71,6 +77,9 @@ export const hardDriveRecovery: CorePage = {
         '2.5" and 3.5" SATA drives from laptops, desktops and NAS units.',
         'Enterprise SAS drives from servers and storage arrays.',
       ],
+      closing: [
+        'By brand and type: [Seagate](/brands/seagate) · [Western Digital](/brands/western-digital) · [LaCie](/brands/lacie) · [External hard drives](/services/external-hard-drive-recovery) · [Laptops](/services/laptop-data-recovery)',
+      ],
     },
     {
       heading: 'Cost and turnaround',
@@ -81,6 +90,9 @@ export const hardDriveRecovery: CorePage = {
         'Looking for hard drive recovery near you in Maryland, Virginia or DC? Walk in at our Columbia lab, 10015 Old Columbia Rd, Suite B 215, Columbia, MD 21046, Monday to Friday, 8:30 a.m. to 5:00 p.m. You can also walk in to our Tysons, VA office, 8300 Boone Blvd, Suite 513, Monday to Friday, 9 a.m. to 5 p.m. You can also ship the drive to us free both ways. Pickup is available too, call for details.',
       ],
       link: { href: '/data-recovery-cost', label: 'What affects the cost' },
+      closing: [
+        '[Why is data recovery so expensive?](/guides/why-is-data-recovery-expensive)',
+      ],
     },
   ],
   reviewIds: ['R4', 'R5'],
@@ -105,6 +117,18 @@ export const hardDriveRecovery: CorePage = {
       question: 'Do I have to bring it in?',
       answer:
         'No. You can ship it to us and back for free or bring it in. Pickup is also available, call for details.',
+    },
+    {
+      question: 'Can a dead HDD be repaired?',
+      answer:
+        'Often enough to recover the data: failed heads, boards or firmware are repaired in the lab and the drive is imaged. It shouldn’t be reused afterwards.',
+      link: { href: '/services/hard-drive-repair', label: 'Hard drive repair' },
+    },
+    {
+      question: 'How much does it cost to recover data from a 1TB hard disk?',
+      answer:
+        'Capacity matters less than what failed. Free evaluation, fixed quote before any work, no data no charge.',
+      link: { href: '/guides/hard-drive-recovery-cost', label: 'Hard drive recovery cost' },
     },
   ],
   relatedLinks: [

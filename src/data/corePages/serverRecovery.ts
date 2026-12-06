@@ -50,6 +50,15 @@ export const serverRecovery: CorePage = {
         'Don’t present the disks to a new controller, NAS or SAN. A new controller may initialize them as unused capacity.',
         'Don’t restore a backup onto the original disks. Restore to different hardware.',
       ],
+      closing: [
+        'Related cases: [RAID 5 failed rebuild](/services/raid-recovery/raid-5) · [VMware datastore inaccessible](/services/virtual-recovery/vmware-datastore) · [Business data recovery and chain of custody](/blog/business-data-recovery-chain-of-custody)',
+      ],
+    },
+    {
+      heading: 'For IT providers and MSPs',
+      paragraphs: [
+        'When you’re choosing a lab for a client’s server, ask for: work done in a clean environment, a free evaluation, a fixed quote before any work, and urgency handling stated up front. Send us the RAID layout, drive count, the order drives failed and what was already tried — it speeds up the evaluation.',
+      ],
     },
     {
       heading: 'On-site diagnostics',
@@ -82,6 +91,14 @@ export const serverRecovery: CorePage = {
   ],
   reviewIds: ['R1', 'R6'],
   scenarioIds: ['S3'],
+  // R2.3: a real question (shown as a box with a nofollow link).
+  realQuestion: {
+    title: 'Reputable data recovery companies',
+    subreddit: 'r/msp',
+    url: 'https://www.reddit.com/r/msp/comments/1ndwkfp/reputable_data_recovery_companies/',
+    answer:
+      'Judge a lab by how it quotes (free evaluation, fixed price, nothing to pay if nothing comes back) and whether you can talk to the engineer — then by speed.',
+  },
   faqs: [
     {
       question: 'Can you recover a VMware datastore or a single virtual machine?',

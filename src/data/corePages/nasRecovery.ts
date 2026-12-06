@@ -32,6 +32,12 @@ export const nasRecovery: CorePage = {
       ],
     },
     {
+      heading: 'By brand',
+      paragraphs: [
+        '[Synology](/services/nas-recovery/synology) · [QNAP](/services/nas-recovery/qnap) · [RAID 5 failed](/services/raid-recovery/raid-5) · [Synology volume crashed: what to do first](/blog/synology-volume-crashed)',
+      ],
+    },
+    {
       heading: 'Before you call: what to do and what not to do',
       paragraphs: [
         'Most of the damage we see on NAS units happens after the first fault, during well-meant repair attempts. The steps below keep your options open.',
@@ -109,6 +115,11 @@ export const nasRecovery: CorePage = {
       question: 'How long does NAS recovery take?',
       answer:
         'Usually 3–7 days after all disks arrive at the Columbia lab. If it’s urgent, call our 24/7 emergency line at (410) 937-7332.',
+    },
+    {
+      question: 'Will I lose everything if I reset my Synology NAS?',
+      answer:
+        'A mode 1 reset keeps data; a mode 2 reset reinstalls DSM and normally keeps volumes, but on a crashed volume a reinstall or “repair” can make it worse. Recover first.',
     },
   ],
   relatedLinks: [

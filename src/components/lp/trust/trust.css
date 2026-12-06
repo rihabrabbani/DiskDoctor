@@ -132,3 +132,11 @@
   .lpt-header-call svg { display: none; }
   .lpt-trustbar ul { grid-template-columns: minmax(0, 1fr); }
 }
+/* Pickup-return brief C4: at 320px the header row (logo, "(571) 202-8529", "Free evaluation") was 7px wider than
+   the screen and the page's overflow clip cut the button's right edge. */
+@media (max-width: 359px) {
+  .lpt-header .lp-wrap { gap: 6px; }
+  .lpt-logo { height: 26px; }
+  .lpt-header-actions { gap: 4px; }
+  .lpt-header .lp-btn { padding: 0 7px; font-size: 13px; }
+}

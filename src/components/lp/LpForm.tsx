@@ -146,6 +146,7 @@ export default function LpForm({
   heading = 'Start your free evaluation',
   submitLabel = 'Get my free evaluation',
   submitNote,
+  oneStep = false,
 }: {
   variant: string;
   phone: string;
@@ -160,6 +161,8 @@ export default function LpForm({
   submitLabel?: string;
   /** One line under the submit button (trust pages: free evaluation + pickup & return area). */
   submitNote?: string;
+  /** Brief v2 Part E: everything on one screen (LP_FORM_ONE_STEP). Off by default: LpPage keeps two steps. */
+  oneStep?: boolean;
 }) {
   // VA pages never say "lab" (brief 9 Nov, section 6).
   const va = variant.startsWith('va/');
@@ -226,13 +229,28 @@ export default function LpForm({
     });
   };
 
+  const markStart = () => {
+    if (started.current) return;
+    started.current = true;
+    push('lp_form_start', { lp_variant: variant });
+  };
+
   const pickDevice = (value: DeviceValue) => {
-    if (!started.current) {
-      started.current = true;
-      push('lp_form_start', { lp_variant: variant });
+    if (oneStep) {
+      // One-step: a page tile or card only pre-picks the drive type (no step to move to). lp_form_start waits
+      // for the visitor's first tap inside the form.
+      setDevice(value);
+      return;
     }
+    markStart();
     setDevice(value);
     goTo(2, value);
+  };
+
+  // One-step drive-type chips: optional, tap again to clear.
+  const toggleDevice = (value: DeviceValue) => {
+    markStart();
+    setDevice((current) => (current === value ? null : value));
   };
 
   // Page links marked data-cta (all href="#start", so the browser scrolls to the form): the last one
@@ -291,7 +309,13 @@ export default function LpForm({
 
   const submit = async (event: FormEvent) => {
     event.preventDefault();
-    if (sending || !device) return;
+    if (sending || (!oneStep && !device)) return;
+    // One-step: lp_form_step fires once, when submit is first pressed, before validation (brief v2 E4).
+    if (oneStep && !stepsSeen.current.has('submit')) {
+      stepsSeen.current.add('submit');
+      const last = readAttr().last || {};
+      push('lp_form_step', { step: 2, device, lp_keyword: last.term || '', lp_content: last.cnt || '' });
+    }
     const found = validate();
     setErrors(found);
     const firstBad = (['name', 'phone', 'email'] as const).find((k) => found[k]);
@@ -315,7 +339,7 @@ export default function LpForm({
         body: JSON.stringify({
           submissionId: submissionId.current,
           variant,
-          device,
+          device: device ?? '',
           symptoms,
           message,
           name,
@@ -348,7 +372,7 @@ export default function LpForm({
     }
 
     // Tracking handoff (spec section 6): keys and values must match GTM v12 exactly.
-    const recoveryDeviceTypeValue = device;
+    const recoveryDeviceTypeValue = device ?? '';
     const serviceStateValue = serviceState;
     const lead = {
       form_id: LP_FORM_GUID,
@@ -392,6 +416,137 @@ export default function LpForm({
       Or call our main line, <a href={LAB_TEL}>{LAB_PHONE}</a>.
     </>
   );
+
+  // Brief v2 Part E: one screen (Name, Phone, Email, what happened, optional drive type, one submit button).
+  // Same API, hidden fields, events and dd_lead handoff as the two-step form below.
+  if (oneStep) {
+    return (
+      <div id="start" className="lp-form is-onestep" data-track-position="form_intro" data-clarity-unmask="true">
+        <div className="lp-form-head">
+          <h2>{heading}</h2>
+        </div>
+        <form noValidate onSubmit={submit} onFocus={revealSubmit} onFocusCapture={markStart}>
+          <div className="lp-fields">
+            <label className="lp-field">
+              Your name
+              <input
+                ref={fieldRefs.name}
+                type="text"
+                name="name"
+                autoComplete="name"
+                required
+                data-clarity-mask="true"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                aria-invalid={errors.name ? true : undefined}
+                aria-describedby={describedBy('name')}
+              />
+              {fieldError('name')}
+            </label>
+            <label className="lp-field">
+              <span>
+                Phone <span className="lp-hint">{va ? 'So we can call you back' : 'So the lab can call you back'}</span>
+              </span>
+              <input
+                ref={fieldRefs.phone}
+                type="tel"
+                inputMode="tel"
+                name="phone"
+                autoComplete="tel"
+                required
+                data-clarity-mask="true"
+                value={phoneValue}
+                onChange={(e) => setPhoneValue(e.target.value)}
+                aria-invalid={errors.phone ? true : undefined}
+                aria-describedby={describedBy('phone')}
+              />
+              {fieldError('phone')}
+            </label>
+            <label className="lp-field">
+              Email
+              <input
+                ref={fieldRefs.email}
+                type="email"
+                name="email"
+                autoComplete="email"
+                required
+                data-clarity-mask="true"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                aria-invalid={errors.email ? true : undefined}
+                aria-describedby={describedBy('email')}
+              />
+              {fieldError('email')}
+            </label>
+            <label className="lp-field">
+              <span>
+                What happened to your drive? <span className="lp-hint">Optional</span>
+              </span>
+              <input
+                type="text"
+                name="message"
+                maxLength={500}
+                autoComplete="off"
+                data-clarity-mask="true"
+                placeholder={isRaid ? 'e.g. Synology 4-bay, two drives failed' : 'e.g. clicking, not detected, dropped'}
+                value={message}
+                onChange={(e) => setMessage(e.target.value)}
+              />
+            </label>
+            <div>
+              <p className="lp-q" id="lp-device-q">
+                Drive type <span>(optional)</span>
+              </p>
+              <div className="lp-chips" role="group" aria-labelledby="lp-device-q">
+                {DEVICES.map((d) => (
+                  <button
+                    key={d.value}
+                    type="button"
+                    className="lp-chip"
+                    aria-pressed={device === d.value}
+                    onClick={() => toggleDevice(d.value)}
+                  >
+                    {d.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+          {/* Honeypot: hidden from people, bots fill it in. */}
+          <div className="lp-hp" aria-hidden="true">
+            <label>
+              Website
+              <input ref={honeypot} type="text" name="website" tabIndex={-1} autoComplete="off" />
+            </label>
+          </div>
+          <div className="lp-form-actions">
+            <button ref={submitRef} type="submit" className="lp-btn lp-btn-red" disabled={sending}>
+              {sending ? 'Sending…' : submitLabel}
+            </button>
+          </div>
+          {submitNote && <p className="lp-form-submitnote">{submitNote}</p>}
+          <p className="lp-form-next">
+            Next: we reply within one business day. After the free evaluation you get a fixed quote, and nothing is
+            charged unless you approve it.
+          </p>
+          {apiFailed && (
+            <p className="lp-alert" role="alert">
+              Sorry, that didn&apos;t go through. Please try again, or call <a href={tel}>{phone}</a>
+              {mainLine ? <>. {mainLineLink}</> : '.'}
+            </p>
+          )}
+          <p className="lp-form-note">
+            Need us sooner? Call <a href={tel}>{phone}</a>
+            {mainLine ? <>. {mainLineLink}</> : '.'} By sending this you agree to our <a href="/privacy">privacy policy</a>.
+          </p>
+        </form>
+        <div className="lp-form-trust">
+          <LpIcon name="lock" size={18} />
+          {va ? 'Your details go to our recovery team and our CRM. No spam.' : 'Your details go to our lab team and our CRM. No spam.'}
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div id="start" className="lp-form" data-track-position="form_intro" data-clarity-unmask="true">

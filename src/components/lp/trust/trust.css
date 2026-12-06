@@ -137,6 +137,8 @@
 @media (max-width: 599px) {
   .lpt-header .lpt-header-start { white-space: normal; line-height: 1.1; text-align: center; max-width: 130px; }
 }
+/* Brief v2 Part E: one-step form, one full-width submit button; drive-type chips are 44px (.lp-chip). */
+.lpt .lp-form.is-onestep .lp-form-actions .lp-btn { flex: 1; }
 .lpt .lp-form-submitnote { margin: 10px 0 0; font-size: 14px; font-weight: 600; color: var(--lp-ink); text-align: center; }
 /* Pickup-return brief C4: at 320px the header row (logo, "(571) 202-8529", "Free evaluation") was 7px wider than
    the screen and the page's overflow clip cut the button's right edge. */

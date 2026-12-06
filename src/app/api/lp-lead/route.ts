@@ -88,7 +88,9 @@ export async function POST(req: NextRequest) {
 
   if (!UUID.test(submissionId)) return reject('submission id');
   if (!VARIANTS.has(variant)) return reject('variant');
-  if (!oneOf(device, Object.values(DEVICE_VALUES)) || device === STEER_DEVICE) return reject('device');
+  // Brief v2 Part E: drive type is optional on the one-step form (the LP HubSpot form requires only phone and
+  // email). When given it must still be one of the form's values; empty means the field isn't sent.
+  if (device && (!oneOf(device, Object.values(DEVICE_VALUES)) || device === STEER_DEVICE)) return reject('device');
   // Ads brief 16 Nov: the form no longer asks for the state; the page sets it (blank on the RAID page).
   if (state && !oneOf(state, STATES)) return reject('state');
   if (urgency && !oneOf(urgency, URGENCY)) return reject('urgency');

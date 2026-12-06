@@ -19,6 +19,10 @@ export const DEVICES: { label: string; value: DeviceValue }[] = [
   { label: 'Something else', value: DEVICE_VALUES.other },
 ];
 
+/** Brief v2 Part E (7 Dec): the /lp trust pages use the one-step form. Set to false to bring back the two-step
+ *  form (drive type first, then contact details) on every trust page. /lp/raid-nas-server always keeps two steps. */
+export const LP_FORM_ONE_STEP = true;
+
 /** No longer offered on the form (ads brief 16 Nov); the API still refuses it. */
 export const STEER_DEVICE: DeviceValue = DEVICE_VALUES.phone;
 

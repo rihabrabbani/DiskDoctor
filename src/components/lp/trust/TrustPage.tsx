@@ -20,6 +20,7 @@ import {
   type TrustReview,
 } from '@/lp/trust';
 import LpForm from '../LpForm';
+import { LP_FORM_ONE_STEP } from '@/lp/config/form';
 import LpIcon, { type IconName } from '../LpIcon';
 import { Initials, ReviewStars } from '../ReviewBits';
 import './trust.css';
@@ -433,6 +434,7 @@ export default function TrustPage({ page }: { page: TrustPageData }) {
               heading="Book your free evaluation"
               submitLabel="Book my free evaluation"
               submitNote={r.formNote}
+              oneStep={LP_FORM_ONE_STEP}
             />
           }
         />

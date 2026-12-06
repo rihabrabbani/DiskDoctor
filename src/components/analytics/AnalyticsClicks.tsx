@@ -86,6 +86,10 @@ export default function AnalyticsClicks() {
         return;
       }
 
+      // Buttons inside a quote form (submit, drive-type chips, Change) are not CTAs: lp_form_step and
+      // dd_form_submit already count form use. Before this, "Book my / Get my free evaluation" fired cta_click.
+      if (el.closest('form')) return;
+
       const text = (el as HTMLElement).innerText.replace(/\s+/g, ' ').trim();
       const sameSite = url ? url.origin === window.location.origin : false;
       // Text alone only counts on short button labels, not FAQ toggles ("Is the evaluation free?").

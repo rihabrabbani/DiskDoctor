@@ -425,7 +425,15 @@ export default function LpForm({
         <div className="lp-form-head">
           <h2>{heading}</h2>
         </div>
-        <form noValidate onSubmit={submit} onFocus={revealSubmit} onFocusCapture={markStart}>
+        <form
+          noValidate
+          onSubmit={submit}
+          onFocus={revealSubmit}
+          onFocusCapture={(e) => {
+            // lp_form_start: the first field the visitor taps (the chips call markStart themselves).
+            if (e.target instanceof HTMLInputElement) markStart();
+          }}
+        >
           <div className="lp-fields">
             <label className="lp-field">
               Your name

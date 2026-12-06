@@ -42,7 +42,7 @@ function Header({ region }: { region: Region }) {
             {r.phone}
           </a>
           <a href="#start" data-cta="sticky" className="lp-btn lp-btn-red lpt-header-start">
-            Free evaluation
+            Book a free evaluation
           </a>
         </div>
       </div>
@@ -430,6 +430,9 @@ export default function TrustPage({ page }: { page: TrustPageData }) {
               mainLine={false}
               serviceState={r.serviceState}
               presetDevice={presetDevice(page)}
+              heading="Book your free evaluation"
+              submitLabel="Book my free evaluation"
+              submitNote={r.formNote}
             />
           }
         />

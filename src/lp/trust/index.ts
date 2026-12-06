@@ -117,6 +117,8 @@ export const REGION = {
     hours: 'Walk-ins Mon–Fri 8:30–5',
     walkIn: 'Walk-in lab in Columbia',
     teamSub: 'The people who handle your drive in our Columbia lab.',
+    /** Brief v2 A5: one line under the form's submit button. */
+    formNote: 'Free evaluation · Free pickup & return across Maryland',
   },
   va: {
     profile: 'tysons' as const,
@@ -128,6 +130,7 @@ export const REGION = {
     hours: 'Walk-ins Mon–Fri 9–5',
     walkIn: 'Walk-in office in Tysons',
     teamSub: 'Talk to our team at our Tysons office.',
+    formNote: 'Free evaluation · Free pickup & return across Northern Virginia and DC',
   },
 };
 

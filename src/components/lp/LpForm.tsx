@@ -143,6 +143,9 @@ export default function LpForm({
   mainLine,
   serviceState,
   presetDevice,
+  heading = 'Start your free evaluation',
+  submitLabel = 'Get my free evaluation',
+  submitNote,
 }: {
   variant: string;
   phone: string;
@@ -152,6 +155,11 @@ export default function LpForm({
   /** service_state for the lead, set by the page (blank on the RAID page). */
   serviceState: string;
   presetDevice?: DeviceValue;
+  /** Brief v2 A5 (trust pages). /lp/raid-nas-server (LpPage) keeps the defaults. */
+  heading?: string;
+  submitLabel?: string;
+  /** One line under the submit button (trust pages: free evaluation + pickup & return area). */
+  submitNote?: string;
 }) {
   // VA pages never say "lab" (brief 9 Nov, section 6).
   const va = variant.startsWith('va/');
@@ -388,7 +396,7 @@ export default function LpForm({
   return (
     <div id="start" className="lp-form" data-track-position="form_intro" data-clarity-unmask="true">
       <div className="lp-form-head">
-        <h2>Start your free evaluation</h2>
+        <h2>{heading}</h2>
         <span className="lp-form-steplabel" aria-live="polite">
           Step {step} of 2
         </span>
@@ -527,9 +535,10 @@ export default function LpForm({
                 Back
               </button>
               <button ref={submitRef} type="submit" className="lp-btn lp-btn-red" disabled={sending}>
-                {sending ? 'Sending…' : 'Get my free evaluation'}
+                {sending ? 'Sending…' : submitLabel}
               </button>
             </div>
+            {submitNote && <p className="lp-form-submitnote">{submitNote}</p>}
             <p className="lp-form-next">
               Next: we reply within one business day. After the free evaluation you get a fixed quote, and nothing is
               charged unless you approve it.

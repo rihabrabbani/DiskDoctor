@@ -8,10 +8,11 @@ export const dynamicParams = false;
 
 type Params = { service: string; problem: string };
 
-export function generateStaticParams({ params }: { params: { service: string } }): Params[] {
+// R2.1: Next calls this once with empty params (it does not pass the parent's [service] values), so it returns both
+// segments for every problem file. Filtering by params.service, as before, generated nothing: every page was a 404.
+export function generateStaticParams(): Params[] {
   return topicPagesOfType('problem')
     .map((p) => p.url.split('/'))
-    .filter((parts) => parts[2] === params.service)
     .map((parts) => ({ service: parts[2], problem: parts[3] }));
 }
 

@@ -9,6 +9,8 @@ import reviewsData from './reviews.json';
 // (29 Nov): "Business and personal files/data" bullets say "family" (no "personal" outside /privacy).
 // Also decided 29 Nov: free pickup (Maryland) and Tysons walk-ins Mon–Fri 9–5 go live as the brief has
 // them, and reviews C27/C32 are shown.
+// Pickup-return brief (6 Dec 2026): pickup AND return are free across Maryland, Northern Virginia and DC (client,
+// 5 Dec). This cancels the 29 Nov "pickup = Maryland only, never mention the return" rule.
 // /lp/raid-nas-server is not part of this: it stays on the old template (LpPage).
 
 export type Region = 'md' | 'va';
@@ -68,7 +70,7 @@ const TURNAROUND_FAQ = {
 const BRING_IN_FAQ: Record<Region, { q: string; a: string }> = {
   md: {
     q: 'Do I have to bring the drive in?',
-    a: 'No. We offer free pickup across central Maryland (we confirm the details on your call), or you can drop it off at our Columbia lab.',
+    a: 'No. We offer free pickup and return across Maryland (we confirm the details on your call), or you can drop it off at our Columbia lab.',
   },
   va: {
     q: 'Do I have to bring the drive in?',
@@ -130,11 +132,15 @@ export const REGION = {
 };
 
 export const CHIPS: Record<Region, string[]> = {
-  md: ['Free Pickup*', 'No Data, No Charge', 'See Your Files Before You Pay', 'Fixed Quote', 'Free Evaluation'],
-  va: ['No Data, No Charge', 'See Your Files Before You Pay', 'Fixed Quote', 'Free Evaluation', 'Walk In: Tysons Office'],
+  md: ['Free Pickup & Return*', 'No Data, No Charge', 'See Your Files Before You Pay', 'Fixed Quote', 'Free Evaluation'],
+  va: ['Free Pickup & Return*', 'No Data, No Charge', 'See Your Files Before You Pay', 'Fixed Quote', 'Free Evaluation', 'Walk In: Tysons Office'],
 };
 
-export const PICKUP_NOTE = 'Free pickup across central Maryland. We confirm the details on your call.';
+/** Footnote under the chips (the "*" on Free Pickup & Return). Virginia: no lab, Columbia or Maryland. */
+export const PICKUP_NOTE: Record<Region, string> = {
+  md: 'Free pickup and return across Maryland. We confirm the details on your call.',
+  va: 'Free pickup and return across Northern Virginia and DC. We confirm the details on your call.',
+};
 
 export const PRICING_STEPS = [
   { title: 'Free evaluation', text: 'We look at your drive and tell you what happened. No charge.' },
@@ -152,13 +158,13 @@ const SHARED_OFFERS = [
 
 export const OFFERS: Record<Region, { title: string; text: string }[]> = {
   md: [
-    { title: 'Free pickup', text: PICKUP_NOTE },
+    { title: 'Free pickup & return', text: 'We collect your drive and bring it back to you, free, anywhere in Maryland. We confirm the details on your call.' },
     { title: 'Walk-in lab in Columbia', text: 'Walk in Monday to Friday, 8:30 to 5, at 10015 Old Columbia Rd, Suite B-215.' },
     ...SHARED_OFFERS,
   ],
   va: [
     { title: 'Walk in to our Tysons office', text: 'Walk in Monday to Friday, 9 to 5, at 8300 Boone Blvd, Suite 513.' },
-    { title: 'Talk to a real person, not a call centre', text: 'Call or walk in and you talk to our own team.' },
+    { title: 'Free pickup & return', text: 'We collect your drive and bring it back to you, free, across Northern Virginia and DC. We confirm the details on your call.' },
     ...SHARED_OFFERS,
   ],
 };

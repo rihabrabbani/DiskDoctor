@@ -126,7 +126,7 @@ function Hero({ page, form }: { page: TrustPageData; form: React.ReactNode }) {
               </li>
             ))}
           </ul>
-          {page.region === 'md' && <p className="lpt-chips-note">*{PICKUP_NOTE}</p>}
+          <p className="lpt-chips-note">*{PICKUP_NOTE[page.region]}</p>
           {/* Phones only (Ads v6): the trust bar's rating is below the first screen there. */}
           <p className="lpt-hero-rating">
             <span className="lpt-hero-rating-star" aria-hidden="true">

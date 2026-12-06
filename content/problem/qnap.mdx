@@ -1,0 +1,67 @@
+---
+type: problem
+url: /services/nas-recovery/qnap
+parent: /services/nas-recovery
+region: shared
+status: new
+metaTitle: "QNAP NAS Data Recovery | Disk Doctors"
+description: "QNAP RAID failed, storage pool error, or the NAS won't start after a power surge? What not to do and how a lab recovers QNAP volumes."
+h1: "QNAP NAS data recovery"
+answer: "When a QNAP pool fails or the NAS asks to initialise after a power cut, the data on the drives is usually still there. Don't initialise, don't let it rebuild onto a new drive and don't reinstall the firmware. A lab images every drive and rebuilds the RAID and storage pool from the images."
+review: C24
+reviewAlt: C30
+photo: P15
+schema: Service
+updated: 2026-12-01
+faq:
+  - q: "My QNAP asks me to initialise after a power surge. What should I do?"
+    a: "Don't. Initialising creates a new, empty system on the drives. It usually means the NAS can't read its configuration, not that the data is gone. Power it down and have the drives evaluated."
+  - q: "Can you recover a QNAP RAID 5 with two failed drives?"
+    a: "Usually, yes. Every drive is imaged and the array is rebuilt from the images, including thin and thick volumes in QNAP storage pools."
+  - q: "Can I move the drives to another QNAP?"
+    a: "Sometimes, if only the box failed and the drives are healthy. If drives are failing or the pool is damaged, moving them can trigger a rebuild or an initialise prompt. Recover first."
+  - q: "Do you recover other NAS brands?"
+    a: "Yes: Synology, QNAP, Asustor, TrueNAS, WD My Cloud, Buffalo, Drobo and Netgear."
+related:
+  - /services/nas-recovery
+  - /services/nas-recovery/synology
+  - /services/raid-recovery/raid-5
+  - /services/server-recovery
+realQuestion:
+  title: "RAID Recovery - any successful procedures?"
+  subreddit: r/qnap
+  url: https://www.reddit.com/r/qnap/comments/1pjxxbp/raid_recovery_any_successful_procedures/
+---
+
+<StopCallout>
+**Don't initialise, don't reinstall the firmware, don't start a rebuild, and don't use "Recover" options in QTS on a pool that's already failing.** Power down and label each drive with its bay number.
+</StopCallout>
+
+## Common QNAP failures
+
+| What you see | Likely cause |
+|---|---|
+| "Initialize" prompt after a power cut | NAS can't read its system partition; data usually intact |
+| Storage pool "Error" or "Not active" | Multiple drive failures or metadata damage |
+| RAID degraded, rebuild failed | Second drive failed during rebuild |
+| NAS won't start | Board or power supply; drives may be fine |
+
+<Diagram name="qnap-pool-layers" />
+
+## What to send
+
+Every drive, labelled by bay; the NAS model; the RAID level if you know it; and a short note of what happened and what was tried. If the NAS itself failed, send it too.
+
+## How we recover it
+
+Free evaluation, fixed quote, imaging of every drive (failing ones repaired first), then the RAID, LVM and file system are rebuilt from the images. You check the file list before you pay. Nothing is written to your drives.
+
+<RealQuestion />
+
+Our answer: the procedure that works most reliably is the one that writes nothing to the original drives: image every disk, then rebuild the RAID and pool from the images.
+
+<Process />
+
+<CostDrivers />
+
+<QuoteCTA />

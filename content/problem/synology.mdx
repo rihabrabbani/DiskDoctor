@@ -1,0 +1,75 @@
+---
+type: problem
+url: /services/nas-recovery/synology
+parent: /services/nas-recovery
+region: shared
+status: new
+metaTitle: "Synology NAS Data Recovery | Disk Doctors"
+description: "Synology volume crashed, degraded or the NAS won't boot? What to check first, what not to do, and how a lab recovers SHR and RAID volumes."
+h1: "Synology NAS data recovery"
+answer: "A crashed or degraded Synology volume is often still readable, and a dead Synology box doesn't mean dead data. Check whether the volume is read-only accessible and copy your most important files off first. If it isn't, don't repair, rebuild or reset; a lab images every drive and reassembles the SHR or RAID volume from the images."
+review: C24
+reviewAlt: C30
+photo: P9
+schema: Service
+updated: 2026-12-01
+faq:
+  - q: "Will I lose everything if I reset my Synology NAS?"
+    a: "A mode 1 reset (password and network) keeps data. A mode 2 reset reinstalls DSM and normally keeps volumes, but if the volume is already damaged, a reinstall or \"repair\" can make it worse. Don't reset a NAS with a crashed volume before the data is safe."
+  - q: "My Synology box died. Are the drives OK?"
+    a: "Often, yes. Moving the drives, in the same order, into the same or a compatible Synology model can work if only the box failed. If the drives themselves are failing, have them imaged instead."
+  - q: "Can you recover SHR volumes?"
+    a: "Yes. SHR is built from Linux RAID and LVM layers; we reassemble those from images of the drives, including Btrfs and ext4 volumes."
+  - q: "The volume says \"Crashed\". Should I click Repair?"
+    a: "Not if the data matters and there's no current backup. A repair writes to the drives and is risky when more than one drive is weak."
+related:
+  - /blog/synology-volume-crashed
+  - /services/nas-recovery
+  - /services/nas-recovery/qnap
+  - /services/raid-recovery/raid-5
+realQuestion:
+  title: "Volume crashed. What to do?"
+  subreddit: r/synology
+  url: https://www.reddit.com/r/synology/comments/1lmmb28/volume_crashed_what_to_do/
+---
+
+## Check this first (read-only)
+
+Our step-by-step guide covers it in detail: [Synology volume crashed? What to do first](/blog/synology-volume-crashed). In short:
+
+1. In **Storage Manager**, note the volume and pool status and which drives show errors.
+2. If the volume is **read-only but accessible**, copy the most important shares off **once**, smallest and most important first.
+3. Then stop.
+
+<StopCallout>
+**Don't click Repair, don't add or swap drives to start a rebuild, don't reinstall DSM, and don't run a mode 2 reset** on a crashed volume. Don't pull drives without labelling their bay numbers.
+</StopCallout>
+
+## What usually went wrong
+
+| Status | What it means |
+|---|---|
+| Degraded | One drive failed; the volume still works but has no redundancy |
+| Crashed | Too many drives or file-system damage: the volume is offline |
+| Read-only | DSM protected the volume after errors — copy data off now |
+| NAS won't boot / no beep | The box failed; drives may be fine |
+
+<Diagram name="synology-shr-layers" />
+
+## How we recover a Synology
+
+1. **Free evaluation** — send every drive labelled by bay, and the NAS model.
+2. **Fixed quote.**
+3. **Image every drive**, failing ones repaired first.
+4. **Reassemble the RAID/SHR and LVM layers** from the images and recover the Btrfs or ext4 volume.
+5. **You see the file list** before you pay.
+
+<RealQuestion />
+
+Our answer: check whether the volume is readable and copy the most important data off once. If it isn't, don't click Repair or reset the NAS — have the drives imaged.
+
+<Process />
+
+<CostDrivers />
+
+<QuoteCTA />

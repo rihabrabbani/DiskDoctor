@@ -1,0 +1,87 @@
+---
+type: problem
+url: /services/hard-drive-recovery/short-dst-failed
+parent: /services/hard-drive-recovery
+region: shared
+status: new
+metaTitle: "Short DST Check Failed: Save Your Data First | Disk Doctors"
+description: "\"Hard drive Short DST check failed\" means the drive failed its own self-test. Back up now or stop using it. What it means, what's safe, what's next."
+h1: "Hard drive \"Short DST check failed\": what to do first"
+answer: "\"Short DST check failed\" means the hard drive ran its built-in self-test and found a fault it can't work around — usually failing read/write heads or a growing number of bad areas. The drive is on its way out. If it still boots, copy your most important files off once, now; if it doesn't, stop and let a lab image it."
+review: C14
+reviewAlt: C1
+photo: P2
+schema: Service
+updated: 2026-12-01
+faq:
+  - q: "What is a Short DST check?"
+    a: "DST stands for Drive Self Test. It's a quick test built into the hard drive's own firmware that checks the heads, the electronics and a sample of the disk surface. HP laptops run it from the HP PC Hardware Diagnostics screen, which is why the message is most often seen on HP machines."
+  - q: "Can a hard drive that failed the Short DST be fixed?"
+    a: "The drive itself shouldn't be trusted again; replace it. The data on it is usually still recoverable, especially if you stop using the drive soon after the test fails."
+  - q: "How do I fix \"hard drive Short DST check failed\" on an HP laptop?"
+    a: "There's no software fix for a failed self-test: the fault is in the drive. Save your data, then replace the drive (HP's diagnostics give a failure ID you can use for a warranty claim). Reinstalling Windows on the failing drive doesn't fix it and overwrites data."
+  - q: "Should I run the test again?"
+    a: "No. Each extended test reads large parts of a drive that's already failing. One failed result is enough."
+  - q: "Is my data gone if the Short DST failed?"
+    a: "Usually not. The test failing means the drive can't be relied on, not that the files are erased. Recovery gets harder the longer a failing drive keeps running."
+related:
+  - /services/hard-drive-recovery/boot-device-not-found
+  - /services/laptop-data-recovery
+  - /services/hard-drive-recovery/clicking
+  - /services/hard-drive-recovery/corrupted
+realQuestion:
+  title: "Is it safe to use a HDD that has failed short DST?"
+  subreddit: r/DataHoarder
+  url: https://www.reddit.com/r/DataHoarder/comments/jhb1wu/is_it_safe_to_use_a_hdd_that_has_failed_short_dst/
+---
+
+<StopCallout>
+**Don't re-run the test, don't run "repair" tools, and don't reinstall Windows on this drive.** A drive that fails its own self-test gets worse with every hour of hard reading.
+</StopCallout>
+
+## What the message means
+
+Every modern hard drive can test itself. The **Short DST** checks the electronics, the heads and a sample of the surface in a minute or two. When it fails, the drive is reporting a fault it can't hide:
+
+- **Failing read/write heads** — the most common cause; often followed later by clicking.
+- **Bad areas spreading** on the surface the data sits on.
+- **Damage from a drop or knock** while the laptop was running.
+
+You'll most often see it on HP laptops, which run the test from **HP PC Hardware Diagnostics** (press F2 at start-up) and show a failure ID.
+
+## What to do, based on what the computer still does
+
+| What you see | Do this |
+|---|---|
+| Windows still starts normally | Copy your most important files to another drive or cloud **once**, smallest and most important first. No full backups or cloning apps. Then shut down. |
+| Windows starts but is very slow, freezes, or the drive clicks | Shut down now. Don't try to copy more. |
+| "Boot device not found" or it won't start | Stop. The drive needs to be imaged by a lab. |
+
+## Why "just reinstall Windows" is the wrong fix
+
+A reinstall writes gigabytes onto a drive that's failing and overwrites the areas where your old files sit. It also doesn't fix the drive — the self-test will fail again.
+
+<Diagram name="dst-decision" />
+
+## How the lab gets the data off
+
+1. **Free evaluation** on lab hardware, so the drive isn't stressed by a normal PC.
+2. **Fixed quote** before any work.
+3. **Image first:** a sector-by-sector copy that reads the healthy areas first and comes back to weak areas carefully. If the heads are failing, they're replaced in a clean environment.
+4. **You see the file list before you pay**, and your files come back on a healthy drive.
+
+<RealQuestion />
+
+Our answer: no. Copy the most important files off once if it still works, then retire the drive. If it doesn't work, stop and have it imaged.
+
+<Process />
+
+<CostDrivers />
+
+## Why Disk Doctors
+
+- **Free evaluation, fixed quote, no data no charge.**
+- **Walk in** in Columbia, MD or Tysons, VA, or use **free pickup** or **free shipping both ways**.
+- Laptops of every brand: we work on the drive, so it doesn't matter whether it's an HP, Dell or Lenovo.
+
+<QuoteCTA />

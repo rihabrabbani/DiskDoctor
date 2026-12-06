@@ -1,0 +1,82 @@
+---
+type: problem
+url: /services/raid-recovery/raid-5
+parent: /services/raid-recovery
+region: shared
+status: new
+metaTitle: "RAID 5 Data Recovery: Two Drives Failed | Disk Doctors"
+description: "RAID 5 failed with two drives, or the rebuild failed? Don't rebuild again. What happened, what not to do, and how a lab recovers the array from images."
+h1: "RAID 5 data recovery: two drives failed or rebuild failed"
+answer: "RAID 5 survives one failed drive. If a second drive drops out — often during the rebuild — the volume goes offline, but the data is usually still recoverable. Stop: don't force drives online, don't start another rebuild, and don't initialise anything. A lab images every member disk and rebuilds the array from the images."
+review: C24
+reviewAlt: C30
+photo: P17
+schema: Service
+updated: 2026-12-01
+faq:
+  - q: "How many drives can I lose in RAID 5?"
+    a: "One. RAID 5 stores parity so it can rebuild a single failed drive. With two drives gone at once, the array can't rebuild itself, but a lab can usually reconstruct it from the drives you have."
+  - q: "How long does it take to rebuild a RAID 5 drive?"
+    a: "Hours to days, depending on drive size and load. That long, heavy read is exactly when a second weak drive tends to fail, which is why a failed rebuild is so common."
+  - q: "My RAID 5 rebuild failed. Can the data be recovered?"
+    a: "Usually, yes, if nobody has re-initialised the array or forced the wrong drives online. Every disk is imaged, including the ones marked failed, and the array is rebuilt virtually from the images."
+  - q: "Should I send all the drives, even the ones marked failed?"
+    a: "Yes, every drive, labelled with its slot number, plus the controller or NAS model. A drive marked failed often still holds data needed for the rebuild."
+  - q: "Should I force the failed drive back online?"
+    a: "No. If the drive dropped out earlier, its data is stale; forcing it online can corrupt the volume when the controller writes to it."
+related:
+  - /services/raid-recovery
+  - /services/nas-recovery
+  - /services/server-recovery
+  - /services/nas-recovery/synology
+  - /services/nas-recovery/qnap
+realQuestion:
+  title: "Raid 5 - 2 failed drives - no way to get data, right?"
+  subreddit: r/HomeServer
+  url: https://www.reddit.com/r/HomeServer/comments/1qpd85n/raid_5_2_failed_drives_no_way_to_get_data_right/
+redirectsFrom:
+  - /blog/raid-5-failed-two-drives
+---
+
+<StopCallout>
+**Don't rebuild again, don't force drives online, don't initialise or "recreate" the array, and don't run file-system repair on the volume.** Power the system down and label each drive with its slot number.
+</StopCallout>
+
+## What happened
+
+RAID 5 spreads data and parity across all the drives. One drive can fail and the array keeps working ("degraded"). A rebuild then reads every sector of every remaining drive to recreate the missing one. If another drive has weak areas, it fails under that load, and the array goes offline.
+
+<Diagram name="raid5-rebuild-failure" />
+
+## What to do now
+
+1. **Shut down** the server or NAS cleanly if you can.
+2. **Label every drive** with its slot (1, 2, 3…) before removing anything.
+3. **Note what happened**, in order: which drive failed first, when the rebuild started, what errors appeared, anything tried since.
+4. **Note the controller or NAS model** and RAID settings if you know them.
+
+## How we recover a RAID 5
+
+1. **Free evaluation** of every member drive.
+2. **Fixed quote** before any work.
+3. **Image every drive** — failed ones repaired first (heads in a clean environment, firmware, boards).
+4. **Rebuild the array virtually** from the images: drive order, block size, parity pattern and which drive dropped first.
+5. **Recover the volume** and give you the file list, with folder structure, before you pay.
+
+Nothing is written to your original drives.
+
+<RealQuestion />
+
+Our answer: usually there is a way. Don't rebuild or force drives online; image every member disk and rebuild the array from the images.
+
+<Process />
+
+## For businesses
+
+We keep a chain-of-custody record on request and can prioritise a down server. Call the 24/7 line for an emergency.
+
+<CostDrivers />
+
+Number of drives, their size, how many need hardware work, and the file system all affect the quote.
+
+<QuoteCTA />

@@ -1,0 +1,61 @@
+---
+type: problem
+url: /services/virtual-recovery/vmware-datastore
+parent: /services/virtual-recovery
+region: shared
+status: new
+metaTitle: "VMware Datastore Inaccessible: VMFS Recovery | Disk Doctors"
+description: "VMware datastore inaccessible or VMFS corrupted after a RAID or SAN failure? What not to do, and how a lab recovers VMDK files and the VMs inside."
+h1: "VMware datastore inaccessible: VMFS data recovery"
+answer: "An inaccessible VMware datastore usually means the storage under it failed (a RAID, SAN or disk) or the VMFS metadata was damaged. The virtual machines' VMDK files are often still intact on the disks. Don't reformat the datastore or re-add the LUN as new; a lab images the underlying storage, rebuilds VMFS and extracts the VMs."
+review: C24
+photo: P3
+schema: Service
+updated: 2026-12-01
+faq:
+  - q: "Can a corrupted VMFS datastore be recovered?"
+    a: "Usually, yes. VMFS metadata can be rebuilt from images of the disks, and VMDK files can be extracted even when the datastore won't mount."
+  - q: "Can you recover a single VM or a single file?"
+    a: "Yes. Once the VMDK is recovered, we can mount it and recover files from inside the guest operating system (NTFS, ext4, XFS and others)."
+  - q: "The datastore disappeared after a RAID failure. What first?"
+    a: "Treat it as a RAID recovery: don't rebuild or initialise the array, and keep every disk in its slot order. The VMs come back once the array is reconstructed."
+  - q: "Do you handle Hyper-V too?"
+    a: "Yes, including VHDX recovery from failed Hyper-V hosts and storage."
+related:
+  - /services/virtual-recovery
+  - /services/server-recovery
+  - /services/raid-recovery
+  - /services/raid-recovery/raid-5
+---
+
+<StopCallout>
+**Don't format or re-create the datastore, don't "add storage" on the LUN as a new datastore, and don't rebuild or initialise the RAID underneath.** Those overwrite the VMFS structures that point to your VMs.
+</StopCallout>
+
+## Why a datastore goes inaccessible
+
+| Cause | What it looks like |
+|---|---|
+| RAID or SAN failure underneath | Datastore greyed out or gone; LUN missing |
+| VMFS metadata damage | LUN visible, datastore won't mount |
+| Snapshot chain broken | VM won't start; delta VMDKs orphaned |
+| Accidental deletion or reformat | Datastore empty or new |
+
+<Diagram name="vmfs-stack" />
+
+## What to send and tell us
+
+The host's storage (every disk, labelled by slot) or the SAN/NAS disks; the ESXi version; the RAID level; and which VMs matter most. For businesses, we keep a chain-of-custody record on request.
+
+## How we recover it
+
+1. **Free evaluation** and **fixed quote**.
+2. **Image every disk**, repairing failing ones first.
+3. **Rebuild the RAID** virtually, then **rebuild VMFS** and extract the VMDK files.
+4. **Recover the guest file systems** if needed, and give you the list of VMs and files before you pay.
+
+<Process />
+
+<CostDrivers />
+
+<QuoteCTA />

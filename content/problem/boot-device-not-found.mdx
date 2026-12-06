@@ -1,0 +1,70 @@
+---
+type: problem
+url: /services/hard-drive-recovery/boot-device-not-found
+parent: /services/hard-drive-recovery
+region: shared
+status: new
+metaTitle: "Boot Device Not Found: Save Your Files | Disk Doctors"
+description: "Laptop says \"Boot device not found\" or \"No bootable device\" (HP 3F0)? Safe checks, what not to do, and how to get your files back if the drive failed."
+h1: "\"Boot device not found\": how to get your files back"
+answer: "\"Boot device not found\" (HP error 3F0) or \"No bootable device\" means the computer can't find the drive it starts from. Sometimes it's a BIOS setting or a loose connection; often the drive has failed. Check the BIOS once, but don't reinstall Windows — if the drive is failing, a lab should image it first."
+review: C1
+reviewAlt: C14
+photo: P2
+schema: Service
+updated: 2026-12-01
+faq:
+  - q: "What does \"Boot device not found\" mean on an HP laptop?"
+    a: "HP shows it as error 3F0: the laptop couldn't find a drive to start from. It can be a boot-order setting, a loose drive after a knock, or a failed drive. HP's built-in diagnostics (F2 at start-up) can test the drive."
+  - q: "Is my data gone?"
+    a: "Usually not. The message only says the computer can't start from the drive. If the drive is failing, the data is still recoverable as long as it isn't overwritten or run hard."
+  - q: "Should I reinstall Windows?"
+    a: "Not until your files are safe. A reinstall writes over large parts of the drive, and if the drive is failing it won't fix the problem anyway."
+  - q: "The drive isn't listed in the BIOS. What now?"
+    a: "Then the drive isn't answering at all. That's a hardware failure; stop trying to start the laptop and have the drive evaluated."
+related:
+  - /services/hard-drive-recovery/short-dst-failed
+  - /services/laptop-data-recovery
+  - /services/hard-drive-recovery/not-detected
+  - /services/hard-drive-recovery/corrupted
+realQuestion:
+  title: "HP laptop showing “Boot Device Not Found – Hard Disk (3F0)” how can I fix this?"
+  subreddit: r/pchelp
+  url: https://www.reddit.com/r/pchelp/comments/1xu5vgg/hp_laptop_showing_boot_device_not_found_hard_disk/
+---
+
+## Safe checks (two minutes)
+
+1. **Open the BIOS/UEFI setup** (F2, F10 or Del at start-up). Is the drive listed?
+2. If it's listed, check the **boot order** has the drive first. Save and restart once.
+3. On HP, run **HP PC Hardware Diagnostics** (F2) → hard drive check. If it fails, see [Short DST check failed](/services/hard-drive-recovery/short-dst-failed).
+4. If the laptop was recently knocked or dropped, assume the drive is damaged.
+
+<StopCallout>
+**Don't reinstall Windows, don't run "Startup Repair" over and over, and don't keep restarting** if the drive is missing from the BIOS or the laptop is clicking.
+</StopCallout>
+
+## What the message usually means
+
+| What you find | Likely cause |
+|---|---|
+| Drive listed, boot order wrong | Setting changed (update, reset) — fixable |
+| Drive listed, still won't boot | Damaged boot files or file system: logical recovery |
+| Drive not listed | Drive failed or disconnected |
+| Clicking, or diagnostics failed | Failing drive: lab job |
+
+<Diagram name="boot-device-triage" />
+
+## Getting the files back
+
+Whether it's an HDD or an SSD, we take the drive out, image it on lab hardware, and recover your files from the image. Failed heads are replaced in a clean environment; SSDs are handled on dedicated tools. You see the file list before you pay, and your files come back on a healthy drive so the laptop can be repaired or replaced.
+
+<RealQuestion />
+
+Our answer: check the BIOS and boot order once and run HP's drive test. If the drive is missing or fails the test, don't reinstall Windows — save the files first.
+
+<Process />
+
+<CostDrivers />
+
+<QuoteCTA />

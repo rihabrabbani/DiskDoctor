@@ -31,36 +31,28 @@ export const blogSlugRenames: Record<string, string> = {
   'understanding-data-recovery-options-for-business-continuity-2': 'understanding-data-recovery-options-for-business-continuity',
 };
 
-export const REDIRECTS: Redirect[] = [
-  { source: '/home', destination: '/', statusCode: 308, active: true, note: 'Old homepage alias' },
-  ...Object.entries(blogSlugRenames).map(([oldSlug, newSlug]) => ({
-    source: `/blog/${oldSlug}`,
-    destination: `/blog/${newSlug}`,
-    statusCode: 301 as const,
-    active: true,
-    note: 'Blog slug rename (P2 cleanup, Nov 2026)',
-  })),
-
-  // Consolidations (brief R1.9): off until the target page exists.
+// Consolidations (brief R1.9): off until the target page exists. R2.4 (7 Dec 2026): the clicking, RAID 5 and
+// Maryland ones are on, in the commit that publishes their pages. Power surge stays off (task 431: the post stays).
+const CONSOLIDATIONS: Redirect[] = [
   {
     source: '/blog/hard-drive-clicking-causes-and-recovery-solutions',
     destination: '/services/hard-drive-recovery/clicking',
     statusCode: 301,
-    active: false,
+    active: true,
     note: 'Consolidate into the clicking problem page',
   },
   {
     source: '/blog/why-is-my-external-hard-drive-clicking',
     destination: '/services/hard-drive-recovery/clicking',
     statusCode: 301,
-    active: false,
+    active: true,
     note: 'Consolidate into the clicking problem page',
   },
   {
     source: '/blog/raid-5-failed-two-drives',
     destination: '/services/raid-recovery/raid-5',
     statusCode: 301,
-    active: false,
+    active: true,
     note: 'Consolidate into the RAID 5 problem page',
   },
   {
@@ -74,9 +66,24 @@ export const REDIRECTS: Redirect[] = [
     source: '/blog/data-recovery-for-maryland-residents-common-scenarios-solutions',
     destination: '/data-recovery-maryland',
     statusCode: 301,
-    active: false,
+    active: true,
     note: 'Consolidate into the Maryland state hub',
   },
+];
+
+// A renamed "-2" slug whose post was consolidated goes straight to the final page (one hop, no chain).
+const finalTarget = (path: string) => CONSOLIDATIONS.find((r) => r.active && r.source === path)?.destination ?? path;
+
+export const REDIRECTS: Redirect[] = [
+  { source: '/home', destination: '/', statusCode: 308, active: true, note: 'Old homepage alias' },
+  ...Object.entries(blogSlugRenames).map(([oldSlug, newSlug]) => ({
+    source: `/blog/${oldSlug}`,
+    destination: finalTarget(`/blog/${newSlug}`),
+    statusCode: 301 as const,
+    active: true,
+    note: 'Blog slug rename (P2 cleanup, Nov 2026)',
+  })),
+  ...CONSOLIDATIONS,
 ];
 
 export const activeRedirects = () => REDIRECTS.filter((r) => r.active);

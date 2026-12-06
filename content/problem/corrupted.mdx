@@ -1,0 +1,63 @@
+---
+type: problem
+url: /services/hard-drive-recovery/corrupted
+parent: /services/hard-drive-recovery
+region: shared
+status: new
+metaTitle: "Corrupted Hard Drive, RAW or Needs Formatting | Disk Doctors"
+description: "Drive shows as RAW, asks to be formatted, or files won't open? Don't format or run repairs. What corruption means and how the data is recovered."
+h1: "Corrupted hard drive: RAW, \"needs to be formatted\", files won't open"
+answer: "When a drive shows as RAW or Windows says it needs to be formatted, the file system — the index of where files live — is damaged, but the files themselves are usually still there. Don't format it or run repair tools that write to it. A lab images the drive and rebuilds the files from the image."
+review: C14
+reviewAlt: C3
+photo: P2
+schema: Service
+updated: 2026-12-01
+faq:
+  - q: "Can a corrupted hard drive be repaired?"
+    a: "The file system can often be rebuilt from a copy of the drive. Repairing it in place with CHKDSK or similar tools can work on a healthy drive but can also overwrite file records, so if the files matter, recover them first."
+  - q: "Windows says \"You need to format the disk\". What should I do?"
+    a: "Click Cancel. Formatting creates a new, empty file system over the old one. The data is still recoverable after a quick format, but it's harder."
+  - q: "Is corruption a hardware or software problem?"
+    a: "Either. Sudden power loss or unplugging without ejecting causes logical corruption. Bad areas on a failing drive cause corruption too, and then the drive itself needs care. A slow, noisy or freezing drive points to hardware."
+  - q: "Can I use free recovery software?"
+    a: "On a healthy drive that's quiet and fast, sometimes. Install it on a different drive and save results to a different drive. If the drive is slow or makes noise, don't."
+related:
+  - /services/hard-drive-recovery/not-detected
+  - /services/hard-drive-recovery/short-dst-failed
+  - /guides/data-recovery-software-vs-professional
+  - /services/file-recovery
+  - /services/windows-recovery
+---
+
+<StopCallout>
+**Don't format, don't run CHKDSK /f or "repair", and don't save anything new to this drive.** Each of those writes to the drive and can overwrite what you're trying to get back.
+</StopCallout>
+
+## What "corrupted" means
+
+A drive stores two things: your files, and an index (the file system) that says where each file is. Corruption usually means the index is damaged. The computer can't find the files, so it calls the drive RAW, shows 0 bytes, or offers to format it.
+
+Common causes: unplugging an external drive without ejecting, a power cut, a crash during a write, malware, or bad areas on a failing drive.
+
+## Logical or physical?
+
+| Signs | What it points to |
+|---|---|
+| Drive is quiet and fast, just won't open | Logical corruption: the simplest kind of recovery |
+| Slow, freezes, clicks, copying fails | Physical problem causing the corruption: handle as a failing drive |
+| Started after a drop | Physical |
+
+<Diagram name="filesystem-index" />
+
+## How the lab recovers it
+
+We make a full sector-by-sector image first, so nothing is ever written to your drive. The file system is rebuilt from the image, or files are found by their content where the index is gone. You check the file list, with folder names where they survive, before you pay.
+
+<Process />
+
+<CostDrivers />
+
+Logical recoveries from a healthy drive are at the simpler end; corruption caused by a failing drive costs more because the drive needs hardware work first.
+
+<QuoteCTA />

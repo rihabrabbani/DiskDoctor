@@ -1,0 +1,69 @@
+---
+type: problem
+url: /services/mac-recovery/folder-question-mark
+parent: /services/mac-recovery
+region: shared
+status: new
+metaTitle: "Mac Folder with Question Mark: Save Data | Disk Doctors"
+description: "MacBook or iMac shows a flashing folder with a question mark? What it means, the safe checks, what not to do, and how to recover your files."
+h1: "Mac flashing folder with a question mark"
+answer: "A flashing folder with a question mark means your Mac can't find its startup disk. Sometimes the startup disk setting is wrong; often the drive or its cable has failed. Try selecting the startup disk once, but don't erase or reinstall macOS until your files are safe."
+review: C31
+reviewAlt: C27
+photo: P4
+schema: Service
+updated: 2026-12-01
+faq:
+  - q: "What does the flashing folder with a question mark mean?"
+    a: "The Mac started but couldn't find a disk with a working copy of macOS. Causes range from a wrong startup disk setting to damaged system files, a failed drive cable (common on some older MacBook Pros) or a failed drive."
+  - q: "Can I fix it without losing data?"
+    a: "If it's only the startup disk setting, yes: choose the disk and restart. Reinstalling macOS over a damaged system is possible but risky for data; erasing the disk deletes it. Recover first if you're unsure."
+  - q: "Is my data gone?"
+    a: "Usually not. The Mac can't start from the disk, but the files are often still on it. The risk comes from erasing, reinstalling or running a failing drive for hours."
+  - q: "Does this happen on M1 and newer Macs?"
+    a: "It's most common on older Intel Macs with removable drives. Apple silicon Macs show different startup errors, but the advice is the same: don't erase, get the data first."
+related:
+  - /services/mac-recovery
+  - /services/mac-recovery/macbook-water-damage
+  - /services/hard-drive-recovery/not-detected
+  - /services/ssd-recovery
+realQuestion:
+  title: "Anyone know what this Folder with a question mark means on the Mac book pro."
+  subreddit: r/mac
+  url: https://www.reddit.com/r/mac/comments/omd6cm/anyone_know_what_this_folder_with_a_question_mark/
+---
+
+## Safe checks
+
+1. **Choose the startup disk:** on Intel Macs, restart holding **Option (⌥)** and see if your disk appears. Select it once.
+2. **Disk Utility in Recovery (Cmd-R):** does the internal disk appear? Look, don't fix.
+3. **Recent drop, spill, or a drive swap?** Assume hardware.
+
+<StopCallout>
+**Don't erase the disk, don't reinstall macOS, and don't run First Aid repeatedly** if the disk is missing, greyed out or slow. If Disk Utility doesn't see the drive at all, stop.
+</StopCallout>
+
+## What's usually behind it
+
+| What you find | Likely cause |
+|---|---|
+| Disk appears with Option key, starts fine | Startup disk setting — fixed |
+| Disk appears but won't start | Damaged macOS or file system |
+| Disk missing in Disk Utility | Failed drive or drive cable |
+| Clicking (older MacBooks/iMacs) | Failing hard drive |
+
+## How we recover it
+
+We test the drive (and the cable, on older MacBook Pros), image it on lab hardware, and recover files from the image, so nothing is written to your Mac. On models with soldered storage we work through the board. You see the file list before you pay.
+
+<Diagram name="mac-startup-disk" />
+
+<RealQuestion />
+
+Our answer: the Mac can't find its startup disk. Try selecting it once; if the disk is missing in Disk Utility, stop and recover the data before any reinstall.
+
+<Process />
+
+<CostDrivers />
+
+<QuoteCTA />

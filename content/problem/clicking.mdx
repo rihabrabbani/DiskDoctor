@@ -1,0 +1,102 @@
+---
+type: problem
+url: /services/hard-drive-recovery/clicking
+parent: /services/hard-drive-recovery
+region: shared
+status: new
+metaTitle: "Clicking Hard Drive Data Recovery | Disk Doctors"
+description: "Hard drive clicking? Unplug it now. What the click means, what not to try, and how a lab recovers data from clicking internal and external drives."
+h1: "Clicking hard drive data recovery"
+answer: "A repeating click is usually the drive's heads failing to read and resetting — a mechanical fault, not a software problem. Unplug the drive now: every power-on can damage the surface your data is on. A lab images the drive with hardware that limits retries, replacing the heads in a clean environment if needed."
+review: C15
+reviewAlt: C16
+photo: P8
+schema: Service
+updated: 2026-12-01
+faq:
+  - q: "Can data be recovered from a clicking hard drive?"
+    a: "In most cases, yes, if the drive is unplugged early. The click usually means the heads can't read, not that the data is gone. The risk is the heads scraping the platters while the drive keeps retrying, so the sooner it stops being powered, the better the odds."
+  - q: "Why is my external hard drive clicking?"
+    a: "For the same reasons an internal drive clicks: worn or damaged heads after age or a drop, a weak power supply, or a failing board. Sometimes the USB enclosure board is failing instead and the disk inside is fine. You can't tell from the outside, so unplug it either way."
+  - q: "Will freezing or tapping a clicking drive fix it?"
+    a: "No. Freezing causes condensation inside the drive and tapping can knock the heads onto the platters. Both reduce what a lab can recover."
+  - q: "Should I run CHKDSK or recovery software on a clicking drive?"
+    a: "No. Scanning tools read the whole drive hard and for hours, which a failing head can't survive. A lab makes a sector-by-sector image first, with retries limited, and recovers files from the image."
+  - q: "How much does clicking hard drive recovery cost?"
+    a: "It depends on whether the heads must be replaced and how much data is on the drive. Disk Doctors evaluates it for free, gives a fixed quote before any work, and charges nothing for the recovery if no data comes back."
+  - q: "Is the clicking always the drive dying?"
+    a: "A steady repeating click while the drive tries to start is a mechanical failure. A single tick when you plug it in, then silence and \"USB device not recognized\", is often the enclosure's USB board. Both are jobs for a lab; the second is usually simpler."
+related:
+  - /services/hard-drive-recovery/not-spinning
+  - /services/hard-drive-recovery/beeping
+  - /services/hard-drive-recovery/dropped
+  - /services/external-hard-drive-recovery
+  - /services/hard-drive-repair
+realQuestion:
+  title: "Want to recover data from a clicking drive, what are my options?"
+  subreddit: r/datarecovery
+  url: https://www.reddit.com/r/datarecovery/comments/zertut/want_to_recover_data_from_a_clicking_drive_what/
+redirectsFrom:
+  - /blog/hard-drive-clicking-causes-and-recovery-solutions
+  - /blog/why-is-my-external-hard-drive-clicking
+---
+
+<StopCallout>
+**Unplug the drive now.** Don't restart it "one more time", don't run CHKDSK, Disk Utility First Aid or recovery apps, and don't freeze, tap or open it. A clicking head that keeps retrying can scratch the platters, and scratched platters are where recoveries fail.
+</StopCallout>
+
+## What the click actually is
+
+On a spinning hard drive, the heads float a few nanometres above the platters and read position marks to know where they are. A repeating click is the heads failing to find those marks, parking, and trying again. The usual causes:
+
+- **Worn or damaged heads** — age, heat, or a knock while running.
+- **A drop** — even a short fall can bend the heads.
+- **Stuck heads or motor** — often a click followed by a buzz.
+- **Not enough power** — common with external drives on a weak USB port or a failing adapter.
+- **A failing board or firmware fault** — less common, and often recoverable without opening the drive.
+
+## External drives: the box or the disk?
+
+External drives click for the same reasons. But sometimes it's the cheap USB board in the enclosure that's failing while the disk inside is healthy. A single tick at plug-in, then silence, points that way; a steady repeating click points to the disk. Bring the **whole unit** — some enclosures encrypt the data on their board, and pulling the disk out yourself can make it unreadable.
+
+## What not to do
+
+| Tempting | Why it hurts |
+|---|---|
+| Restart and try again | Each spin-up is another chance for the heads to touch the platters |
+| Recovery software or CHKDSK | Hours of hard reading on a head that's already failing |
+| Freezer trick | Condensation inside the drive |
+| Tapping or "unsticking" it | Can knock the heads onto the surface |
+| Opening the case | Dust on the platters; a lab may not be able to recover after |
+
+<Diagram name="clicking-head-retry" />
+
+## How the lab recovers a clicking drive
+
+1. **Free evaluation:** we test the drive with lab hardware, not a desktop PC, and tell you what failed.
+2. **Fixed quote** before any paid work.
+3. **Imaging with controlled retries:** the drive is copied sector by sector; weak areas are skipped and revisited, instead of hammering them.
+4. **Head replacement if needed:** matching donor heads are fitted in a clean environment, then imaging continues.
+5. **You check the file list** before you pay, and the data comes back on a healthy drive.
+
+<RealQuestion />
+
+Our answer: unplug it, skip software and freezer tricks, and choose a lab that evaluates for free, images the drive with controlled retries and fixes the quote before any work.
+
+<Process />
+
+## Is a clicking drive worth sending to a lab?
+
+If the files matter, yes — but pick a lab that images first and quotes before working, and stop powering the drive while you decide. Don't let anyone run scans on it "to see what's there".
+
+<CostDrivers />
+
+Head replacement is the biggest driver on a clicking drive; how full the drive is affects imaging time.
+
+## Why bring a clicking drive to Disk Doctors
+
+- **Walk in** at the lab in Columbia, MD or the office in Tysons, VA, or use **free pickup** or **free shipping both ways** (ship in a padded box, not a bubble mailer).
+- **No data, no charge.** **Fixed quote**, held even if more work is needed.
+- **See your files before you pay.**
+
+<QuoteCTA />

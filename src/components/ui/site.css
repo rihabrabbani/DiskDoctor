@@ -366,6 +366,13 @@
   /* Mobile sticky bar (phones and small tablets) */
   .dd-sticky-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 8px var(--gutter) calc(8px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: #fff; }
   .dd-sticky-bar .dd-btn { min-height: 48px; padding: 0 10px; font-size: 15px; }
+  /* Part B, B2: "Phones answered 24/7" caption row above the two buttons (~19px with its gap). The site footer gets
+     the same extra room below lg, so the bar still never covers the last content (the body's pb-16 is shared with
+     the /lp pages, which keep their own bar and spacing). */
+  .dd-sticky-bar { row-gap: 4px; }
+  .dd-sticky-bar-caption { grid-column: 1 / -1; margin: 0; font-size: 12.5px; line-height: 1.2; text-align: center; color: var(--muted); }
+  @media (max-width: 1023px) { .dd-footer { padding-bottom: calc(32px + 24px); } }
+  .dd-footer-note { display: block; margin-top: 2px; font-size: 13px; color: var(--muted); }
   @media (min-width: 1024px) { .dd-sticky-bar { display: none; } }
 
   /* QA mobile sweep, check C (page wider than the screen, WebKit and Chromium):

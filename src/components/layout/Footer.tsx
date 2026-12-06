@@ -70,6 +70,8 @@ export default function Footer() {
                 <ul>
                   <li>
                     <a href={phone.tel}>{phone.display}</a>
+                    {/* Part B, B2: the phone line is answered 24/7; the offices keep their walk-in hours. */}
+                    <span className="dd-footer-note">Phones answered 24/7</span>
                   </li>
                   <li>
                     <a href={`mailto:${EMAIL}`}>{EMAIL}</a>

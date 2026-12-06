@@ -9,6 +9,8 @@ export default function StickyMobileBar({ virginia = false }: { virginia?: boole
   const phone = sitePhone(virginia);
   return (
     <div data-track-position="sticky_mobile" className="dd-sticky-bar">
+      {/* Part B, B2: caption across both buttons. Never "Open 24/7": walk-in hours stay Mon–Fri. */}
+      <p className="dd-sticky-bar-caption">Phones answered 24/7</p>
       <a href={phone.tel} className="dd-btn dd-btn-outline">
         <Icon name="phone" size={18} />
         Call {phone.display.replace('+1 ', '')}

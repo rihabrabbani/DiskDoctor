@@ -87,7 +87,7 @@ export default function ServicesIndexPage() {
         actions={
           <>
             <Button href="/contact" size="lg">
-              Get a free evaluation
+              Book a free evaluation
             </Button>
             <Button href={PHONE_TEL} variant="outline" size="lg" icon="phone">
               (410) 937-7332
@@ -121,7 +121,7 @@ export default function ServicesIndexPage() {
       <section className="dd-cta" data-track-position="cta_band">
         <div className="dd-container">
           <Button href="/contact" size="lg">
-            Get a free evaluation
+            Book a free evaluation
           </Button>
         </div>
       </section>

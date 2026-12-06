@@ -87,10 +87,10 @@ export default function LocationContact({ location, formHref }: LocationContactP
               <h3 className="dd-h3">Get Your Free Evaluation</h3>
               {formHref ? (
                 <>
-                  <p>Tell us what failed in two quick steps. We reply within one business day.</p>
+                  <p>Tell us what failed. We reply within one business day.</p>
                   <div className="dd-actions">
                     <Button href={formHref} size="lg">
-                      Start your free evaluation
+                      Book your free evaluation
                     </Button>
                   </div>
                   <p className="dd-small dd-muted">Emergencies: call our 24/7 line.</p>

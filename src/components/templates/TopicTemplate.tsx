@@ -38,7 +38,7 @@ const FIXED: Record<string, string> = {
   '/locations': 'All locations',
   '/data-recovery-cost': 'Data recovery cost',
   '/mail-in-data-recovery': 'Ship your drive',
-  '/contact': 'Get a free quote',
+  '/contact': 'Book a free evaluation',
   '/blog': 'Blog',
 };
 

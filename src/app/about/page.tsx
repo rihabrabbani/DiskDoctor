@@ -71,7 +71,7 @@ export default function AboutPage() {
             </p>
             <div className="dd-actions mt-8">
               <Button href="/contact" size="lg">
-                Get a free quote
+                Book a free evaluation
               </Button>
               <Button href={PHONE_TEL} variant="outline" size="lg" icon="phone">
                 {PHONE_DISPLAY}

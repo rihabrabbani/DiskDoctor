@@ -52,7 +52,7 @@ export default function Hero() {
             </p>
             <div className="dd-actions">
               <Button href="/contact" size="lg">
-                Get a free quote
+                Book a free evaluation
               </Button>
               <Button href={PHONE_TEL} variant="outline" size="lg" icon="phone">
                 24/7: (410) 937-7332

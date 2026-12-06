@@ -151,7 +151,9 @@ export default function Header() {
                 Cost
               </Link>
             </li>
-            <li>
+            {/* Part B: with "Free pickup" and the longer button the row is too wide at 1024–1279px, so there "Ship your
+                drive" moves into the Company dropdown (dd-menu-wide / dd-menu-narrow). Mobile menu unchanged. */}
+            <li className="dd-menu-wide">
               <Link href="/mail-in-data-recovery" aria-current={isCurrent('/mail-in-data-recovery')}>
                 Ship your drive
               </Link>
@@ -163,6 +165,9 @@ export default function Header() {
                 </summary>
                 <div className="dd-dropdown">
                   <ul>
+                    <li className="dd-menu-narrow">
+                      <Link href="/mail-in-data-recovery">Ship your drive</Link>
+                    </li>
                     {COMPANY.map((c) => (
                       <li key={c.href}>
                         <Link href={c.href}>{c.label}</Link>
@@ -179,8 +184,12 @@ export default function Header() {
               <Icon name="phone" size={18} />
               <span>{PHONE_DISPLAY.replace('+1 ', '')}</span>
             </a>
-            <Link href="/contact" className="dd-btn dd-btn-primary is-sm">
-              Get a free quote
+            {/* Part B, B3: "Free evaluation" below 640px (short span), the full label above. */}
+            <Link href="/contact" className="dd-btn dd-btn-primary is-sm dd-nav-cta" aria-label="Book a free evaluation">
+              <span className="dd-nav-cta-long">Book a free evaluation</span>
+              <span className="dd-nav-cta-short" aria-hidden="true">
+                Free evaluation
+              </span>
             </Link>
             <button
               type="button"
@@ -239,7 +248,7 @@ export default function Header() {
           ))}
           <div className="dd-actions">
             <Link href="/contact" className="dd-btn dd-btn-primary is-block">
-              Get a free quote
+              Book a free evaluation
             </Link>
             <a href={PHONE_TEL} className="dd-btn dd-btn-outline is-block">
               <Icon name="phone" />

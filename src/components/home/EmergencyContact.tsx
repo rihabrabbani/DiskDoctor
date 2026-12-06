@@ -21,7 +21,7 @@ export default function EmergencyContact() {
           </div>
           <div className="dd-actions">
             <Button href="/contact" size="lg">
-              Get a free evaluation
+              Book a free evaluation
             </Button>
             <Button href={PHONE_TEL} variant="outline" size="lg" icon="phone">
               Call {PHONE_DISPLAY}

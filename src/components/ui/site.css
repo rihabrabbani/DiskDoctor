@@ -336,6 +336,12 @@
   .dd .dd-mobile > .dd-container > a { display: flex; align-items: center; min-height: 52px; border-bottom: 1px solid var(--line); font-size: 17px; font-weight: 600; color: var(--ink); text-decoration: none; }
   .dd-mobile .dd-actions { margin-top: 20px; }
   .dd-nav-phone span { display: none; }
+  /* Part B, B3: header button "Book a free evaluation", "Free evaluation" below 640px. */
+  .dd-nav-cta-short { display: none; }
+  @media (max-width: 1279px) { .dd-menu > li.dd-menu-wide { display: none; } .dd .dd-menu > li > a, .dd .dd-menu > li > details > summary { padding: 0 8px; } }
+  .dd .dd-menu > li > a, .dd .dd-menu > li > details > summary { white-space: nowrap; }
+  @media (min-width: 1280px) { .dd-dropdown li.dd-menu-narrow { display: none; } }
+  @media (max-width: 639px) { .dd-nav-cta-long { display: none; } .dd-nav-cta-short { display: inline; } }
   @media (min-width: 640px) { .dd-nav-phone span { display: inline; } }
   @media (max-width: 380px) { .dd-nav-actions { gap: 4px; } .dd-header .dd-btn.is-sm { padding: 0 10px; font-size: 14px; } }
   @media (min-width: 1024px) {

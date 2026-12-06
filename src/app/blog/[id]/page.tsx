@@ -163,7 +163,7 @@ function ArticleCta() {
         <Link href="/services/raid-recovery">RAID arrays</Link>.
       </p>
       <div className="dd-actions">
-        <Button href="/contact">Get a Free Evaluation</Button>
+        <Button href="/contact">Book a free evaluation</Button>
         <Button href={PHONE_TEL} variant="outline" icon="phone">
           (410) 937-7332
         </Button>
@@ -323,7 +323,7 @@ export default async function BlogPost({ params }: BlogPostProps) {
         </footer>
       </article>
 
-      <CtaBand title="Get a free quote" text="Stop using the failed drive, SSD, or RAID. Power it down and tell us what happened." />
+      <CtaBand title="Book a free evaluation" text="Stop using the failed drive, SSD, or RAID. Power it down and tell us what happened." />
     </PageShell>
   );
 }

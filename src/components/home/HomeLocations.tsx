@@ -56,7 +56,7 @@ export default function HomeLocations() {
               Directions
             </Button>
             <Button href="/contact" size="sm">
-              Get a free evaluation
+              Book a free evaluation
             </Button>
           </div>
         </div>

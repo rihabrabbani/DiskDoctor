@@ -4,14 +4,14 @@ import Button from './Button';
 import { PHONE_DISPLAY, PHONE_TEL } from '@/lib/site';
 
 /**
- * The closing call to action: heading, one line, "Get a free quote" and the phone. Copy comes from the
+ * The closing call to action: heading, one line, "Book a free evaluation" and the phone. Copy comes from the
  * page; the default phone is the main line (Virginia pages pass the Tysons office line).
  */
 export default function CtaBand({
   title,
   text,
   quoteHref = '/contact',
-  quoteLabel = 'Get a free quote',
+  quoteLabel = 'Book a free evaluation',
   phone = PHONE_DISPLAY,
   tel = PHONE_TEL,
   headingLevel = 2,

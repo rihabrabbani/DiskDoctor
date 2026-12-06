@@ -60,7 +60,7 @@ export default function LocationHero({ location, copy, formHref = '/contact' }: 
       actions={
         <>
           <Button href={formHref} size="lg">
-            Free evaluation
+            Book a free evaluation
           </Button>
           <Button href={telHref(phone) || PHONE_TEL} variant="outline" size="lg" icon="phone">
             Call {phone}

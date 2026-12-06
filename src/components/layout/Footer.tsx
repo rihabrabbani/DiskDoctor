@@ -77,7 +77,7 @@ export default function Footer() {
                     <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
                   </li>
                   <li>
-                    <Link href="/contact">Free evaluation form</Link>
+                    <Link href="/contact">Book a free evaluation</Link>
                   </li>
                   <li>
                     <Link href="/free-pickup-and-return">Free pickup &amp; return</Link>

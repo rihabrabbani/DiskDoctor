@@ -44,7 +44,7 @@ export default function BlogPage() {
       <Section flush>
         <BlogPageClient initialBlogs={blogs} />
       </Section>
-      <CtaBand title="Get a free quote" text="Stop using the failed drive, SSD, or RAID. Power it down and tell us what happened." />
+      <CtaBand title="Book a free evaluation" text="Stop using the failed drive, SSD, or RAID. Power it down and tell us what happened." />
     </PageShell>
   );
 }

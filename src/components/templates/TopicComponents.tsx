@@ -91,7 +91,7 @@ export function topicComponents(page: TopicPage, { phone, tel }: { phone: string
     return (
       <section id="quote" className="dd-topic-block dd-topic-wide dd-topic-quote" data-track-position="cta_band">
         <div>
-          <SectionHead title="Get a free quote" intro={page.answer} />
+          <SectionHead title="Book your free evaluation" intro={page.answer} />
           <div className="dd-actions">
             <Button href={tel} variant="outline" size="lg" icon="phone">
               {phone}

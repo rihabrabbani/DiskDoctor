@@ -5,6 +5,11 @@
 // Your state (service_state), Issue Details* (message), plus the hidden dd_ lead-source fields.
 import { HUBSPOT_FORM_ID, HUBSPOT_PORTAL_ID } from '@/lib/site';
 
+/** Brief v2 Part E (7 Dec): SiteLeadForm is one screen (Name, Phone, Email, what happened, drive type) with no
+ *  "Your state" dropdown (optional on the contact form; pages that know it send it). Set to false to bring back
+ *  the two-step form with the state dropdown everywhere. */
+export const SITE_FORM_ONE_STEP = true;
+
 export const SITE_FORM_SUBMIT_URL = `https://api.hsforms.com/submissions/v3/integration/submit/${HUBSPOT_PORTAL_ID}/${HUBSPOT_FORM_ID}`;
 
 /** "What needs recovery?" values, exactly as the contact form has them. "Phone, SD card or USB stick" is a

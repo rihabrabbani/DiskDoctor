@@ -97,7 +97,11 @@ export default function LocationContact({ location, formHref }: LocationContactP
                 </>
               ) : (
                 <>
-                  <SiteLeadForm headingLevel={3} {...(isVirginia(location) ? { va: true, phone: location.phone, tel: telHref(location.phone) } : {})} />
+                  <SiteLeadForm
+                    headingLevel={3}
+                    serviceState={location.state === 'Virginia' ? 'Virginia' : location.state === 'DC' ? 'Washington, DC' : 'Maryland'}
+                    {...(isVirginia(location) ? { va: true, phone: location.phone, tel: telHref(location.phone) } : {})}
+                  />
                   <p className="dd-small dd-muted">We reply within one business day. Emergencies: call our 24/7 line.</p>
                 </>
               )}

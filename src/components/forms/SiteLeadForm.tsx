@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { EMAIL, HUBSPOT_FORM_ID, PHONE_DISPLAY, PHONE_TEL } from '@/lib/site';
 import { readAttr, siteAttributionFields, uuid } from '@/lib/ddAttr';
 import { isValidEmail, isValidPhone, toE164 } from '@/lp/phone';
-import { SITE_DEVICES, SITE_STATES, SITE_SYMPTOMS } from '@/lib/siteForm';
+import { SITE_DEVICES, SITE_FORM_ONE_STEP, SITE_STATES, SITE_SYMPTOMS } from '@/lib/siteForm';
 import './forms.css';
 
 // R1.12: the main site's own lead form. Two steps like the landing pages' form (what failed + device, then
@@ -14,6 +14,9 @@ import './forms.css';
 // R1-D5: the dd_ fields come from GTM's dd_attr cookie like LpForm's (src/lib/ddAttr.ts), and on success the
 // form leaves the same tracking handoff as LpForm (tracking spec section 6, keys as GTM v12 expects):
 // sessionStorage dd_lead + dd_ec, dataLayer dd_form_submit, dd_cta removed.
+// Brief v2 Part E: one screen when SITE_FORM_ONE_STEP (src/lib/siteForm.ts): Name, Phone, Email, "What happened to
+// your drive?", drive type; no state dropdown (the page passes serviceState when it knows it). "What happened" and
+// the drive type stay required: the HubSpot contact form requires Issue Details and What needs recovery?.
 
 type Errors = Partial<Record<'device' | 'firstname' | 'email' | 'phone' | 'details', string>>;
 
@@ -24,6 +27,7 @@ export default function SiteLeadForm({
   va = false,
   presetDevice,
   headingLevel = 2,
+  serviceState,
 }: {
   title?: string;
   phone?: string;
@@ -32,7 +36,10 @@ export default function SiteLeadForm({
   va?: boolean;
   presetDevice?: (typeof SITE_DEVICES)[number]['value'];
   headingLevel?: 2 | 3;
+  /** service_state when the page knows it (location pages); one-step form only, it has no state dropdown. */
+  serviceState?: (typeof SITE_STATES)[number];
 }) {
+  const oneStep = SITE_FORM_ONE_STEP;
   const [step, setStep] = useState<1 | 2>(1);
   const [device, setDevice] = useState<string>(presetDevice ?? '');
   const [symptoms, setSymptoms] = useState<string[]>([]);
@@ -40,7 +47,8 @@ export default function SiteLeadForm({
   const [lastname, setLastname] = useState('');
   const [email, setEmail] = useState('');
   const [phoneValue, setPhoneValue] = useState('');
-  const [state, setState] = useState('');
+  const [state, setState] = useState<string>(oneStep ? (serviceState ?? '') : '');
+  const [fullName, setFullName] = useState('');
   const [details, setDetails] = useState('');
   const [errors, setErrors] = useState<Errors>({});
   const [sending, setSending] = useState(false);
@@ -73,6 +81,14 @@ export default function SiteLeadForm({
 
   const validate = (): Errors => {
     const found: Errors = {};
+    if (oneStep) {
+      if (!fullName.trim()) found.firstname = 'Enter your name.';
+      if (!isValidPhone(phoneValue)) found.phone = 'Enter a phone number with area code.';
+      if (!isValidEmail(email)) found.email = 'Enter a valid email address.';
+      if (!details.trim()) found.details = 'Tell us briefly what happened.';
+      if (!device) found.device = 'Choose what needs recovery.';
+      return found;
+    }
     if (!firstname.trim()) found.firstname = 'Enter your first name.';
     if (!isValidEmail(email)) found.email = 'Enter a valid email address.';
     if (!isValidPhone(phoneValue)) found.phone = 'Enter a phone number with area code.';
@@ -82,11 +98,12 @@ export default function SiteLeadForm({
 
   const submit = async (event: FormEvent) => {
     event.preventDefault();
-    if (step === 1) return next();
+    if (!oneStep && step === 1) return next();
     if (sending) return;
     const found = validate();
     setErrors(found);
-    const firstBad = (['firstname', 'email', 'phone', 'details'] as const).find((k) => found[k]);
+    const order = oneStep ? (['firstname', 'phone', 'email', 'details', 'device'] as const) : (['firstname', 'email', 'phone', 'details'] as const);
+    const firstBad = order.find((k) => found[k]);
     if (firstBad) {
       focusField(firstBad);
       return;
@@ -95,6 +112,8 @@ export default function SiteLeadForm({
     setApiFailed(false);
     const attr = readAttr();
     const attribution = siteAttributionFields(attr);
+    // One-step has one Name field: the contact form keeps First Name / Last Name, so split it.
+    const [first, ...rest] = oneStep ? fullName.trim().replace(/\s+/g, ' ').split(' ') : [firstname];
     let ok = false;
     try {
       const res = await fetch('/api/site-lead', {
@@ -103,8 +122,8 @@ export default function SiteLeadForm({
         body: JSON.stringify({
           device,
           symptoms,
-          firstname,
-          lastname,
+          firstname: oneStep ? first : firstname,
+          lastname: oneStep ? rest.join(' ') : lastname,
           email,
           phone: phoneValue,
           state,
@@ -159,6 +178,89 @@ export default function SiteLeadForm({
     ) : null;
   const invalid = (key: keyof Errors) =>
     errors[key] ? { 'aria-invalid': true as const, 'aria-describedby': `sf-${key}-err` } : {};
+
+  if (oneStep) {
+    return (
+      <form ref={formRef} className="dd-sf is-onestep" onSubmit={submit} noValidate aria-label={title}>
+        <div className="dd-sf-head">
+          <H>{title}</H>
+        </div>
+
+        {/* Honeypot: hidden from people, filled by bots. */}
+        <div className="dd-sr" aria-hidden="true">
+          <label>
+            Website
+            <input ref={honeypot} type="text" name="website" tabIndex={-1} autoComplete="off" />
+          </label>
+        </div>
+
+        <label className="dd-sf-field">
+          <span>
+            Name <span aria-hidden="true">*</span>
+          </span>
+          <input name="firstname" autoComplete="name" value={fullName} onChange={(e) => setFullName(e.target.value)} required {...invalid('firstname')} />
+          {err('firstname')}
+        </label>
+        <label className="dd-sf-field">
+          <span>
+            Phone <span aria-hidden="true">*</span>
+          </span>
+          <input type="tel" name="phone" autoComplete="tel" inputMode="tel" value={phoneValue} onChange={(e) => setPhoneValue(e.target.value)} required {...invalid('phone')} />
+          {err('phone')}
+        </label>
+        <label className="dd-sf-field">
+          <span>
+            Email <span aria-hidden="true">*</span>
+          </span>
+          <input type="email" name="email" autoComplete="email" inputMode="email" value={email} onChange={(e) => setEmail(e.target.value)} required {...invalid('email')} />
+          {err('email')}
+        </label>
+        <label className="dd-sf-field">
+          <span>
+            What happened to your drive? <span aria-hidden="true">*</span>
+          </span>
+          <input name="details" maxLength={2000} placeholder="e.g. clicking, not detected, dropped" value={details} onChange={(e) => setDetails(e.target.value)} required {...invalid('details')} />
+          {err('details')}
+        </label>
+        <fieldset className="dd-sf-group">
+          <legend>
+            Drive type <span aria-hidden="true">*</span>
+          </legend>
+          <div className="dd-sf-chips">
+            {SITE_DEVICES.map((d, i) => (
+              <label key={d.value} className="dd-sf-chip">
+                <input
+                  type="radio"
+                  name="device"
+                  value={d.value}
+                  checked={device === d.value}
+                  onChange={() => setDevice(d.value)}
+                  {...(i === 0 ? invalid('device') : {})}
+                />
+                <span>{d.label}</span>
+              </label>
+            ))}
+          </div>
+          {err('device')}
+        </fieldset>
+
+        <button type="submit" className="dd-btn dd-btn-primary is-block is-lg" disabled={sending}>
+          {sending ? 'Sending…' : 'Get my free evaluation'}
+        </button>
+        {apiFailed && (
+          <p role="alert" className="dd-sf-err">
+            That didn&apos;t go through. Please try again, or call <a href={tel}>{phone}</a> or email{' '}
+            <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.
+          </p>
+        )}
+
+        <p className="dd-sf-foot">
+          Prefer to talk? Call <a href={tel}>{phone}</a>.{' '}
+          {va ? 'Free evaluation. No data, no charge.' : 'Free evaluation at our lab. No data, no charge.'}
+        </p>
+      </form>
+    );
+  }
 
   return (
     <form ref={formRef} className="dd-sf" onSubmit={submit} noValidate aria-label={title}>

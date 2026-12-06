@@ -18,7 +18,7 @@ export default function LocationLeadForm({ slug }: { slug: string }) {
       <Container>
         <div className="loc-form-grid">
           <div className="loc-form-card">
-            <SiteLeadForm title="Start your free evaluation" phone={page.phone} tel={page.tel} va={va} />
+            <SiteLeadForm title="Start your free evaluation" phone={page.phone} tel={page.tel} va={va} serviceState={va ? 'Virginia' : 'Maryland'} />
           </div>
           <div className="loc-form-copy">
             <h2 className="dd-h2">How the free evaluation works</h2>

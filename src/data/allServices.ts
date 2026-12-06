@@ -3,7 +3,7 @@ export interface ServicePageData {
   title: string;
   subtitle: string;
   description: string;
-  heroImage: string;
+  heroImage?: string;
   layoutType: 'hero-left' | 'hero-split' | 'hero-split' | 'hero-split' | 'hero-video' | 'hero-carousel';
   features: string[];
   detailedFeatures?: {
@@ -45,7 +45,7 @@ export interface ServicePageData {
     title: string;
     description: string;
     result: string;
-    image: string;
+    image?: string;
   }[];
   testimonials?: {
     name: string;
@@ -61,7 +61,7 @@ export interface ServicePageData {
   additionalContent?: {
     title: string;
     description: string;
-    image: string;
+    image?: string;
   };
   ctaSection: {
     title: string;
@@ -78,7 +78,6 @@ export const allServices: ServicePageData[] = [
   title: 'Data Security',
   subtitle: 'Comprehensive Data Protection & Security Solutions',
   description: 'Advanced data security services including encryption implementation, secure data destruction, compliance auditing, and breach response with military-grade protection standards.',
-  heroImage: 'https://images.unsplash.com/photo-1555949963-aa79dcee981c?auto=format&fit=crop&w=1200&q=80',
   layoutType: 'hero-split',
   features: [
     'Data Encryption Services',
@@ -212,7 +211,6 @@ export const allServices: ServicePageData[] = [
       title: 'Healthcare HIPAA Compliance',
       description: 'Implemented comprehensive data security solution for 500-bed hospital ensuring full HIPAA compliance.',
       result: 'Zero compliance violations, 99.9% uptime achieved',
-      image: 'https://images.unsplash.com/photo-1559757148-5c350d0d3c56?auto=format&fit=crop&w=400&q=80'
     }
   ],
   testimonials: [
@@ -221,7 +219,6 @@ export const allServices: ServicePageData[] = [
       company: 'CISO, Regional Bank',
       text: 'DiskDoctor\'s security team transformed our data protection posture. Their expertise in financial compliance is outstanding.',
       rating: 5,
-      image: 'https://images.unsplash.com/photo-1494790108755-2616b612b647?auto=format&fit=crop&w=100&q=80'
     }
   ],
   faq: [
@@ -237,7 +234,6 @@ export const allServices: ServicePageData[] = [
   additionalContent: {
     title: 'Enterprise Security Excellence',
     description: 'Military-grade data security solutions designed for the most demanding enterprise environments with comprehensive compliance and threat protection.',
-    image: 'https://images.unsplash.com/photo-1563986768494-4dee2763ff3f?auto=format&fit=crop&w=800&q=80'
   },
   ctaSection: {
     title: 'Protect Your Critical Data Assets',
@@ -253,7 +249,6 @@ export const allServices: ServicePageData[] = [
   title: 'Email Security',
   subtitle: 'Advanced Email Protection & Threat Defense',
   description: 'Comprehensive email security solutions including anti-phishing, malware protection, encryption, and compliance management with advanced threat intelligence.',
-  heroImage: 'https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=1200&q=80',
   layoutType: 'hero-split',
   features: [
     'Advanced Phishing Protection',
@@ -387,7 +382,6 @@ export const allServices: ServicePageData[] = [
       title: 'Law Firm Email Protection',
       description: 'Implemented comprehensive email security for 200-attorney law firm handling sensitive client communications.',
       result: 'Zero successful phishing attacks, full attorney-client privilege protection',
-      image: 'https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=400&q=80'
     }
   ],
   testimonials: [
@@ -396,7 +390,6 @@ export const allServices: ServicePageData[] = [
       company: 'IT Director, Manufacturing',
       text: 'Email security solution stopped multiple ransomware attempts. The AI detection is incredibly accurate with minimal false positives.',
       rating: 5,
-      image: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=100&q=80'
     }
   ],
   faq: [
@@ -412,7 +405,6 @@ export const allServices: ServicePageData[] = [
   additionalContent: {
     title: 'Next-Generation Email Security',
     description: 'Advanced email security platform combining AI-powered threat detection with comprehensive compliance management and user education.',
-    image: 'https://images.unsplash.com/photo-1560472354-b33ff0c44a43?auto=format&fit=crop&w=800&q=80'
   },
   ctaSection: {
     title: 'Secure Your Email Communications',
@@ -428,7 +420,6 @@ export const allServices: ServicePageData[] = [
   title: 'Data Backup',
   subtitle: 'Comprehensive Backup & Disaster Recovery Solutions',
   description: 'Enterprise-grade backup solutions with automated scheduling, cloud integration, and disaster recovery planning to ensure your data is always protected and recoverable.',
-  heroImage: 'https://images.unsplash.com/photo-1551808525-51a94da548ce?auto=format&fit=crop&w=1200&q=80',
   layoutType: 'hero-left',
   features: [
     'Automated Backup Scheduling',
@@ -562,7 +553,6 @@ export const allServices: ServicePageData[] = [
       title: 'Manufacturing Disaster Recovery',
       description: 'Implemented comprehensive backup and disaster recovery solution for global manufacturing company.',
       result: 'Zero data loss during facility fire, 2-hour recovery time',
-      image: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=400&q=80'
     }
   ],
   testimonials: [
@@ -571,7 +561,6 @@ export const allServices: ServicePageData[] = [
       company: 'Operations Director',
       text: 'The backup solution saved our business during a ransomware attack. Recovery was seamless and complete within hours.',
       rating: 5,
-      image: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=100&q=80'
     }
   ],
   faq: [
@@ -587,7 +576,6 @@ export const allServices: ServicePageData[] = [
   additionalContent: {
     title: 'Enterprise Backup Excellence',
     description: 'Military-grade backup solutions designed for enterprise environments with comprehensive disaster recovery and business continuity planning.',
-    image: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=800&q=80'
   },
   ctaSection: {
     title: 'Protect Your Business with Reliable Backup',
@@ -603,7 +591,6 @@ export const allServices: ServicePageData[] = [
   title: 'Email Recovery',
   subtitle: 'Professional Email & Communication Recovery',
   description: 'Expert recovery of emails, contacts, calendars, and communication data from corrupted PST files, damaged servers, and deleted mailboxes with full metadata preservation.',
-  heroImage: 'https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&w=1200&q=80',
   layoutType: 'hero-split',
   features: [
     'PST/OST File Recovery',
@@ -737,7 +724,6 @@ export const allServices: ServicePageData[] = [
       title: 'Law Firm Email Recovery',
       description: 'Recovered 5 years of legal correspondence from corrupted Exchange server after storage failure.',
       result: '100% email recovery, all case files preserved',
-      image: 'https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=400&q=80'
     }
   ],
   testimonials: [
@@ -746,7 +732,6 @@ export const allServices: ServicePageData[] = [
       company: 'Legal Practice Manager',
       text: 'DiskDoctor recovered years of case correspondence we thought was lost forever. Their expertise saved our practice.',
       rating: 5,
-      image: 'https://images.unsplash.com/photo-1494790108755-2616b612b647?auto=format&fit=crop&w=100&q=80'
     }
   ],
   faq: [
@@ -762,7 +747,6 @@ export const allServices: ServicePageData[] = [
   additionalContent: {
     title: 'Professional Email Recovery Solutions',
     description: 'Comprehensive email recovery services for all platforms with advanced techniques for the most challenging corruption scenarios.',
-    image: 'https://images.unsplash.com/photo-1560472354-b33ff0c44a43?auto=format&fit=crop&w=800&q=80'
   },
   ctaSection: {
     title: 'Recover Your Critical Email Communications',
@@ -778,7 +762,6 @@ export const allServices: ServicePageData[] = [
     title: 'Windows Recovery',
     subtitle: 'Expert Windows Data Recovery Services',
     description: 'Professional data recovery for Windows systems including corrupted files, deleted documents, system crashes, and advanced malware damage recovery with 95% success rate.',
-    heroImage: 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=1200&q=80',
     layoutType: 'hero-left',
     features: [
       'Windows 7, 8, 10, 11 Recovery',
@@ -908,7 +891,6 @@ export const allServices: ServicePageData[] = [
         title: 'Corporate Server Recovery',
         description: 'Recovered critical business data from a corrupted Windows Server 2019 after ransomware attack.',
         result: '98% data recovery, 2TB of business-critical files restored',
-        image: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=400&q=80'
       }
     ],
     testimonials: [
@@ -917,7 +899,6 @@ export const allServices: ServicePageData[] = [
         company: 'Tech Solutions Inc.',
         text: 'DiskDoctor saved our business when our main server crashed. They recovered everything we thought was lost forever.',
         rating: 5,
-        image: 'https://images.unsplash.com/photo-1494790108755-2616b612b647?auto=format&fit=crop&w=100&q=80'
       }
     ],
     faq: [
@@ -933,7 +914,6 @@ export const allServices: ServicePageData[] = [
     additionalContent: {
       title: 'Advanced Windows Recovery Technology',
       description: 'Our specialized tools can recover data from severely corrupted Windows installations, including advanced malware damage and system file corruption.',
-      image: 'https://images.unsplash.com/photo-1551808525-51a94da548ce?auto=format&fit=crop&w=800&q=80'
     },
     ctaSection: {
       title: 'Don\'t Let Windows Crashes Cost You Your Data',
@@ -948,7 +928,6 @@ export const allServices: ServicePageData[] = [
     title: 'Mac Recovery',
     subtitle: 'Professional Mac Data Recovery',
     description: 'Specialized recovery services for macOS systems, HFS+, APFS file systems, T2/M1 chip devices, and complete Apple ecosystem data recovery.',
-    heroImage: 'https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=1200&q=80',
     layoutType: 'hero-split',
     features: [
       'macOS Big Sur, Monterey, Ventura, Sonoma',
@@ -1078,13 +1057,11 @@ export const allServices: ServicePageData[] = [
         title: 'MacBook Pro M1 Recovery',
         description: 'Successfully recovered encrypted data from a water-damaged MacBook Pro M1 with T2 chip complications.',
         result: '92% data recovery from encrypted APFS volume',
-        image: 'https://images.unsplash.com/photo-1484557985045-edf25e08da73?auto=format&fit=crop&w=400&q=80'
       },
       {
         title: 'Creative Studio Recovery',
         description: 'Recovered 8TB of video projects from a failed Fusion Drive in an iMac Pro used for film production.',
         result: '100% project file recovery, saved $50K in recreation costs',
-        image: 'https://images.unsplash.com/photo-1452587925148-ce544e77e70d?auto=format&fit=crop&w=400&q=80'
       }
     ],
     testimonials: [
@@ -1093,14 +1070,12 @@ export const allServices: ServicePageData[] = [
         company: 'Creative Director',
         text: 'My MacBook Pro crashed with years of design work. DiskDoctor recovered everything perfectly, including all my Photoshop files.',
         rating: 5,
-        image: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=100&q=80'
       },
       {
         name: 'Lisa Rodriguez',
         company: 'Photography Studio',
         text: 'Professional service for my iMac recovery. They handled my FileVault encryption perfectly and recovered all my RAW files.',
         rating: 5,
-        image: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=100&q=80'
       }
     ],
     faq: [
@@ -1120,7 +1095,6 @@ export const allServices: ServicePageData[] = [
     additionalContent: {
       title: 'Apple Ecosystem Recovery Excellence',
       description: 'Complete recovery solutions for the entire Apple ecosystem including iMac, MacBook, Mac Pro, and integration with iCloud and Time Machine backups.',
-      image: 'https://images.unsplash.com/photo-1484557985045-edf25e08da73?auto=format&fit=crop&w=800&q=80'
     },
     ctaSection: {
       title: 'Mac Data Recovery Specialists',
@@ -1135,7 +1109,6 @@ export const allServices: ServicePageData[] = [
     title: 'Photo Recovery',
     subtitle: 'Recover Your Precious Memories',
     description: 'Photo and video recovery from cameras, drives and corrupted storage, with RAW file reconstruction and metadata preservation.',
-    heroImage: 'https://images.unsplash.com/photo-1606983340126-99ab4feaa64a?auto=format&fit=crop&w=1200&q=80',
     layoutType: 'hero-split',
     features: [
       'RAW & JPEG Recovery',
@@ -1269,13 +1242,11 @@ export const allServices: ServicePageData[] = [
         title: 'Wedding Photography Recovery',
         description: 'Recovered entire wedding shoot from corrupted CF card after photographer\'s camera malfunctioned.',
         result: '847 RAW files recovered with full metadata intact',
-        image: 'https://images.unsplash.com/photo-1452587925148-ce544e77e70d?auto=format&fit=crop&w=400&q=80'
       },
       {
         title: 'Drone Footage Restoration',
         description: 'Recovered 4K drone footage from damaged MicroSD card after crash during commercial shoot.',
         result: '4 hours of 4K footage recovered, saved $15K reshoot',
-        image: 'https://images.unsplash.com/photo-1473968512647-3e447244af8f?auto=format&fit=crop&w=400&q=80'
       }
     ],
     testimonials: [
@@ -1284,14 +1255,12 @@ export const allServices: ServicePageData[] = [
         company: 'Wedding Photographer',
         text: 'DiskDoctor saved my entire business. They recovered a complete wedding shoot from a corrupted memory card. Incredible service!',
         rating: 5,
-        image: 'https://images.unsplash.com/photo-1494790108755-2616b612b647?auto=format&fit=crop&w=100&q=80'
       },
       {
         name: 'David Park',
         company: 'Travel Photographer',
         text: 'Lost years of travel photos when my hard drive failed. They recovered everything, including RAW files I thought were gone forever.',
         rating: 5,
-        image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=100&q=80'
       }
     ],
     faq: [
@@ -1315,7 +1284,6 @@ export const allServices: ServicePageData[] = [
     additionalContent: {
       title: 'Professional Photography Recovery Solutions',
       description: 'Specialized recovery for professional photographers with studio-grade equipment, including medium format cameras, tethered shooting recovery, and backup workflow consulting.',
-      image: 'https://images.unsplash.com/photo-1452587925148-ce544e77e70d?auto=format&fit=crop&w=800&q=80'
     },
     ctaSection: {
       title: 'Don\'t Lose Your Precious Memories',
@@ -1330,7 +1298,6 @@ export const allServices: ServicePageData[] = [
     title: 'Mobile Recovery',
     subtitle: 'Smartphone & Tablet Data Recovery',
     description: 'Professional mobile device recovery for iOS and Android phones, tablets, smartwatches with chip-level repair and advanced forensic techniques.',
-    heroImage: 'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=1200&q=80',
     layoutType: 'hero-split',
     features: [
       'iPhone & Android Recovery',
@@ -1460,13 +1427,11 @@ export const allServices: ServicePageData[] = [
         title: 'iPhone Water Damage Recovery',
         description: 'Recovered 100% of data from an iPhone XS Max submerged in water for 12 hours.',
         result: 'All photos, messages, and app data recovered successfully.',
-        image: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=400&q=80'
       },
       {
         title: 'Samsung Galaxy Crash Recovery',
         description: 'Retrieved critical business data from a Samsung Galaxy S10+ after a severe crash.',
         result: '95% of data recovered including emails, contacts, and documents.',
-        image: 'https://images.unsplash.com/photo-1551808525-51a94da548ce?auto=format&fit=crop&w=400&q=80'
       }
     ],
     testimonials: [
@@ -1475,14 +1440,12 @@ export const allServices: ServicePageData[] = [
         company: 'Mobile Repair Shop',
         text: 'DiskDoctor is my go-to solution for data recovery. Their mobile recovery service is outstanding, and my clients are always satisfied.',
         rating: 5,
-        image: 'https://images.unsplash.com/photo-1494790108755-2616b612b647?auto=format&fit=crop&w=100&q=80'
       },
       {
         name: 'Jane Smith',
         company: 'Tech Innovators',
         text: 'We trust DiskDoctor for all our data recovery needs. Their expertise in mobile forensics has saved us time and again.',
         rating: 5,
-        image: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=100&q=80'
       }
     ],
     faq: [
@@ -1502,7 +1465,6 @@ export const allServices: ServicePageData[] = [
     additionalContent: {
       title: 'Advanced Mobile Recovery Technology',
       description: 'Cutting-edge mobile recovery technology for the most challenging cases, including chip-level repairs and forensic data recovery.',
-      image: 'https://images.unsplash.com/photo-1556656793-08538906a9f8?auto=format&fit=crop&w=800&q=80'
     },
     ctaSection: {
       title: 'Mobile Data Recovery Experts',
@@ -1516,7 +1478,6 @@ export const allServices: ServicePageData[] = [
     title: 'RAID Recovery',
     subtitle: 'Enterprise RAID System Recovery',
     description: 'Expert RAID recovery services for all configurations including 0, 1, 5, 6, 10, and complex enterprise arrays with 24/7 emergency support.',
-    heroImage: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1200&q=80',
     layoutType: 'hero-video',
     features: [
       'RAID 0, 1, 5, 6, 10 Recovery',
@@ -1646,13 +1607,11 @@ export const allServices: ServicePageData[] = [
         title: 'Enterprise RAID 5 Recovery',
         description: 'Recovered 100% of data from a failed RAID 5 array in a Dell PowerVault NAS used for critical business operations.',
         result: 'All data recovered, including virtual machines and databases, with zero downtime.',
-        image: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=400&q=80'
       },
       {
         title: 'RAID 10 Data Recovery',
         description: 'Successfully recovered data from a RAID 10 array after multiple drive failures in a high-performance computing environment.',
         result: '95% of data recovered, including large media files and project data.',
-        image: 'https://images.unsplash.com/photo-1551808525-51a94da548ce?auto=format&fit=crop&w=400&q=80'
       }
     ],
     testimonials: [
@@ -1661,14 +1620,12 @@ export const allServices: ServicePageData[] = [
         company: 'IT Manager',
         text: 'DiskDoctor is our trusted partner for RAID recovery. Their expertise and quick turnaround have saved our business multiple times.',
         rating: 5,
-        image: 'https://images.unsplash.com/photo-1494790108755-2616b612b647?auto=format&fit=crop&w=100&q=80'
       },
       {
         name: 'Emily White',
         company: 'Data Center Director',
         text: 'We rely on DiskDoctor for all our data recovery needs. Their RAID recovery service is top-notch and highly reliable.',
         rating: 5,
-        image: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=100&q=80'
       }
     ],
     faq: [
@@ -1688,7 +1645,6 @@ export const allServices: ServicePageData[] = [
     additionalContent: {
       title: 'Enterprise RAID Recovery Expertise',
       description: 'Meeting the highest standards for RAID recovery in enterprise environments, with a focus on business continuity and data integrity.',
-      image: 'https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=800&q=80'
     },
     ctaSection: {
       title: 'Enterprise RAID Recovery Specialists',
@@ -1703,7 +1659,6 @@ export const allServices: ServicePageData[] = [
     title: 'File Recovery',
     subtitle: 'Comprehensive File Recovery Services',
     description: 'Professional recovery of documents, spreadsheets, presentations, databases, and all file types with format repair and conversion services.',
-    heroImage: 'https://images.unsplash.com/photo-1553484771-371a605b060b?auto=format&fit=crop&w=1200&q=80',
     layoutType: 'hero-carousel',
     features: [
       'Document Recovery',
@@ -1833,13 +1788,11 @@ export const allServices: ServicePageData[] = [
         title: 'Accidental Deletion Recovery',
         description: 'Recovered critical business documents and emails after accidental deletion from a server.',
         result: 'All deleted files recovered, including complex folder structures and large attachments.',
-        image: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=400&q=80'
       },
       {
         title: 'Database Disaster Recovery',
         description: 'Restored a corrupted SQL database for a financial institution, recovering years of transaction data.',
         result: '100% of critical data recovered, database fully functional after recovery.',
-        image: 'https://images.unsplash.com/photo-1551808525-51a94da548ce?auto=format&fit=crop&w=400&q=80'
       }
     ],
     testimonials: [
@@ -1848,14 +1801,12 @@ export const allServices: ServicePageData[] = [
         company: 'Finance Corp',
         text: 'DiskDoctor recovered our financial data from a damaged server. Their service was fast, professional, and effective.',
         rating: 5,
-        image: 'https://images.unsplash.com/photo-1494790108755-2616b612b647?auto=format&fit=crop&w=100&q=80'
       },
       {
         name: 'Bob Blue',
         company: 'Tech Solutions',
         text: 'We had a major data loss incident, and DiskDoctor was able to recover all our important files and documents. Highly recommend!',
         rating: 5,
-        image: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=100&q=80'
       }
     ],
     faq: [
@@ -1875,7 +1826,6 @@ export const allServices: ServicePageData[] = [
     additionalContent: {
       title: 'Comprehensive File Recovery Solutions',
       description: 'Tailored recovery solutions for all file types and storage media, ensuring maximum data recovery and integrity.',
-      image: 'https://images.unsplash.com/photo-1569235186275-626cb53b83ce?q=80&w=1172&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'
     },
     ctaSection: {
       title: 'Professional File Recovery Service',
@@ -1889,7 +1839,6 @@ export const allServices: ServicePageData[] = [
     title: 'Virtual Recovery',
     subtitle: 'Virtual Machine & Cloud Data Recovery',
     description: 'Expert virtual machine recovery services for VMware, Hyper-V, VirtualBox, and cloud platforms with snapshot restoration and virtual disk repair.',
-    heroImage: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1200&q=80',
     layoutType: 'hero-split',
     features: [
       'VMware vSphere Recovery',
@@ -2023,13 +1972,11 @@ export const allServices: ServicePageData[] = [
         title: 'VMware vSphere Disaster Recovery',
         description: 'Recovered entire virtual infrastructure after storage array failure affecting 50+ virtual machines.',
         result: '98% of VMs recovered with full functionality restored',
-        image: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=400&q=80'
       },
       {
         title: 'AWS EC2 Instance Recovery',
         description: 'Restored critical cloud applications after misconfigured snapshot deletion in AWS environment.',
         result: 'All application data recovered, 2-hour total downtime',
-        image: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=400&q=80'
       }
     ],
     testimonials: [
@@ -2038,7 +1985,6 @@ export const allServices: ServicePageData[] = [
         company: 'CloudTech Solutions',
         text: 'DiskDoctor saved our entire virtual infrastructure. Their expertise in VMware recovery is unmatched.',
         rating: 5,
-        image: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=100&q=80'
       }
     ],
     faq: [
@@ -2058,7 +2004,6 @@ export const allServices: ServicePageData[] = [
     additionalContent: {
       title: 'Enterprise Virtualization Recovery',
       description: 'Complete virtual infrastructure recovery solutions for enterprise environments with advanced hypervisor support and cloud integration.',
-      image: 'https://images.unsplash.com/photo-1588196749597-9ff075ee6b5b?q=80&w=1074&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'
     },
     ctaSection: {
       title: 'Virtual Infrastructure Recovery Experts',
@@ -2073,7 +2018,6 @@ export const allServices: ServicePageData[] = [
     title: 'Remote Recovery',
     subtitle: 'Secure Remote Data Recovery Services',
     description: 'Professional remote data recovery with encrypted connections, allowing secure recovery without shipping devices, supporting emergency situations worldwide.',
-    heroImage: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1200&q=80',
     layoutType: 'hero-split',
     features: [
       'Secure Remote Access',
@@ -2207,13 +2151,11 @@ export const allServices: ServicePageData[] = [
         title: 'International Business Recovery',
         description: 'Recovered critical financial data remotely for a multinational corporation across 3 continents within 6 hours.',
         result: '100% data recovery, zero business interruption',
-        image: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=400&q=80'
       },
       {
         title: 'Emergency Server Recovery',
         description: 'Performed emergency remote recovery of email server data during ransomware attack for law firm.',
         result: 'All emails recovered, 4-hour total downtime',
-        image: 'https://images.unsplash.com/photo-1551808525-51a94da548ce?auto=format&fit=crop&w=400&q=80'
       }
     ],
     testimonials: [
@@ -2222,7 +2164,6 @@ export const allServices: ServicePageData[] = [
         company: 'Global Finance Corp',
         text: 'Remote recovery service was a lifesaver. They recovered our data without any security concerns and with minimal downtime.',
         rating: 5,
-        image: 'https://images.unsplash.com/photo-1494790108755-2616b612b647?auto=format&fit=crop&w=100&q=80'
       }
     ],
     faq: [
@@ -2242,7 +2183,6 @@ export const allServices: ServicePageData[] = [
     additionalContent: {
       title: 'Secure Global Recovery Network',
       description: 'Advanced remote recovery infrastructure with global coverage, ensuring secure and rapid data recovery anywhere in the world.',
-      image: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=800&q=80'
     },
     ctaSection: {
       title: 'Instant Remote Recovery Available Now',
@@ -2257,7 +2197,6 @@ export const allServices: ServicePageData[] = [
     title: 'Data Cloning',
     subtitle: 'Professional Data Cloning & Migration',
     description: 'Expert data cloning services for system migration, backup creation, forensic imaging, and secure data transfer with bit-for-bit accuracy.',
-    heroImage: 'https://images.unsplash.com/photo-1526628953301-3e589a6a8b74?q=80&w=1106&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
     layoutType: 'hero-left',
     features: [
       'Bit-for-bit Cloning',
@@ -2391,13 +2330,11 @@ export const allServices: ServicePageData[] = [
         title: 'Legal Evidence Preservation',
         description: 'Created forensic-grade clones of 50 computers for legal proceedings with full chain of custody documentation.',
         result: '100% forensically sound clones, court admissible',
-        image: 'https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=400&q=80'
       },
       {
         title: 'Server Migration Project',
         description: 'Cloned critical business servers for migration to new hardware with zero downtime deployment.',
         result: 'Seamless migration, 99.9% uptime maintained',
-        image: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=400&q=80'
       }
     ],
     testimonials: [
@@ -2406,7 +2343,6 @@ export const allServices: ServicePageData[] = [
         company: 'Digital Forensics Lab',
         text: 'DiskDoctor\'s cloning service meets all our forensic standards. Perfect documentation and bit-perfect accuracy every time.',
         rating: 5,
-        image: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=100&q=80'
       }
     ],
     faq: [
@@ -2426,7 +2362,6 @@ export const allServices: ServicePageData[] = [
     additionalContent: {
       title: 'Professional Cloning Technology',
       description: 'State-of-the-art cloning equipment and techniques ensuring perfect data replication for migration, backup, and forensic purposes.',
-      image: 'https://plus.unsplash.com/premium_photo-1661878265739-da90bc1af051?q=80&w=1086&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'
     },
     ctaSection: {
       title: 'Professional Data Cloning Services',
@@ -2441,7 +2376,6 @@ export const allServices: ServicePageData[] = [
     title: 'Data Duplication',
     subtitle: 'Secure Data Duplication & Backup Solutions',
     description: 'Professional data duplication services for backup creation, disaster recovery planning, and secure data archiving with multiple format options.',
-    heroImage: 'https://images.unsplash.com/photo-1640158615573-cd28feb1bf4e?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
     layoutType: 'hero-split',
     features: [
       'Multi-format Duplication',
@@ -2575,13 +2509,11 @@ export const allServices: ServicePageData[] = [
         title: 'Healthcare Data Protection',
         description: 'Implemented HIPAA-compliant backup solution for medical practice with 99.9% uptime requirements.',
         result: 'Zero data loss incidents, full compliance achieved',
-        image: 'https://images.unsplash.com/photo-1559757148-5c350d0d3c56?auto=format&fit=crop&w=400&q=80'
       },
       {
         title: 'Financial Services Backup',
         description: 'Deployed enterprise backup solution for investment firm with strict regulatory requirements.',
         result: '10TB daily backups, 5-minute RPO achieved',
-        image: 'https://images.unsplash.com/photo-1551808525-51a94da548ce?auto=format&fit=crop&w=400&q=80'
       }
     ],
     testimonials: [
@@ -2590,7 +2522,6 @@ export const allServices: ServicePageData[] = [
         company: 'Medical Practice',
         text: 'Their backup solution gives us complete peace of mind. HIPAA compliant and never failed us in 3 years.',
         rating: 5,
-        image: 'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=100&q=80'
       }
     ],
     faq: [
@@ -2610,7 +2541,6 @@ export const allServices: ServicePageData[] = [
     additionalContent: {
       title: 'Enterprise Backup Architecture',
       description: 'Scalable backup solutions designed for enterprise environments with advanced features like global deduplication and cloud integration.',
-      image: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=800&q=80'
     },
     ctaSection: {
       title: 'Protect Your Business with Reliable Backup',
@@ -2625,7 +2555,6 @@ export const allServices: ServicePageData[] = [
     title: 'Linux Recovery',
     subtitle: 'Expert Linux & Open Source Data Recovery',
     description: 'Professional data recovery for Linux distributions, open source systems, and enterprise Linux servers with advanced file system support and kernel-level recovery techniques.',
-    heroImage: 'https://images.unsplash.com/photo-1629654297299-c8506221ca97?auto=format&fit=crop&w=1200&q=80',
     layoutType: 'hero-left',
     features: [
       'All Linux Distributions Support',
@@ -2759,13 +2688,11 @@ export const allServices: ServicePageData[] = [
         title: 'Red Hat Enterprise Server Recovery',
         description: 'Recovered critical database server running RHEL 8 after catastrophic file system corruption in production environment.',
         result: '100% data recovery, 6-hour total downtime',
-        image: 'https://images.unsplash.com/photo-1629654297299-c8506221ca97?auto=format&fit=crop&w=400&q=80'
       },
       {
         title: 'Ubuntu Web Server Restoration',
         description: 'Restored web application data from corrupted Btrfs file system on Ubuntu Server 22.04 LTS.',
         result: 'All application data recovered, zero customer impact',
-        image: 'https://images.unsplash.com/photo-1518709268805-4e9042af2176?auto=format&fit=crop&w=400&q=80'
       }
     ],
     testimonials: [
@@ -2774,14 +2701,12 @@ export const allServices: ServicePageData[] = [
         company: 'DevOps Engineer',
         text: 'DiskDoctor saved our production Linux server. Their knowledge of EXT4 and LVM is exceptional. Critical data fully recovered.',
         rating: 5,
-        image: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=100&q=80'
       },
       {
         name: 'Anna Kowalski',
         company: 'System Administrator',
         text: 'Professional Linux recovery service. They understood our complex Btrfs RAID setup and recovered everything perfectly.',
         rating: 5,
-        image: 'https://images.unsplash.com/photo-1494790108755-2616b612b647?auto=format&fit=crop&w=100&q=80'
       }
     ],
     faq: [
@@ -2805,7 +2730,6 @@ export const allServices: ServicePageData[] = [
     additionalContent: {
       title: 'Open Source Recovery Excellence',
       description: 'Leveraging both proprietary and open source tools to provide comprehensive Linux data recovery with deep understanding of Linux internals and file systems.',
-      image: 'https://images.unsplash.com/photo-1629654297299-c8506221ca97?auto=format&fit=crop&w=800&q=80'
     },
     ctaSection: {
       title: 'Linux Data Recovery Specialists',
@@ -2820,7 +2744,6 @@ export const allServices: ServicePageData[] = [
     title: 'UNIX Recovery',
     subtitle: 'Professional UNIX & Legacy System Recovery',
     description: 'Expert data recovery for UNIX systems including Solaris, AIX, HP-UX, FreeBSD, and legacy mainframe systems with specialized tools and decades of experience.',
-    heroImage: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1200&q=80',
     layoutType: 'hero-split',
     features: [
       'Solaris & AIX Recovery',
@@ -2954,13 +2877,11 @@ export const allServices: ServicePageData[] = [
         title: 'Banking Mainframe Recovery',
         description: 'Recovered critical financial data from legacy IBM AIX system after storage array failure at major bank.',
         result: '100% transaction data recovered, zero financial impact',
-        image: 'https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=400&q=80'
       },
       {
         title: 'Solaris Server Restoration',
         description: 'Restored scientific computing data from corrupted ZFS pool on Sun Solaris 11 research system.',
         result: '15TB of research data recovered, project timeline maintained',
-        image: 'https://images.unsplash.com/photo-1518709268805-4e9042af2176?auto=format&fit=crop&w=400&q=80'
       }
     ],
     testimonials: [
@@ -2969,14 +2890,12 @@ export const allServices: ServicePageData[] = [
         company: 'Financial Systems Director',
         text: 'DiskDoctor was the only company that could handle our legacy AIX system. Their mainframe expertise saved our critical operations.',
         rating: 5,
-        image: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=100&q=80'
       },
       {
         name: 'Dr. Margaret Foster',
         company: 'Research Institute',
         text: 'Incredible expertise with our old Solaris system. They recovered decades of research data that we thought was lost forever.',
         rating: 5,
-        image: 'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=100&q=80'
       }
     ],
     faq: [
@@ -3000,7 +2919,6 @@ export const allServices: ServicePageData[] = [
     additionalContent: {
       title: 'Legacy UNIX System Mastery',
       description: 'Unparalleled expertise in legacy UNIX and mainframe systems with specialized tools and knowledge accumulated over decades of enterprise experience.',
-      image: 'https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=800&q=80'
     },
     ctaSection: {
       title: 'UNIX & Legacy System Experts',

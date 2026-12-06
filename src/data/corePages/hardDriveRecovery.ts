@@ -1,3 +1,4 @@
+import { LAB_PHOTOS } from '@/data/labPhotos';
 import type { CorePage } from './types';
 
 export const hardDriveRecovery: CorePage = {
@@ -13,8 +14,8 @@ export const hardDriveRecovery: CorePage = {
   heroEyebrow: 'Clicking, dead and undetected drives',
   heroIntro:
     'Hard drive recovery for drives that click, beep, vanish from your computer or stopped working after a fall. We image the drive before any recovery work, give you a fixed quote first, and if we can’t get your data back, you don’t pay.',
-  heroImage: '/images/illustrations/hard-drive-open.webp',
-  heroImageAlt: 'Inside a hard drive: platters and read/write head assembly',
+  // R2.5: a real lab photo instead of the illustration.
+  heroImage: LAB_PHOTOS.P30.src,
   sections: [
     {
       heading: 'Hard drive symptoms we handle',

@@ -1,3 +1,4 @@
+import { LAB_PHOTOS } from '@/data/labPhotos';
 import type { CorePage } from './types';
 
 export const ssdRecovery: CorePage = {
@@ -13,8 +14,8 @@ export const ssdRecovery: CorePage = {
   heroEyebrow: 'SSD data recovery',
   heroIntro:
     'We recover data from failed, locked and undetected SATA and NVMe SSDs, including laptop SSDs. Power the drive down, then get a free evaluation and a fixed quote before any paid work.',
-  heroImage: '/images/illustrations/fire-damaged-drive-nvme.webp',
-  heroImageAlt: 'Fire-damaged hard drive and NVMe SSD on an anti-static mat',
+  // R2.5: a real lab photo instead of the illustration.
+  heroImage: LAB_PHOTOS.P27.src,
   sections: [
     {
       heading: 'Why SSD recovery is different',

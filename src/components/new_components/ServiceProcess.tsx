@@ -17,7 +17,7 @@ interface ServiceProcessProps {
   additionalContent?: {
     title: string;
     description: string;
-    image: string;
+    image?: string;
   };
 }
 

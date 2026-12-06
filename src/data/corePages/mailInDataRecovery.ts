@@ -1,3 +1,4 @@
+import { LAB_PHOTOS } from '@/data/labPhotos';
 import type { CorePage } from './types';
 
 // Spec v4 W5. Leave out how the free shipping works (label or reimbursement, carrier, insurance), the
@@ -15,8 +16,8 @@ export const mailInDataRecovery: CorePage = {
   heroEyebrow: 'Free shipping to our lab and back',
   heroIntro:
     'Send your failed hard drive, SSD, RAID or NAS disks to our ISO 9001 certified lab. Shipping both ways is free, the evaluation is free, and if we can’t recover the data you need, you don’t pay the recovery fee.',
-  heroImage: '/images/illustrations/delivery-external-drive.webp',
-  heroImageAlt: 'Recovered data delivered on a new external drive in protective packaging',
+  // R2.5: a real lab photo instead of the illustration.
+  heroImage: LAB_PHOTOS.P31.src,
   sections: [
     {
       heading: 'How mail-in recovery works',

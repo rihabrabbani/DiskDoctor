@@ -257,13 +257,14 @@
   @media (min-width: 960px) { .dd-split { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .dd-split.is-wide-left { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); } .dd-split.is-wide-right { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); } }
   /* Sticks only where .dd-split has two columns (one column below 960px, so a pinned column would sit on top of
      the content scrolling under it), and only on screens tall enough to show all of it: /contact's column is up to
-     664px, so it needs 104 + 664 = 768px; 780px leaves a little slack (QA mobile brief §1). */
+     729px since the pickup sentence (Part B, B1.3), so it needs 104 + 729 = 833px; 850px leaves a little slack
+     (QA mobile brief §1; was 780px for the 664px column). */
   /* QA mobile sweep, check C: one column below 960px that never grows past its container (form step 2 widened
      the column to 329px on a 288px row at 320px, pushing the page sideways on location pages and /locations).
      Homepage included since the pickup-return brief (6 Dec, C1). */
   @media (max-width: 959px) { .dd-split { grid-template-columns: minmax(0, 1fr); } }
   .dd-sticky { position: static; }
-  @media (min-width: 960px) and (min-height: 780px) { .dd-sticky { position: sticky; top: 104px; } }
+  @media (min-width: 960px) and (min-height: 850px) { .dd-sticky { position: sticky; top: 104px; } }
   .dd-list { list-style: none; border-top: 1px solid var(--line); }
   .dd-list > li { padding: 20px 0; border-bottom: 1px solid var(--line); }
   .dd-list h3 { font-size: 19px; }

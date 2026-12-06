@@ -17,6 +17,8 @@
   .dd .dd-svc-blocks > .dd-svc-block:first-child { padding-top: 0; border-top: 0; }
   @media (min-width: 960px) { .dd .dd-svc-block { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.5fr); } }
   .dd .dd-svc-block > h2 { font-size: clamp(26px, 2.6vw, 34px); line-height: 1.15; letter-spacing: -0.02em; }
+  /* Part B, B1.2: the form section is a jump target (#schedule); land below the sticky header. */
+  .dd .dd-svc-form { scroll-margin-top: 112px; }
   @media (min-width: 960px) { .dd .dd-svc-block > h2 { position: sticky; top: 104px; align-self: start; } }
   .dd .dd-svc-table { overflow-x: auto; }
   .dd .dd-svc-table th[scope='row'] { font-weight: 600; color: var(--ink); }

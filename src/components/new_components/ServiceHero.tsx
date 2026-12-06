@@ -33,6 +33,7 @@ export default function ServiceHero({
   description,
   photo,
   primaryButton,
+  primaryHref = '/contact',
   secondaryButton,
   urgencyText,
   showImageBadges = true,
@@ -44,6 +45,8 @@ export default function ServiceHero({
   description: string;
   photo?: ServiceHeroPhoto;
   primaryButton: string;
+  /** Part B, B1.2: where the primary button goes (default /contact; the pickup page jumps to its own form). */
+  primaryHref?: string;
   secondaryButton?: string;
   urgencyText?: string;
   // Off for illustration photos, so the badges don't imply the photo shows the DiskDoctor lab.
@@ -79,7 +82,7 @@ export default function ServiceHero({
       }
       actions={
         <>
-          <Button href="/contact" size="lg">
+          <Button href={primaryHref} size="lg">
             {primaryButton}
           </Button>
           {secondaryButton && (

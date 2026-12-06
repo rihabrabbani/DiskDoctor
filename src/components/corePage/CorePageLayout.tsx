@@ -163,16 +163,17 @@ export default function CorePageLayout({ page }: { page: CorePage }) {
   ));
 
   after.push((grey) => (
-    <Section grey={grey} key="form" trackPosition="form_intro">
+    // id="schedule": the pickup page's hero button jumps here (scroll-margin clears the sticky header).
+    <Section grey={grey} key="form" trackPosition="form_intro" id="schedule" className="dd-svc-form">
       <div className="dd-split is-wide-right">
         <div>
-          <h2 className="dd-h2">Get a free evaluation</h2>
+          <h2 className="dd-h2">{page.formHeading ?? 'Get a free evaluation'}</h2>
           <p className="dd-lead mt-6">
-            Tell us what failed. We reply within one business day, and you get a fixed quote before any paid work. No
-            data, no charge.
+            {page.formIntro ??
+              'Tell us what failed. We reply within one business day, and you get a fixed quote before any paid work. No data, no charge.'}
           </p>
         </div>
-        <SiteLeadForm />
+        <SiteLeadForm {...(page.formTitle ? { title: page.formTitle } : {})} {...(page.formSubmitLabel ? { submitLabel: page.formSubmitLabel } : {})} />
       </div>
     </Section>
   ));
@@ -192,7 +193,8 @@ export default function CorePageLayout({ page }: { page: CorePage }) {
         subtitle={page.heroEyebrow}
         description={page.heroIntro}
         photo={heroPhoto(page)}
-        primaryButton={heroCta.primaryButton}
+        primaryButton={page.heroPrimary?.label ?? heroCta.primaryButton}
+        primaryHref={page.heroPrimary?.href}
         secondaryButton={heroCta.secondaryButton}
         showImageBadges={!page.heroImageAlt}
       />

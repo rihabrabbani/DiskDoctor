@@ -11,6 +11,7 @@ Professional data recovery laboratory in Columbia, Maryland (head office) with a
 
 - Lab: 10015 Old Columbia Rd Suite B 215, Columbia, MD 21046
 - Tysons office (walk-ins Mon–Fri 9–5): 8300 Boone Blvd Suite 513, Tysons, VA 22182
+- Free pickup and return in Maryland, Northern Virginia and Washington, DC: https://www.diskdoctorsamerica.com/free-pickup-and-return
 - Phone: +1 (410) 937-7332
 - Site: https://www.diskdoctorsamerica.com/
 - Contact form: https://www.diskdoctorsamerica.com/contact

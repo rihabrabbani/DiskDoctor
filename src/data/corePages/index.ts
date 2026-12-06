@@ -7,6 +7,7 @@ import { serverRecovery } from './serverRecovery';
 import { virtualRecovery } from './virtualRecovery';
 import { dataRecoveryCost } from './dataRecoveryCost';
 import { mailInDataRecovery } from './mailInDataRecovery';
+import { freePickupAndReturn } from './freePickupAndReturn';
 
 export type { CorePage } from './types';
 
@@ -20,6 +21,6 @@ export const coreServicePages: CorePage[] = [
   virtualRecovery,
 ];
 
-export { dataRecoveryCost, mailInDataRecovery };
+export { dataRecoveryCost, mailInDataRecovery, freePickupAndReturn };
 
 export const getCoreServicePage = (id: string) => coreServicePages.find((page) => page.id === id);

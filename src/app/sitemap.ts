@@ -1,6 +1,6 @@
 import { MetadataRoute } from 'next'
 import { allServices } from '@/data/allServices'
-import { coreServicePages, dataRecoveryCost, mailInDataRecovery } from '@/data/corePages'
+import { coreServicePages, dataRecoveryCost, freePickupAndReturn, mailInDataRecovery } from '@/data/corePages'
 import { livePosts } from '@/lib/blog'
 import { allTopicPages } from '@/lib/content'
 import { GONE_SERVICE_IDS } from '@/lib/gone'
@@ -73,6 +73,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     {
       url: `${baseUrl}${mailInDataRecovery.path}`,
       lastModified: pageDate(mailInDataRecovery.path),
+      changeFrequency: 'monthly' as const,
+      priority: 0.8,
+    },
+    {
+      url: `${baseUrl}${freePickupAndReturn.path}`,
+      lastModified: pageDate(freePickupAndReturn.path),
       changeFrequency: 'monthly' as const,
       priority: 0.8,
     },

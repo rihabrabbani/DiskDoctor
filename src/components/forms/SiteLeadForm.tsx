@@ -28,6 +28,7 @@ export default function SiteLeadForm({
   presetDevice,
   headingLevel = 2,
   serviceState,
+  submitLabel = 'Book my free evaluation',
 }: {
   title?: string;
   phone?: string;
@@ -38,6 +39,8 @@ export default function SiteLeadForm({
   headingLevel?: 2 | 3;
   /** service_state when the page knows it (location pages); one-step form only, it has no state dropdown. */
   serviceState?: (typeof SITE_STATES)[number];
+  /** Part B, B1.4: the submit button's label (the pickup page says "Schedule my free pickup"). */
+  submitLabel?: string;
 }) {
   const oneStep = SITE_FORM_ONE_STEP;
   const [step, setStep] = useState<1 | 2>(1);
@@ -245,7 +248,7 @@ export default function SiteLeadForm({
         </fieldset>
 
         <button type="submit" className="dd-btn dd-btn-primary is-block is-lg" disabled={sending}>
-          {sending ? 'Sending…' : 'Get my free evaluation'}
+          {sending ? 'Sending…' : submitLabel}
         </button>
         {apiFailed && (
           <p role="alert" className="dd-sf-err">
@@ -391,7 +394,7 @@ export default function SiteLeadForm({
             {err('details')}
           </label>
           <button type="submit" className="dd-btn dd-btn-primary is-block is-lg" disabled={sending}>
-            {sending ? 'Sending…' : 'Get my free evaluation'}
+            {sending ? 'Sending…' : submitLabel}
           </button>
           {apiFailed && (
             <p role="alert" className="dd-sf-err">

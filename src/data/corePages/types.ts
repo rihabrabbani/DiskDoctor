@@ -48,4 +48,12 @@ export interface CorePage {
   // `link` is shown under the visible answer only; the JSON-LD answer stays plain text.
   faqs: { question: string; answer: string; link?: { href: string; label: string } }[];
   relatedLinks?: { href: string; label: string }[];
+  // Part B, B1.2: optional per-page overrides (defaults as on every other core page).
+  // Hero primary button (default: "Book a free evaluation" → /contact).
+  heroPrimary?: { label: string; href: string };
+  // Heading and intro beside the form at the bottom, the form's own title and its submit label.
+  formHeading?: string;
+  formIntro?: string;
+  formTitle?: string;
+  formSubmitLabel?: string;
 }

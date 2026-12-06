@@ -19,7 +19,8 @@ import reviewsData from '@/lp/trust/reviews.json';
 import { LAB_PHOTOS, type LabPhotoCode } from '@/data/labPhotos';
 import { isVirginiaPath } from '@/lib/site';
 
-export const CONTENT_TYPES = ['problem', 'brand', 'guide', 'hub'] as const;
+// R2.2: 'service' (content/service/<slug>.mdx → /services/<slug>, topic template instead of allServices data).
+export const CONTENT_TYPES = ['problem', 'brand', 'guide', 'hub', 'service'] as const;
 export type ContentType = (typeof CONTENT_TYPES)[number];
 export type Region = 'md' | 'va' | 'shared';
 
@@ -84,6 +85,7 @@ const URL_PATTERN: Record<ContentType, RegExp> = {
   brand: /^\/brands\/([a-z0-9-]+)$/,
   guide: /^\/guides\/([a-z0-9-]+)$/,
   hub: /^\/(data-recovery-(?:maryland|virginia))$/,
+  service: /^\/services\/([a-z0-9-]+)$/,
 };
 
 export function parseTopicFile(file: string, type: ContentType, { fixture = false } = {}): TopicPage {

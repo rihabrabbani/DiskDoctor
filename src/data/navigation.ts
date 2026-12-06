@@ -21,11 +21,16 @@ export const headerServiceNav: { label: string; href: string }[] = [
 // Full list, used by the footer.
 export const serviceRoutes: ServiceRoute[] = [
   { label: 'Hard Drive Recovery', href: '/services/hard-drive-recovery', category: 'Drives & Storage' },
+  // R2.2: new service pages, after their parent.
+  { label: 'Hard Drive Repair', href: '/services/hard-drive-repair', category: 'Drives & Storage' },
+  { label: 'External Hard Drive Recovery', href: '/services/external-hard-drive-recovery', category: 'Drives & Storage' },
+  { label: 'External Hard Drive Repair', href: '/services/external-hard-drive-repair', category: 'Drives & Storage' },
   { label: 'SSD & NVMe Recovery', href: '/services/ssd-recovery', category: 'Drives & Storage' },
   { label: 'NAS Recovery', href: '/services/nas-recovery', category: 'Drives & Storage' },
   { label: 'Server Recovery', href: '/services/server-recovery', category: 'Enterprise' },
   { label: 'Windows Recovery', href: '/services/windows-recovery', category: 'Operating Systems' },
   { label: 'Mac Recovery', href: '/services/mac-recovery', category: 'Operating Systems' },
+  { label: 'Laptop Data Recovery', href: '/services/laptop-data-recovery', category: 'Operating Systems' },
   { label: 'Linux Recovery', href: '/services/linux-recovery', category: 'Operating Systems' },
   { label: 'UNIX Recovery', href: '/services/unix-recovery', category: 'Operating Systems' },
   { label: 'File Recovery', href: '/services/file-recovery', category: 'Media & Devices' },

@@ -45,8 +45,8 @@ export function knownPaths(root = process.cwd()) {
   for (const m of read(root, 'src/data/locations.ts').matchAll(/^\s{4}slug:\s*'([^']+)'/gm)) paths.add(`/${m[1]}`);
   // Blog posts and the R1.7 content pages: only those with a file.
   for (const slug of mdx(path.join(root, 'content/blog'))) paths.add(`/blog/${slug}`);
-  // R1.7 content pages (problem, brand, guide; hubs above): the url in each file's frontmatter.
-  for (const type of ['problem', 'brand', 'guide']) {
+  // R1.7 content pages (problem, brand, guide, R2.2 service; hubs above): the url in each file's frontmatter.
+  for (const type of ['problem', 'brand', 'guide', 'service']) {
     const dir = path.join(root, 'content', type);
     for (const slug of mdx(dir)) {
       const url = fs.readFileSync(path.join(dir, `${slug}.mdx`), 'utf8').match(/^url:\s*["']?([^"'\s]+)/m)?.[1];

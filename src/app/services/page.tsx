@@ -8,6 +8,7 @@ import PhotoFigure from '@/components/ui/PhotoFigure';
 import { allServices } from '@/data/allServices';
 import { coreServicePages } from '@/data/corePages';
 import { GONE_SERVICE_IDS } from '@/lib/gone';
+import { topicPagesOfType } from '@/lib/content';
 import { PHONE_TEL, SITE_URL } from '@/lib/site';
 import '@/components/services/services.css';
 
@@ -24,11 +25,22 @@ export const metadata: Metadata = {
 const groups: { title: string; ids: string[] }[] = [
   {
     title: 'Drives, RAID and servers',
-    ids: ['hard-drive-recovery', 'ssd-recovery', 'raid-recovery', 'nas-recovery', 'server-recovery', 'virtual-recovery', 'remote-recovery'],
+    ids: [
+      'hard-drive-recovery',
+      'hard-drive-repair',
+      'external-hard-drive-recovery',
+      'external-hard-drive-repair',
+      'ssd-recovery',
+      'raid-recovery',
+      'nas-recovery',
+      'server-recovery',
+      'virtual-recovery',
+      'remote-recovery',
+    ],
   },
   {
     title: 'Computers and operating systems',
-    ids: ['windows-recovery', 'mac-recovery', 'linux-recovery', 'unix-recovery'],
+    ids: ['windows-recovery', 'mac-recovery', 'laptop-data-recovery', 'linux-recovery', 'unix-recovery'],
   },
   {
     title: 'Files',
@@ -45,10 +57,18 @@ const groups: { title: string; ids: string[] }[] = [
 ];
 
 // Core pages (hard drive, SSD, RAID, NAS, server) use their own list copy; the rest come from allServices.
+// R2.2: service pages from content/service (new pages, and upgrades such as mac-recovery) use the file's H1 and
+// meta description.
+const serviceFiles = topicPagesOfType('service').map((page) => ({
+  id: page.url.split('/').pop()!,
+  title: page.h1,
+  description: page.description,
+}));
 const directory = [
   ...coreServicePages.map((page) => ({ id: page.id, title: page.listTitle, description: page.listDescription })),
+  ...serviceFiles,
   ...allServices
-    .filter((service) => !coreServicePages.some((page) => page.id === service.id))
+    .filter((service) => !coreServicePages.some((page) => page.id === service.id) && !serviceFiles.some((s) => s.id === service.id))
     .map((service) => ({ id: service.id, title: service.title, description: service.description })),
 ];
 

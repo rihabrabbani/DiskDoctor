@@ -13,6 +13,8 @@ import SiteLeadForm from '@/components/forms/SiteLeadForm';
 import { serviceSchema, breadcrumbSchema, faqSchema } from '@/lib/structuredData';
 import { coreServicePages, getCoreServicePage } from '@/data/corePages';
 import CorePageLayout from '@/components/corePage/CorePageLayout';
+import TopicTemplate, { topicMetadata } from '@/components/templates/TopicTemplate';
+import { allTopicPages, getTopicPage, topicPagesOfType } from '@/lib/content';
 import type { LabPhotoCode } from '@/data/labPhotos';
 import { SITE_URL } from '@/lib/site';
 import { GONE_SERVICE_IDS } from '@/lib/gone';
@@ -46,15 +48,21 @@ interface ServicePageProps {
 
 export async function generateStaticParams(): Promise<ServiceParams[]> {
   const ids = new Set(
-    [...coreServicePages.map((page) => page.id), ...allServices.map((service) => service.id)].filter(
-      (id) => !GONE_SERVICE_IDS.includes(id),
-    ),
+    [
+      ...coreServicePages.map((page) => page.id),
+      ...allServices.map((service) => service.id),
+      // R2.2: service pages from content/service/<slug>.mdx (new ones and upgrades of existing ids).
+      ...topicPagesOfType('service').map((page) => page.url.split('/').pop()!),
+    ].filter((id) => !GONE_SERVICE_IDS.includes(id)),
   );
   return Array.from(ids, (service) => ({ service }));
 }
 
 export async function generateMetadata({ params }: ServicePageProps) {
   const { service } = await params;
+  // R2.2: a content/service file wins (e.g. /services/mac-recovery, status: upgrade).
+  const topic = getTopicPage(`/services/${service}`);
+  if (topic) return topicMetadata(topic);
   const corePage = getCoreServicePage(service);
 
   if (corePage) {
@@ -108,6 +116,8 @@ export async function generateMetadata({ params }: ServicePageProps) {
 
 export default async function ServicePage({ params }: ServicePageProps) {
   const { service } = await params;
+  const topic = getTopicPage(`/services/${service}`);
+  if (topic) return <TopicTemplate page={topic} pages={allTopicPages()} />;
   const corePage = getCoreServicePage(service);
 
   if (corePage) {

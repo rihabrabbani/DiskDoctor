@@ -1,10 +1,10 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { PHONE_TEL } from '@/lib/site';
 import LpPrepare from '@/components/lp/LpPrepare';
 import PageShell from '@/components/ui/PageShell';
 import { Container } from '@/components/ui/Section';
 import Callout from '@/components/ui/Callout';
+import ThankYouPhone from '@/components/forms/ThankYouPhone';
 
 export const metadata: Metadata = {
   title: 'Thank You',
@@ -28,7 +28,7 @@ export default function ThankYouPage() {
           <h1 className="dd-h1 is-wide">Thanks, we&apos;ve got your request.</h1>
           <p className="dd-lead mt-6">
             A DiskDoctor specialist will reply within one business day. If your data is urgent, our emergency line is
-            answered 24/7: <a href={PHONE_TEL}>(410) 937-7332</a>.
+            answered 24/7: <ThankYouPhone />.
           </p>
           <div className="mt-8">
             {/* Only after a landing-page lead: optional urgency and files-needed questions. */}

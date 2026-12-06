@@ -167,6 +167,9 @@ export default function SiteLeadForm({
       sessionStorage.removeItem('dd_cta');
       sessionStorage.setItem('dd_lead', JSON.stringify(lead));
       sessionStorage.setItem('dd_ec', JSON.stringify({ email: lead.email, phone_number: lead.phone_number }));
+      // R2.8: /thank-you shows (571) after a Virginia-page lead. Its own key: dd_lead stays exactly as GTM reads it.
+      if (va) sessionStorage.setItem('dd_va', '1');
+      else sessionStorage.removeItem('dd_va');
     } catch {}
     window.dataLayer = window.dataLayer || [];
     window.dataLayer.push({ event: 'dd_form_submit', dd_form_id: lead.form_id, dd_lead_type: lead.device, dd_lead_channel: lead.ch });

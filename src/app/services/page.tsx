@@ -87,6 +87,23 @@ const sections = [
   ...(ungrouped.length > 0 ? [{ title: 'More services', services: ungrouped }] : []),
 ].filter((section) => section.services.length > 0);
 
+// R2.6: "Common problems" (all problem pages, grouped by their service), then "Guides" and "Brands".
+const SERVICE_ORDER = ['hard-drive-recovery', 'raid-recovery', 'nas-recovery', 'virtual-recovery', 'mac-recovery'];
+const byService = (url: string) => {
+  const i = SERVICE_ORDER.indexOf(url.split('/')[2]);
+  return i === -1 ? SERVICE_ORDER.length : i;
+};
+const topicRows = [
+  {
+    title: 'Common problems',
+    pages: topicPagesOfType('problem')
+      .sort((a, b) => byService(a.url) - byService(b.url))
+      .map((p) => ({ url: p.url, label: p.h1 })),
+  },
+  { title: 'Guides', pages: topicPagesOfType('guide').map((p) => ({ url: p.url, label: p.h1 })) },
+  { title: 'Brands', pages: topicPagesOfType('brand').map((p) => ({ url: p.url, label: p.h1 })) },
+];
+
 // Guardrail 4: /services/hard-drive-recovery is linked prominently from this page's body (the first,
 // full-width entry, plus the link under the intro), and every service page is listed.
 const FEATURED = 'hard-drive-recovery';
@@ -135,6 +152,28 @@ export default function ServicesIndexPage() {
               </ul>
             </section>
           ))}
+        </div>
+      </Section>
+
+      {/* R2.6: links to the problem, guide and brand pages (content files that exist). */}
+      <Section grey>
+        <div className="dd-hub-groups">
+          {topicRows.map((row) =>
+            row.pages.length ? (
+              <section key={row.title} className="dd-hub-group">
+                <h2>{row.title}</h2>
+                <ul className="dd-grid is-3">
+                  {row.pages.map((p) => (
+                    <li key={p.url} className="dd-cell">
+                      <Link href={p.url} className="dd-link">
+                        {p.label} <span aria-hidden="true">→</span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ) : null,
+          )}
         </div>
       </Section>
 

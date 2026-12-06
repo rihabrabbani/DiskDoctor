@@ -37,6 +37,12 @@ export default function LocationServices({ location, serviceIds }: LocationServi
           </Link>
         ))}
       </div>
+      {/* R2.6: Maryland location pages link the Maryland hub (never Virginia pages). */}
+      {location.state === 'Maryland' && (
+        <p className="loc-after">
+          More Maryland areas: <Link href="/data-recovery-maryland">Data recovery across Maryland</Link>
+        </p>
+      )}
       <p className="loc-after">
         <a href={telHref(phone)}>Call {phone}</a> or <Link href="/contact">request a free evaluation</Link>.
       </p>

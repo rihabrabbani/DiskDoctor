@@ -117,6 +117,12 @@ export default function Footer() {
                 </ul>
                 <h2 className="mt-8">Service areas</h2>
                 <ul>
+                  {/* R2.6: the Maryland hub, never on Virginia pages. */}
+                  {!virginia && (
+                    <li>
+                      <Link href="/data-recovery-maryland">Maryland (all areas)</Link>
+                    </li>
+                  )}
                   {serviceAreas.map((l) => (
                     <li key={l.slug}>
                       <Link href={`/${l.slug}`}>{l.fullName}</Link>

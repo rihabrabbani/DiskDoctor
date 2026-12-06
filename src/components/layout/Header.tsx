@@ -131,6 +131,12 @@ export default function Header() {
                   </ul>
                   <ul>
                     <li className="dd-dropdown-label">Service areas</li>
+                    {/* R2.6: the Maryland hub, never on Virginia pages. */}
+                    {!virginia && (
+                      <li>
+                        <Link href="/data-recovery-maryland">Maryland (all areas)</Link>
+                      </li>
+                    )}
                     {areas.map((l) => (
                       <li key={l.slug}>
                         <Link href={`/${l.slug}`}>{l.fullName}</Link>
@@ -228,7 +234,17 @@ export default function Header() {
               Locations <Icon name="chevron" size={18} />
             </summary>
             <ul>
-              {[...offices, ...areas].map((l) => (
+              {offices.map((l) => (
+                <li key={l.slug}>
+                  <Link href={`/${l.slug}`}>{l.fullName}</Link>
+                </li>
+              ))}
+              {!virginia && (
+                <li>
+                  <Link href="/data-recovery-maryland">Maryland (all areas)</Link>
+                </li>
+              )}
+              {areas.map((l) => (
                 <li key={l.slug}>
                   <Link href={`/${l.slug}`}>{l.fullName}</Link>
                 </li>

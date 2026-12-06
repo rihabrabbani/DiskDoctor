@@ -23,6 +23,7 @@ const LINES: Record<string, LpTeamLine> = {
 
 export type LpTeamMember = { id: string; name: string; title: string; photo: string; alt: string; line: string };
 
-/** Shahid, Shahzeb, Gracie, with the Virginia or Maryland line. */
+/** Shahid, Shahzeb, Gracie, with the Virginia or Maryland line. Part B, B4.3: only the people with a line here, so
+ *  new team members on /about (src/data/team.ts) don't reach the landing pages. */
 export const lpTeam = (va: boolean): LpTeamMember[] =>
-  TEAM.map(({ id, name, title, photo, alt }) => ({ id, name, title, photo, alt, line: va ? LINES[id].va : LINES[id].md }));
+  TEAM.filter((m) => LINES[m.id]).map(({ id, name, title, photo, alt }) => ({ id, name, title, photo, alt, line: va ? LINES[id].va : LINES[id].md }));

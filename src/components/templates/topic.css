@@ -5,6 +5,10 @@
   .dd-topic-body > .dd-topic-block { margin-top: 2.2em; margin-bottom: 2.2em; }
   .dd-topic-body table { margin-top: 1.4em; }
   .dd-topic-quote { display: grid; gap: 28px; padding: clamp(24px, 3vw, 36px); border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--grey-bg); }
+  /* R2.9: below 900px one column that never grows past the box (the form pushed the page to 334px at 320px), and
+     less padding on small phones. */
+  @media (max-width: 899px) { .dd-topic-quote { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 400px) { .dd-topic-quote { padding: 16px; } }
   @media (min-width: 900px) { .dd-topic-quote { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: start; } }
   .dd-topic-quote .dd-section-head { margin-bottom: 20px; }
   .dd-topic-question { padding: 20px 22px; border: 1px solid var(--line); border-left: 4px solid var(--ink); border-radius: var(--radius); background: #fff; }

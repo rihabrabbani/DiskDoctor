@@ -20,6 +20,7 @@ import {
   type TrustReview,
 } from '@/lp/trust';
 import LpForm from '../LpForm';
+import LpStickyBar from '../LpStickyBar';
 import { LP_FORM_ONE_STEP } from '@/lp/config/form';
 import LpIcon, { type IconName } from '../LpIcon';
 import { Initials, ReviewStars } from '../ReviewBits';
@@ -449,6 +450,9 @@ export default function TrustPage({ page }: { page: TrustPageData }) {
         <FinalCta region={page.region} />
       </main>
       <Footer region={page.region} />
+      {/* Phones: fixed bottom call bar, hidden while the form (#start) is on screen. The desktop top bar looks for
+          .lp-header, which trust pages don't have, so it stays hidden here. */}
+      <LpStickyBar tel={r.tel} phone={r.phone} callLabel={`Call ${r.phone}`} topNote="" />
     </div>
   );
 }

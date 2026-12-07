@@ -122,6 +122,17 @@
   .lpt-trustbar li { font-size: 14px; }
   .lpt .lp-form { padding: 20px; }
   .lpt-hero-rating { display: flex; flex-wrap: wrap; }
+  /* Room for the fixed bottom call bar (LpStickyBar) so it never covers the footer. */
+  .lpt { padding-bottom: 80px; }
+  /* The call button sits above the form on phones (.lpt-hero-form is already a flex column with a 12px gap). */
+  .lpt-hero-call { order: -1; }
+  /* "Call (410) 937-7332" on one line: the call button takes its own width, Free evaluation the rest. */
+  .lpt .lp-sticky { grid-template-columns: auto minmax(0, 1fr); }
+  .lpt .lp-sticky .lp-btn { padding: 0 10px; font-size: 15px; white-space: nowrap; }
+}
+@media (max-width: 359px) {
+  .lpt .lp-sticky .lp-btn { font-size: 14px; }
+  .lpt .lp-sticky .lp-btn svg { display: none; }
 }
 /* Phones: logo, number and free evaluation on one row. */
 @media (max-width: 479px) {

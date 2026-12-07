@@ -18,6 +18,7 @@ export default function PhotoFigure({
   va = false,
   bleed = false,
   className = '',
+  unoptimized,
 }: {
   code?: LabPhotoCode;
   src?: StaticImageData | string;
@@ -31,6 +32,9 @@ export default function PhotoFigure({
   va?: boolean;
   bleed?: boolean;
   className?: string;
+  /** Serve the file in public/ as it is (no re-encode). Defaults to true for /images/topics/, whose WebPs carry the
+   *  IPTC DigitalSourceType tag in their XMP, which Next's optimizer would strip (R2 images brief, rule 2). */
+  unoptimized?: boolean;
 }) {
   const lab = code ? LAB_PHOTOS[code] : undefined;
   const text = code ? photoText(code, va) : undefined;
@@ -47,6 +51,7 @@ export default function PhotoFigure({
     // hero image is loaded eagerly with fetchpriority=high (the <link rel=preload> needs <Image>).
     loading: priority ? 'eager' : 'lazy',
     fetchPriority: priority ? 'high' : undefined,
+    unoptimized: unoptimized ?? (typeof image === 'string' && image.startsWith('/images/topics/')),
   });
   return (
     <figure className={`dd-figure ${bleed ? 'is-bleed' : ''} ${className}`.trim()}>

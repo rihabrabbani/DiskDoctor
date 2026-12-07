@@ -6,6 +6,7 @@ import Callout from '@/components/ui/Callout';
 import ProcessSteps, { type Step } from '@/components/ui/ProcessSteps';
 import { SectionHead } from '@/components/ui/Heading';
 import Button from '@/components/ui/Button';
+import PhotoFigure from '@/components/ui/PhotoFigure';
 import SiteLeadForm from '@/components/forms/SiteLeadForm';
 import { recoverySteps } from '@/data/services';
 import { dataRecoveryCost } from '@/data/corePages';
@@ -86,6 +87,23 @@ export function topicComponents(page: TopicPage, { phone, tel }: { phone: string
     );
   }
 
+  /** R2 images brief: an illustrative photo mid-page, from public/images/topics/ (served as the original WebP, no
+   *  re-encode). Fixed 16:9 box, lazy. `caption={false}` for none. Never on Virginia pages (rule 5). */
+  function Photo({ src, alt, caption }: { src?: string; alt?: string; caption?: string | false }) {
+    if (va || !src || !src.startsWith('/images/topics/') || !alt) return null;
+    return (
+      <PhotoFigure
+        src={src}
+        alt={alt}
+        caption={caption || false}
+        aspect="16 / 9"
+        sizes="(min-width: 1024px) 720px, 100vw"
+        unoptimized
+        className="dd-topic-block"
+      />
+    );
+  }
+
   /** The quote form + phone band: SiteLeadForm (HubSpot contact form, R1.12), never the LP form. */
   function QuoteCTA() {
     return (
@@ -119,5 +137,5 @@ export function topicComponents(page: TopicPage, { phone, tel }: { phone: string
     );
   }
 
-  return { StopCallout, Process, CostDrivers, Diagram, QuoteCTA, RealQuestion };
+  return { StopCallout, Process, CostDrivers, Diagram, Photo, QuoteCTA, RealQuestion };
 }

@@ -47,12 +47,16 @@ related:
 
 The host's storage (every disk, labelled by slot) or the SAN/NAS disks; the ESXi version; the RAID level; and which VMs matter most. For businesses, we keep a chain-of-custody record on request.
 
+<Diagram name="screen-vmware-datastore-inaccessible" />
+
 ## How we recover it
 
 1. **Free evaluation** and **fixed quote**.
 2. **Image every disk**, repairing failing ones first.
 3. **Rebuild the RAID** virtually, then **rebuild VMFS** and extract the VMDK files.
 4. **Recover the guest file systems** if needed, and give you the list of VMs and files before you pay.
+
+<Photo src="/images/topics/vmware-datastore/server-room-aisle.webp" alt="Server room aisle with racks of servers and storage" caption={false} />
 
 <Process />
 

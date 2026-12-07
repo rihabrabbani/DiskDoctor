@@ -62,6 +62,16 @@ function SectionBody({ section }: { section: CorePageSection }) {
           ))}
         </ul>
       )}
+      {section.image && (
+        <PhotoFigure
+          src={section.image.src}
+          alt={section.image.alt}
+          caption={section.image.caption ?? false}
+          aspect="16 / 9"
+          sizes="(min-width: 1024px) 720px, 100vw"
+          className="dd-section-photo"
+        />
+      )}
       {section.table && (
         <div className="dd-svc-table">
           <table>

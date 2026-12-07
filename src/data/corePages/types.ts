@@ -17,6 +17,8 @@ export interface CorePageSection {
   closing?: string[];
   // Optional closing link under the section, e.g. { href: '/data-recovery-cost', label: 'How pricing works' }.
   link?: { href: string; label: string };
+  // R2 images brief: an illustrative photo from public/images/topics/, shown after the bullets (16:9, lazy, original WebP).
+  image?: { src: string; alt: string; caption?: string };
 }
 
 export interface CorePage {

@@ -45,6 +45,10 @@ export const freePickupAndReturn: CorePage = {
         'For a RAID or NAS, label each disk with its slot number, in order.',
         'Have a note ready with what happened and which files matter most.',
       ],
+      image: {
+        src: '/images/topics/free-pickup-and-return/drive-packed-for-shipping.webp',
+        alt: 'Hard drive in an anti-static bag packed in a box with foam padding',
+      },
     },
   ],
   labPhoto: 'P11',
